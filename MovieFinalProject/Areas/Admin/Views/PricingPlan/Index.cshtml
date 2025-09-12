@@ -1,0 +1,93 @@
+﻿@model List<MovieFinalProject.DataContext.Entities.PricingPlan>
+
+@Html.AntiForgeryToken()
+
+<div class="row">
+    <div class="col-lg-12">
+        <h4>Pricing Plans</h4>
+        <a asp-controller="PricingPlan" asp-action="Create" class="btn btn-primary mb-3">Add Plan</a>
+
+        <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Price</th>
+                    <th>Duration</th>
+                    <th>Features</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var plan in Model)
+                {
+                    <tr>
+                        <td>@plan.Name</td>
+                        <td>@plan.Price</td>
+                        <td>@plan.Duration</td>
+                        <td>
+                            <ul id="feature-list-@plan.Id">
+                                @foreach (var feature in plan.Features)
+                                {
+                                    <li>@feature.Description @if(feature.IsAvailable){
+                                    <span class="badge bg-success">✔</span>
+                                } else
+                                {
+
+                                    <span class="badge bg-danger">✘</span>
+                                }
+    </li>
+                            }
+                        </ul>
+
+                        <input type="text" id="new-feature-@plan.Id" placeholder="Feature description" class="form-control mb-1" />
+                        <label><input type="checkbox" id="new-feature-available-@plan.Id" /> Available</label>
+                        <button class="btn btn-success btn-sm mt-1" onclick="addFeature(@plan.Id)">Add Feature</button>
+                    </td>
+                    <td>
+                        <a asp-action="Edit" asp-route-id="@plan.Id" class="btn btn-warning btn-sm">Edit</a>
+                        <a asp-action="Delete" asp-route-id="@plan.Id" class="btn btn-danger btn-sm">Delete</a>
+                    </td>
+                </tr>
+                                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        function addFeature(planId) {
+            var description = document.getElementById('new-feature-' + planId).value;
+            var isAvailable = document.getElementById('new-feature-available-' + planId).checked;
+
+            if (!description) { alert('Feature boş ola bilməz'); return; }
+
+            fetch('/Admin/PricingPlan/AddFeature', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'RequestVerificationToken': $('input[name="__RequestVerificationToken"]').val()
+                },
+                body: JSON.stringify({
+                    PlanId: planId,
+                    Description: description,
+                    IsAvailable: isAvailable
+                })
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data.success) {
+                    var ul = document.getElementById('feature-list-' + planId);
+                    var li = document.createElement('li');
+                    li.innerHTML = description + ' ' + (isAvailable ? '<span class="badge bg-success">✔</span>' : '<span class="badge bg-danger">✘</span>');
+                    ul.appendChild(li);
+
+                    document.getElementById('new-feature-' + planId).value = '';
+                    document.getElementById('new-feature-available-' + planId).checked = false;
+                } else {
+                    alert('Xəta: ' + data.error);
+                }
+            }).catch(() => alert('Server error'));
+        }
+    </script>
+}

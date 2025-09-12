@@ -1,0 +1,22 @@
+﻿@model Country
+
+<div class="row">
+    <div class="col-lg-6 grid-margin stretch-card">
+        <div class="card">
+            <div class="card-body">
+                <h4 class="card-title">Create Country</h4>
+
+                <form asp-action="Create" method="post">
+                    <div class="form-group">
+                        <label asp-for="Name">Country Name</label>
+                        <input asp-for="Name" class="form-control" placeholder="Enter country name" />
+                        <span asp-validation-for="Name" class="text-danger"></span>
+                    </div>
+
+                    <button type="submit" class="btn btn-success">Save</button>
+                    <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

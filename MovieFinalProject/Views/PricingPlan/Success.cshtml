@@ -1,0 +1,71 @@
+﻿@{
+    ViewData["Title"] = "Subscription Success";
+}
+
+<section class="success-section">
+    <div class="success-card">
+        <div class="icon-wrapper">
+            <i class="ti ti-check-circle"></i>
+        </div>
+        <h2>Thank You!</h2>
+        <p class="lead">
+            Your subscription has been successfully activated.<br>
+            You now have access to all premium features.
+        </p>
+        <a href="@Url.Action("Index", "Home")" class="btn btn-primary btn-lg rounded-pill">
+            Go to Dashboard
+        </a>
+    </div>
+</section>
+
+<style>
+    .success-section {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        background: linear-gradient(135deg, #a6f1ff, #ffffff);
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .success-card {
+        text-align: center;
+        background: #fff;
+        padding: 50px 30px;
+        border-radius: 20px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        max-width: 500px;
+    }
+
+        .success-card .icon-wrapper {
+            font-size: 80px;
+            color: #28a745;
+            margin-bottom: 20px;
+            animation: pop 0.5s ease-out;
+        }
+
+        .success-card h2 {
+            font-size: 32px;
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        .success-card .lead {
+            font-size: 18px;
+            color: #555;
+            margin-bottom: 30px;
+        }
+
+        .success-card .btn-primary {
+            background-color: #28a745;
+            border: none;
+            padding: 12px 30px;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+
+            .success-card .btn-primary:hover {
+                background-color: #218838;
+                transform: translateY(-2px);
+            }
+</style>

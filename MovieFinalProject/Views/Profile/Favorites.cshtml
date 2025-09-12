@@ -1,0 +1,60 @@
+﻿@model List<Movie>
+
+@{
+    ViewData["Title"] = "Favorites";
+}
+
+<div class="profile">
+    <div class="profile__content">
+        <div class="profile__user">
+            <div class="profile__avatar">
+                <i class="fa fa-user-circle fa-3x"></i>
+            </div>
+            <div class="profile__meta">
+                <h3>@User.Identity?.Name</h3>
+                <span>HOTFLIX ID: 78123</span>
+            </div>
+        </div>
+
+        <ul class="nav nav-tabs profile__tabs">
+            <li class="nav-item">
+                <a class="nav-link" asp-controller="Profile" asp-action="Index">Profile</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" asp-controller="Profile" asp-action="Subscriptions">Subs</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link active" asp-controller="Profile" asp-action="Favorites">Favorites</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" asp-controller="Profile" asp-action="Settings">Settings</a>
+            </li>
+        </ul>
+
+        <div class="profile__logout">
+            <form asp-controller="Account" asp-action="Logout" method="post">
+                <button type="submit" class="btn btn-warning">Logout</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="favorites__content mt-4">
+        <div class="row">
+            @foreach (var movie in Model)
+            {
+                <div class="col-md-3 mb-4">
+                    <div class="card h-100">
+                        <img src="@movie.PosterUrl" class="card-img-top" alt="@movie.Title" />
+                        <div class="card-body text-center">
+                            <h5 class="card-title">@movie.Title</h5>
+                            <p>
+                                @string.Join(", ", movie.Genres.Select(g => g.Name))
+                            </p>
+                            <span class="badge bg-dark">⭐ @movie.Rating</span>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>

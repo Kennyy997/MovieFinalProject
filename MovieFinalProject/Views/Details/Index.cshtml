@@ -1,0 +1,76 @@
+﻿@model MovieDetailsViewModel
+
+<section class="section section--details">
+    <div class="container">
+        <div class="row">
+            <div class="col-12">
+                <h1 class="section__title section__title--head">@Model.Movie.Title</h1>
+            </div>
+
+            <!-- Movie Cover -->
+            <div class="col-12 col-xl-6">
+                <div class="item item--details">
+                    <div class="row">
+                        <div class="col-12 col-sm-5 col-xl-6">
+                            <div class="item__cover">
+                                <img src="@Model.Movie.PosterUrl" alt="@Model.Movie.Title" />
+                                <span class="item__rate item__rate--green">@Model.Movie.Rating</span>
+                                <button class="item__favorite item__favorite--static" type="button">
+                                    <i class="ti ti-bookmark"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Movie Info -->
+                        <div class="col-12 col-md-7 col-xl-6">
+                            <div class="item__content">
+                                <ul class="item__meta">
+                                    <li><span>Director:</span> @Model.Movie.Director</li>
+                                    <li>
+                                        <span>Genre:</span>
+                                        @foreach (var genre in Model.Movie.Genres)
+                                        {
+                                            <a href="#">@genre.Name</a>
+                                        }
+                                    </li>
+                                    <li><span>Premiere:</span> @Model.Movie.ReleaseDate.ToString("yyyy-MM-dd")</li>
+                                    <li><span>Running time:</span> @Model.Movie.MovieTime min</li>
+                                    <li><span>Country:</span> @Model.Movie.Country?.Name</li>
+                                </ul>
+                                <div class="item__description">
+                                    <p>@Model.Movie.Description</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Video Player -->
+            <div class="col-12 col-xl-6">
+                <video controls crossorigin playsinline poster="@Model.Movie.PosterUrl" id="player">
+                    <source src="@Model.Movie.TrailerUrl" type="video/mp4">
+                </video>
+            </div>
+        </div>
+
+        <!-- Reviews -->
+        <div class="row">
+            <div class="col-12">
+                <h2>Reviews</h2>
+                <ul class="comments__list">
+                    @foreach (var review in Model.Reviews)
+                    {
+                        <li class="comments__item">
+                            <div class="comments__autor">
+                                <span class="comments__name">@review.Name</span>
+                                <span class="comments__time">@review.CreatedAt.ToString("yyyy-MM-dd")</span>
+                            </div>
+                            <p class="comments__text">@review.Comment</p>
+                        </li>
+                    }
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>

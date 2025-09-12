@@ -1,0 +1,100 @@
+﻿@model HomeViewModel
+
+@{
+    ViewData["Title"] = "Pricing Plan";
+}
+
+<section class="section section--first">
+    <div class="container">
+        <div class="row">
+            <div class="col-12">
+                <div class="section__wrap">
+                    <h1 class="section__title section__title--head">Pricing plan</h1>
+                    <ul class="breadcrumbs">
+                        <li class="breadcrumbs__item"><a asp-controller="Home" asp-action="Index">Home</a></li>
+                        <li class="breadcrumbs__item breadcrumbs__item--active">Pricing plan</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="section section--notitle">
+    <div class="container">
+        <div class="row">
+            @foreach (var plan in Model.PricingPlans)
+            {
+                <div class="col-12 col-md-6 col-lg-4 mb-4">
+                    <div class="plan @(plan.Name == "Premium" ? "plan--orange" : plan.Name == "Cinematic" ? "plan--red" : "")">
+                        <h3 class="plan__title">@plan.Name</h3>
+                        <span class="plan__price">@plan.Price$ <sub>@plan.Duration</sub></span>
+                        <ul class="plan__list">
+                            @foreach (var feature in plan.Features)
+                            {
+                                <li class="plan__item @(feature.IsAvailable ? "" : "plan__item--none")">
+                                    <i class="@(feature.IsAvailable ? "ti ti-circle-check" : "ti ti-circle-minus")"></i>
+                                    @feature.Description
+                                </li>
+                            }
+                        </ul>
+                        <button class="plan__btn" type="button" data-bs-toggle="modal" data-bs-target="#plan-modal" data-plan-id="@plan.Id">
+                            Choose Plan
+                        </button>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+<!-- Plan Modal -->
+<div class="modal fade" id="plan-modal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal__content">
+                <button class="modal__close" type="button" data-bs-dismiss="modal">
+                    <i class="ti ti-x"></i>
+                </button>
+
+                <form asp-action="CreateCheckoutSession" method="post" class="modal__form">
+                    <h4 class="modal__title">Select plan</h4>
+
+                    <div class="sign__group">
+                        <label>Name</label>
+                        <input type="text" name="FullName" class="sign__input" placeholder="Full name" required>
+                    </div>
+
+                    <div class="sign__group">
+                        <label>Email</label>
+                        <input type="email" name="Email" class="sign__input" placeholder="example@domain.com" required>
+                    </div>
+
+                    <div class="sign__group">
+                        <label>Choose plan:</label>
+                        <select class="sign__select" name="PlanId" id="plan-select" required>
+                            @foreach (var plan in Model.PricingPlans)
+                            {
+                                <option value="@plan.Id">@plan.Name - @plan.Price$</option>
+                            }
+                        </select>
+                    </div>
+
+                    <div class="sign__group">
+                        <label>Payment method:</label>
+                        <ul class="sign__radio">
+                            <li>
+                                <input id="type1" type="radio" name="PaymentMethod" value="card" checked>
+                                <label for="type1">Card</label>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <button type="submit" class="sign__btn sign__btn--modal">
+                        <span>Proceed</span>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,86 @@
+﻿@model Movie
+
+<div class="container mt-4">
+    <h2>Movie Details</h2>
+
+    <div class="card shadow p-4">
+        <h4>@Model.Title</h4>
+        <hr />
+
+        <div class="row">
+            <div class="col-md-4">
+                <img src="@Model.PosterUrl" alt="@Model.Title" class="img-fluid rounded" />
+                @if (!string.IsNullOrEmpty(Model.TrailerUrl))
+                {
+                    <div class="mt-3">
+                        <a href="@Model.TrailerUrl" target="_blank" class="btn btn-outline-primary btn-sm">
+                            Watch Trailer
+                        </a>
+                    </div>
+                }
+            </div>
+
+            <div class="col-md-8">
+                <p><strong>Description:</strong> @Model.Description</p>
+                <p><strong>Director:</strong> @Model.Director</p>
+                <p><strong>Cast:</strong> @Model.Cast</p>
+                <p><strong>Release Date:</strong> @Model.ReleaseDate.ToString("dd MMM yyyy")</p>
+                <p><strong>Movie Time:</strong> @Model.MovieTime min</p>
+                <p><strong>Rating:</strong> @Model.Rating / 10</p>
+                <p><strong>Country:</strong> @Model.Country?.Name</p>
+
+                <p>
+                    <strong>Genres:</strong>
+                    @if (Model.Genres != null && Model.Genres.Any())
+                    {
+                        foreach (var genre in Model.Genres)
+                        {
+                            <span class="badge bg-info text-dark me-1">@genre.Name</span>
+                        }
+                    }
+                    else
+                    {
+                        <span>No genres</span>
+                    }
+                </p>
+
+                <p>
+                    <strong>Actors:</strong>
+                    @if (Model.Actors != null && Model.Actors.Any())
+                    {
+                        foreach (var actor in Model.Actors)
+                        {
+                            <span class="badge bg-secondary me-1">@actor.Name</span>
+                        }
+                    }
+                    else
+                    {
+                        <span>No actors</span>
+                    }
+                </p>
+
+                <p>
+                    <strong>Reviews:</strong>
+                    @if (Model.Reviews != null && Model.Reviews.Any())
+                    {
+                        <ul class="list-group">
+                            @foreach (var review in Model.Reviews)
+                            {
+                                <li class="list-group-item">
+                                    <strong>@review.AppUser?.UserName</strong>: @review.Comment
+                                    <span class="text-muted float-end">⭐ @review.Rating</span>
+                                </li>
+                            }
+                        </ul>
+                    }
+                    else
+                    {
+                        <span>No reviews</span>
+                    }
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <a asp-action="Index" class="btn btn-secondary mt-3">Back to List</a>
+</div>

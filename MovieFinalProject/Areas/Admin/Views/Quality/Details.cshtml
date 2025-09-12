@@ -1,0 +1,22 @@
+﻿@model Quality
+
+<div class="content-wrapper">
+    <div class="container-xxl flex-grow-1 container-p-y">
+        <h4 class="fw-bold py-3 mb-4">Quality Details</h4>
+
+        <div class="card">
+            <div class="card-body">
+                <dl class="row">
+                    <dt class="col-sm-3">ID</dt>
+                    <dd class="col-sm-9">@Model.Id</dd>
+
+                    <dt class="col-sm-3">Quality Name</dt>
+                    <dd class="col-sm-9">@Model.Name</dd>
+                </dl>
+
+                <a asp-area="Admin" asp-controller="Quality" asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">Edit</a>
+                <a asp-area="Admin" asp-controller="Quality" asp-action="Index" class="btn btn-secondary">Back to List</a>
+            </div>
+        </div>
+    </div>
+</div>

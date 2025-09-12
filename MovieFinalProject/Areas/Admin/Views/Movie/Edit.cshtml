@@ -1,0 +1,79 @@
+﻿@model Movie
+@{
+    ViewBag.Title = "Edit Movie";
+}
+
+<h2>Edit Movie</h2>
+
+<form asp-action="Edit" enctype="multipart/form-data" method="post">
+    <input type="hidden" asp-for="Id" />
+
+    <div class="form-group">
+        <label asp-for="Title"></label>
+        <input asp-for="Title" class="form-control" />
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Description"></label>
+        <textarea asp-for="Description" class="form-control"></textarea>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Genres"></label>
+        @foreach (var genre in Model.Genres)
+        {
+            <span>@genre.Name </span>
+        }
+        <textarea asp-for="Genres" class="form-control"></textarea>
+
+        </textarea>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Director"></label>
+        <input asp-for="Director" class="form-control" />
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Cast"></label>
+        <input asp-for="Cast" class="form-control" />
+    </div>
+
+    <div class="form-group">
+        <label asp-for="ReleaseDate"></label>
+        <input asp-for="ReleaseDate" type="date" class="form-control" />
+    </div>
+
+    <div class="form-group">
+        <label asp-for="MovieTime"></label>
+        <input asp-for="MovieTime" class="form-control" />
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Rating"></label>
+        <input asp-for="Rating" class="form-control" />
+    </div>
+
+    <div class="form-group">
+        <label>Current Poster</label><br />
+        <img src="~/admin/images/movies/@Model.PosterUrl" width="100" /><br />
+        <label>Change Poster</label>
+        <input type="file" name="PosterFile" class="form-control" />
+    </div>
+
+    <div class="form-group">
+        <label asp-for="CountryId">Country</label>
+        <select asp-for="CountryId" class="form-control"
+                asp-items="@(new SelectList(ViewBag.Countries, "Id", "Name", Model.CountryId))">
+            <option value="">--Select Country--</option>
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="TrailerUrl"></label>
+        <input asp-for="TrailerUrl" class="form-control" />
+    </div>
+
+    <button type="submit" class="btn btn-success">Update</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+</form>

@@ -1,0 +1,93 @@
+﻿@model AppUser
+
+<div class="row">
+    <!-- Profile details form -->
+    <div class="col-12 col-lg-6">
+        <form asp-action="UpdateProfile" asp-controller="Profile"
+              method="post" enctype="multipart/form-data" class="sign__form sign__form--full">
+            <div class="row">
+                <div class="col-12">
+                    <h4 class="sign__title">Profile details</h4>
+                </div>
+
+                <div class="col-12 col-md-6 col-lg-12 col-xl-6">
+                    <div class="sign__group">
+                        <label class="sign__label" for="username">Username</label>
+                        <input asp-for="UserName" class="sign__input" placeholder="User 123" />
+                    </div>
+                </div>
+
+                <div class="col-12 col-md-6 col-lg-12 col-xl-6">
+                    <div class="sign__group">
+                        <label class="sign__label" for="email">Email</label>
+                        <input asp-for="Email" class="sign__input" placeholder="email@email.com" />
+                    </div>
+                </div>
+
+                <div class="col-12 col-md-6 col-lg-12 col-xl-6">
+                    <div class="sign__group">
+                        <label class="sign__label" for="fname">Name</label>
+                        <input asp-for="FullName" class="sign__input" placeholder="John Doe" />
+                    </div>
+                </div>
+
+                <div class="col-12 col-md-6 col-lg-12 col-xl-6">
+                    <div class="sign__group">
+                        <label class="sign__label">Avatar</label>
+                        <div class="sign__gallery">
+                            <label id="gallery1" for="sign__gallery-upload">Upload (40x40)</label>
+                            <input asp-for="ProfilPhoto" id="sign__gallery-upload"
+                                   class="sign__gallery-upload" type="file"
+                                   accept=".png,.jpg,.jpeg" />
+                        </div>
+                        @if (!string.IsNullOrEmpty(Model.ProfilPhotoUrl))
+                        {
+                            <img src="@Model.ProfilPhotoUrl" alt="Avatar" width="60" height="60" class="mt-2" />
+                        }
+                    </div>
+                </div>
+
+                <div class="col-12">
+                    <button class="sign__btn sign__btn--small" type="submit">Save</button>
+                </div>
+            </div>
+        </form>
+    </div>
+    <!-- end details form -->
+    <!-- password form -->
+    <div class="col-12 col-lg-6">
+        <form asp-action="ChangePassword" asp-controller="Profile" method="post" class="sign__form sign__form--full">
+            <div class="row">
+                <div class="col-12">
+                    <h4 class="sign__title">Change password</h4>
+                </div>
+
+                <div class="col-12 col-md-6 col-lg-12 col-xl-6">
+                    <div class="sign__group">
+                        <label class="sign__label" for="oldpass">Old password</label>
+                        <input type="password" name="oldPassword" id="oldpass" class="sign__input" />
+                    </div>
+                </div>
+
+                <div class="col-12 col-md-6 col-lg-12 col-xl-6">
+                    <div class="sign__group">
+                        <label class="sign__label" for="newpass">New password</label>
+                        <input type="password" name="newPassword" id="newpass" class="sign__input" />
+                    </div>
+                </div>
+
+                <div class="col-12 col-md-6 col-lg-12 col-xl-6">
+                    <div class="sign__group">
+                        <label class="sign__label" for="confirmpass">Confirm new password</label>
+                        <input type="password" name="confirmPassword" id="confirmpass" class="sign__input" />
+                    </div>
+                </div>
+
+                <div class="col-12">
+                    <button class="sign__btn sign__btn--small" type="submit">Change</button>
+                </div>
+            </div>
+        </form>
+    </div>
+    <!-- end password form -->
+</div>

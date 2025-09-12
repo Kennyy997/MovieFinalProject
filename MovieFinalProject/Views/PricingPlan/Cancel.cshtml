@@ -1,0 +1,71 @@
+﻿@{
+    ViewData["Title"] = "Payment Cancelled";
+}
+
+<section class="cancel-section">
+    <div class="cancel-card">
+        <div class="icon-wrapper">
+            <i class="ti ti-x-circle"></i>
+        </div>
+        <h2>Payment Cancelled</h2>
+        <p class="lead">
+            Your payment was not completed.<br>
+            Please try again or select another plan.
+        </p>
+        <a href="@Url.Action("Index", "PricingPlan")" class="btn btn-danger btn-lg rounded-pill">
+            Choose Another Plan
+        </a>
+    </div>
+</section>
+
+<style>
+    .cancel-section {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        background: linear-gradient(135deg, #ffd6d6, #ffffff);
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .cancel-card {
+        text-align: center;
+        background: #fff;
+        padding: 50px 30px;
+        border-radius: 20px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        max-width: 500px;
+    }
+
+        .cancel-card .icon-wrapper {
+            font-size: 80px;
+            color: #dc3545;
+            margin-bottom: 20px;
+            animation: shake 0.5s ease-out;
+        }
+
+        .cancel-card h2 {
+            font-size: 32px;
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        .cancel-card .lead {
+            font-size: 18px;
+            color: #555;
+            margin-bottom: 30px;
+        }
+
+        .cancel-card .btn-danger {
+            background-color: #dc3545;
+            border: none;
+            padding: 12px 30px;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+
+            .cancel-card .btn-danger:hover {
+                background-color: #c82333;
+                transform: translateY(-2px);
+            }
+</style>

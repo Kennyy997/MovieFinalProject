@@ -1,0 +1,28 @@
+﻿@model PricingPlan
+
+@{
+    ViewData["Title"] = "Plan Details";
+}
+
+<h2>Plan Details</h2>
+
+<div class="card">
+    <div class="card-body">
+        <h4>@Model.Name</h4>
+        <p><strong>Price:</strong> @Model.Price</p>
+        <p><strong>Duration:</strong> @Model.Duration</p>
+
+        <h5>Features</h5>
+        <ul class="list-group">
+            @foreach (var feature in Model.Features)
+            {
+                <li class="list-group-item">@feature.Description</li>
+            }
+        </ul>
+    </div>
+</div>
+
+<div class="mt-3">
+    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">Edit</a>
+    <a asp-action="Index" class="btn btn-secondary">Back to List</a>
+</div>

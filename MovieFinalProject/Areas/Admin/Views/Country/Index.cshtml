@@ -1,0 +1,45 @@
+﻿@model List<Country>
+
+<div class="row">
+    <div class="col-lg-12 grid-margin stretch-card">
+        <div class="card">
+            <div class="card-body">
+                <h4 class="card-title">Countries</h4>
+                <a asp-action="Create" class="btn btn-primary">Add Country</a>
+                <div class="table-responsive mt-3">
+                    <table class="table table-bordered">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Movies Count</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var country in Model)
+                            {
+                                <tr>
+                                    <td>@country.Name</td>
+                                    <td>@country.Movies?.Count</td>
+                                    <td>
+                                        <a asp-action="Details" asp-route-id="@country.Id" class="btn btn-info btn-sm">Details</a>
+                                        <a asp-action="Edit" asp-route-id="@country.Id" class="btn btn-warning btn-sm">Edit</a>
+
+                                        <!-- Delete button -->
+                                        <form asp-action="Delete" asp-route-id="@country.Id" method="post" style="display:inline;">
+                                            <button type="submit" class="btn btn-danger btn-sm"
+                                                    onclick="return confirm('Silməyə əminsinizmi?')">
+                                                Delete
+                                            </button>
+                                        </form>
+
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

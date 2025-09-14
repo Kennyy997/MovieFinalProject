@@ -1,25 +1,51 @@
-﻿@model Slider
-<div class="col-12 grid-margin stretch-card">
-    <div class="card">
-        <div class="card-body">
-            <h4 class="card-title">Update slider</h4>
-            <form class="forms-sample" method="post" enctype="multipart/form-data">
-                <div class="form-group">
-                    <label for="exampleInputName1">Description</label>
-                    <input asp-for="Description" class="form-control" id="exampleInputName1" placeholder="Description">
-                </div>
-                <span asp-validation-for="Description" class="text-danger"></span>
-                <div class="form-group">
-                    <label>Change image</label>
-                    <img src="~/images/slider/@Model.ImageUrl" width="100" height="100"/>
-                    <div class="input-group col-xs-12">
-                        <input asp-for="ImageFile" class="form-control file-upload-info" placeholder="Upload Image">
-                    </div>
-                    <span asp-validation-for="ImageFile" class="text-danger"></span>
-                </div>
-                <button type="submit" class="btn btn-primary mr-2">Submit</button>
-                <a asp-action="index" class="btn btn-light">Cancel</a>
-            </form>
-        </div>
+﻿@model MovieFinalProject.DataAccessLayer.Entities.Slider
+@{
+    ViewBag.Title = "Edit Slider";
+}
+
+<h2>Edit Slider</h2>
+
+<form asp-action="Edit" method="post" enctype="multipart/form-data">
+    <input type="hidden" asp-for="Id" />
+
+    <div class="mb-3">
+        <label asp-for="Title" class="form-label"></label>
+        <input asp-for="Title" class="form-control" />
+        <span asp-validation-for="Title" class="text-danger"></span>
     </div>
-</div>
+
+    <div class="mb-3">
+        <label asp-for="Description" class="form-label"></label>
+        <textarea asp-for="Description" class="form-control"></textarea>
+        <span asp-validation-for="Description" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Rating" class="form-label"></label>
+        <input asp-for="Rating" class="form-control" />
+        <span asp-validation-for="Rating" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="GenresId" class="form-label">Genre</label>
+        <select asp-for="GenresId" class="form-control" asp-items="@(new SelectList(ViewBag.Genres, "Id", "Name", Model.GenresId))">
+            <option value="">Select Genre</option>
+        </select>
+        <span asp-validation-for="GenresId" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="ImageFile" class="form-label">Poster</label>
+        <input asp-for="ImageFile" type="file" class="form-control" />
+        <span asp-validation-for="ImageFile" class="text-danger"></span>
+
+        @if (!string.IsNullOrEmpty(Model.ImageUrl))
+        {
+            <div class="mt-2">
+                <img src="@Model.ImageUrl" width="120" />
+            </div>
+        }
+    </div>
+
+    <button type="submit" class="btn btn-primary">Save Changes</button>
+</form>

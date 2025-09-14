@@ -12,21 +12,19 @@ public class Movie : BaseEntity
     public required DateTime ReleaseDate { get; set; }
     public required double MovieTime { get; set; }
     public required decimal Rating { get; set; }
+    public int GenreId { get; set; }
+    public Genre? Genre { get; set; }
 
     [NotMapped]
-    public IFormFile PosterFile { get; set; } = null!;
-    public string PosterUrl { get; set; } = null!;
-    public string TrailerUrl { get; set; } = null!;
+    public IFormFile ?PosterFile { get; set; } 
+    public string? PosterUrl { get; set; } 
+    public string? TrailerUrl { get; set; }
     [NotMapped]
 
-    public IFormFile TrailerPoster { get; set; } = null!;
+    public IFormFile? TrailerPoster { get; set; } 
     public int CountryId { get; set; }
     public Country? Country { get; set; }
     public List<Slider> sliders { get; set; } = new List<Slider>();
-    public List<Genre> Genres { get; set; } = new List<Genre>();
-    public List<Actor> Actors { get; set; } = new List<Actor>();
     public List<Review>? Reviews { get; set; }
-    public bool IsExpected { get; set; }
-    [NotMapped]
-    public List<int> SelectedGenres { get; set; } = new List<int>();
+    
 }

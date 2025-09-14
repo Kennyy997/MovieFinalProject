@@ -21,7 +21,6 @@ namespace MovieFinalProjectBusinessLogicLayer.Dto_s
         public string TrailerUrl { get; set; } = null!;
         public CountryDto? Country { get; set; }
         public List<GenreDto> Genres { get; set; } = new();
-        public List<ActorDto> Actors { get; set; } = new();
         public List<ReviewDto>? Reviews { get; set; }
     }
 
@@ -38,7 +37,6 @@ namespace MovieFinalProjectBusinessLogicLayer.Dto_s
         public string TrailerUrl { get; set; } = null!;
         public CountryDto? Country { get; set; }
         public List<GenreDto> Genres { get; set; } = new();
-        public List<ActorDto> Actors { get; set; } = new();
         public List<ReviewDto>? Reviews { get; set; }
     }
 
@@ -53,7 +51,6 @@ namespace MovieFinalProjectBusinessLogicLayer.Dto_s
         public string TrailerUrl { get; set; } = null!;
         public CountryDto? Country { get; set; }
         public List<GenreDto> Genres { get; set; } = new();
-        public List<ActorDto> Actors { get; set; } = new();
         public List<ReviewDto>? Reviews { get; set; }
     }
 }

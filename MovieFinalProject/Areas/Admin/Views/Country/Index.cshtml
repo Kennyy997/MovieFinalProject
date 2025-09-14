@@ -11,7 +11,6 @@
                         <thead>
                             <tr>
                                 <th>Name</th>
-                                <th>Movies Count</th>
                                 <th>Actions</th>
                             </tr>
                         </thead>
@@ -20,7 +19,6 @@
                             {
                                 <tr>
                                     <td>@country.Name</td>
-                                    <td>@country.Movies?.Count</td>
                                     <td>
                                         <a asp-action="Details" asp-route-id="@country.Id" class="btn btn-info btn-sm">Details</a>
                                         <a asp-action="Edit" asp-route-id="@country.Id" class="btn btn-warning btn-sm">Edit</a>

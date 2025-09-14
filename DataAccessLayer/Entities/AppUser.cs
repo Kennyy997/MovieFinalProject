@@ -2,6 +2,7 @@
 using System.ComponentModel.DataAnnotations.Schema;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Identity;
+using MovieFinalProject.Data;
 using MovieFinalProject.DataAccessLayer.Entities;
 
 namespace MovieFinalProject.DataContext.Entities;
@@ -12,7 +13,6 @@ public class AppUser : IdentityUser
     public IFormFile? ProfilPhoto { get; set; }
     public string? ProfilPhotoUrl { get; set; }
     public int? RoleId { get; set; }
-    public Role? Role { get; set; } 
     public string ? FullName { get; set; }
     public int WarningCount { get; set; } = 0;
     public DateTime? LockedUntil { get; set; }

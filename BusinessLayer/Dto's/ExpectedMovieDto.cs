@@ -24,7 +24,6 @@ namespace MovieFinalProject.BusinessLogicLayer.Dto_s
         public List<Country> Country { get; set; } = new List<Country>();
         public List<SliderDto> sliders { get; set; } = new List<SliderDto>();
         public List<Genre> Genres { get; set; } = new List<Genre>();
-        public List<Actor> Actors { get; set; } = new List<Actor>();
         public List<Review>? Reviews { get; set; }
     }
     public class ExpectedMovieCreateDto
@@ -43,7 +42,6 @@ namespace MovieFinalProject.BusinessLogicLayer.Dto_s
         public List<Country> Country { get; set; } = new List<Country>();
         public List<SliderDto> sliders { get; set; } = new List<SliderDto>();
         public List<Genre> Genres { get; set; } = new List<Genre>();
-        public List<Actor> Actors { get; set; } = new List<Actor>();
         public List<Review>? Reviews { get; set; }
     }
     public class ExpectedMovieUpdateDto
@@ -62,7 +60,6 @@ namespace MovieFinalProject.BusinessLogicLayer.Dto_s
         public List<Country> Country { get; set; } = new List<Country>();
         public List<SliderDto> sliders { get; set; } = new List<SliderDto>();
         public List<Genre> Genres { get; set; } = new List<Genre>();
-        public List<Actor> Actors { get; set; } = new List<Actor>();
         public List<Review>? Reviews { get; set; }
     }
 }

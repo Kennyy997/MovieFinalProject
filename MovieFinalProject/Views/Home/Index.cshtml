@@ -1,361 +1,334 @@
 ﻿@model HomeViewModel
 
-
 <body>
-	<!-- header -->
-	<!-- end header -->
-	<!-- home -->
-	<section class="home home--hero">
-		<div class="row">
-			<div class="col-12">
-				<div class="hero splide splide--hero">
-					<div class="splide__arrows">
-						<button class="splide__arrow splide__arrow--prev" type="button">
-							<i class="ti ti-chevron-left"></i>
-						</button>
-						<button class="splide__arrow splide__arrow--next" type="button">
-							<i class="ti ti-chevron-right"></i>
-						</button>
-					</div>
-					<div class="splide__track">
-						<ul class="splide__list">
-							@foreach (var movie in Model.sliders)
-							{
-								<li class="splide__slide">
-									<div class="hero__slide" data-bg="@Url.Content("~/sliders/" + (string.IsNullOrEmpty(movie.ImageUrl) ? "default.jpg" : movie.ImageUrl))">
+    <!-- header -->
+    <!-- Hero Slider -->
+    <section class="home home--hero">
+        <div class="row">
+            <div class="col-12">
+                <div class="hero splide splide--hero">
+                    <div class="splide__arrows">
+                        <button class="splide__arrow splide__arrow--prev" type="button">
+                            <i class="ti ti-chevron-left"></i>
+                        </button>
+                        <button class="splide__arrow splide__arrow--next" type="button">
+                            <i class="ti ti-chevron-right"></i>
+                        </button>
+                    </div>
+                    <div class="splide__track">
+                        <ul class="splide__list">
+                            @foreach (var movie in Model.sliders)
+                            {
+                                <li class="splide__slide">
+                                    <div class="hero__slide"
+                                         data-bg=" @movie.ImageUrl">
 
-										<div class="hero__content">
-											<h2 class="hero__title">@movie.Title <sub class="green">@movie.Rating</sub></h2>
-											<p class="hero__text">@movie.Description</p>
-											<p class="hero__category">
-												@foreach (var genre in movie.Genres)
-												{
-													<a href="#">@genre.Name</a>
-												}
-											</p>
-											<div class="hero__actions">
-												<a href="@Url.Action("Details", "Movie", new { id = movie.Id })" class="hero__btn">
-													<span>Watch now</span>
-												</a>
-											</div>
-										</div>
-									</div>
-								</li>
-							}
-						</ul>
-					</div>
-				</div>
-			</div>
-		</div>
-	</section>
-	<!-- end home -->
-	<!-- fixed filter wrap -->
-	<div>
-		<!-- filter (fixed position) -->
-		<div class="filter filter--fixed">
-			<div class="container">
-				<div class="row">
-					<div class="col-12">
-						<div class="filter__content">
-							<!-- menu btn -->
-							<button class="filter__menu" type="button"><i class="ti ti-filter"></i>Filter</button>
-							<!-- end menu btn -->
-							<!-- filter desk -->
-							<div class="filter__items">
-								<select class="filter__select" name="genre" id="filter__genre">
-									<option value="0">All genres</option>
-									@foreach (var genres in Model.Genres)
-									{
-										<option value="@genres.Id">@genres.Name</option>
+                                        <div class="hero__content">
+                                            <h2 class="hero__title">@movie.Title <sub class="green">@movie.Rating</sub></h2>
+                                            <p class="hero__text">@movie.Description</p>
+                                            <p class="hero__category">
+                                                @if (movie.Genres != null)
+                                                {
+                                                    <a href="@Url.Action("Index", "Movie", new { genreId = movie.Genres.Id })">
+                                                        @movie.Genres.Name
+                                                    </a>
+                                                }
+                                            </p>
+                                            <div class="hero__actions">
+                                                <a href="@Url.Action("Details", "Movie", new { id = movie.Id })" class="hero__btn">
+                                                    <span>Watch now</span>
+                                                </a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </li>
+                            }
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- end hero slider -->
+    <!-- Filter -->
+    <div class="filter filter--fixed">
+        <div class="container">
+            <div class="row">
+                <div class="col-12">
+                    <div class="filter__content">
+                        <button class="filter__menu" type="button"><i class="ti ti-filter"></i>Filter</button>
 
-									}
-								</select>
+                        <div class="filter__items">
+                            <select class="filter__select" name="genre" id="filter__genre">
+                                <option value="0">All genres</option>
+                                @foreach (var genre in Model.Genres)
+                                {
+                                    <option value="@genre.Id">@genre.Name</option>
+                                }
+                            </select>
 
-								<select class="filter__select" name="quality" id="filter__quality">
-									<option value="0">Any quality</option>
-									@foreach (var genres in Model.Qualities)
-									{
-										<option value="@genres.Id">@genres.Name</option>
+                            <select class="filter__select" name="quality" id="filter__quality">
+                                <option value="0">Any quality</option>
+                                @foreach (var quality in Model.Qualities)
+                                {
+                                    <option value="@quality.Id">@quality.Name</option>
+                                }
+                            </select>
+                        </div>
 
-									}
-								</select>
-							</div>
-							<!-- end filter desk -->
-							<!-- filter btn -->
-							<button class="filter__btn" type="button">Apply</button>
-							<!-- end filter btn -->
-						</div>
-					</div>
-				</div>
-			</div>
-		</div>
-		<!-- end filter (fixed position) -->
-		<!-- catalog -->
-		<div class="section section--catalog">
-			<div class="container">
-				<div class="row">
-					<!-- item -->
-					@foreach (var movie in Model.Movies)
-					{
-						<div class="col-6 col-sm-4 col-lg-3 col-xl-2">
-							<div class="item">
-								<div class="item__cover">
-									<img src="@Url.Content("~/assets/img/covers/" + movie.PosterUrl)" alt="@movie.Title">
-									<a asp-controller="Movie" asp-action="Details" asp-route-id="@movie.Id" class="item__play">
-										<i class="ti ti-player-play-filled"></i>
-									</a>
-									<span class="item__rate item__rate--green">@movie.Rating</span>
-									<button class="item__favorite" type="button"><i class="ti ti-bookmark"></i></button>
-								</div>
-								<div class="item__content">
-									<h3 class="item__title">
-										<a asp-controller="Movie" asp-action="Details" asp-route-id="@movie.Id">@movie.Title</a>
-									</h3>
-									<span class="item__category">
-										@if (movie.Genres != null)
-										{
-											@foreach (var genre in movie.Genres)
-											{
-												<a href="#">@genre.Name</a>
-											}
-										}
-									</span>
-								</div>
-							</div>
-						</div>
-					}
+                        <button class="filter__btn" type="button">Apply</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- end filter -->
+    <!-- Movie Catalog -->
+    <div class="section section--catalog">
+        <div class="container">
+            <div class="row">
+                @foreach (var movie in Model.Movies)
+                {
+                    <div class="col-6 col-sm-4 col-lg-3 col-xl-2">
+                        <div class="item">
+                            <div class="item__cover">
+                                <img src="@Url.Content("~/assets/img/covers/" + movie.PosterUrl)" alt="@movie.Title">
+                                <a asp-controller="Movie" asp-action="Details" asp-route-id="@movie.Id" class="item__play">
+                                    <i class="ti ti-player-play-filled"></i>
+                                </a>
+                                <span class="item__rate item__rate--green">@movie.Rating</span>
+                                <button class="item__favorite" type="button"><i class="ti ti-bookmark"></i></button>
+                            </div>
+                            <div class="item__content">
+                                <h3 class="item__title">
+                                    <a asp-controller="Movie" asp-action="Details" asp-route-id="@movie.Id">@movie.Title</a>
+                                </h3>
+                                <span class="item__category">
+                                    @if (movie.Genre != null)
+                                    {
+                                        <a href="@Url.Action("Index", "Movie", new { genreId = movie.Genre.Id })">
+                                            @movie.Genre.Name
+                                        </a>
+                                    }
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
 
-					<!-- end item -->
-				</div>
+            <div class="row">
+                <div class="col-12">
+                    <button class="section__more" type="button">Load more</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- end movie catalog -->
+    <!-- Expected Premiere Carousel -->
+    <section class="section section--border">
+        <div class="container">
+            <div class="row">
+                <div class="col-12">
+                    <div class="section__title-wrap">
+                        <h2 class="section__title">Expected premiere</h2>
+                        <a href="catalog.html" class="section__view section__view--carousel">View All</a>
+                    </div>
+                </div>
 
-				<div class="row">
-					<!-- more -->
-					<div class="col-12">
-						<button class="section__more" type="button">Load more</button>
-					</div>
-					<!-- end more -->
-				</div>
-			</div>
-		</div>
-		<!-- end catalog -->
-	</div>
-	<!-- end fixed filter wrap -->
-	<!-- section -->
-	<section class="section section--border">
-		<div class="container">
-			<div class="row">
-				<!-- section title -->
-				<div class="col-12">
-					<div class="section__title-wrap">
-						<h2 class="section__title">Expected premiere</h2>
-						<a href="catalog.html" class="section__view section__view--carousel">View All</a>
-					</div>
-				</div>
-				<!-- end section title -->
-				<!-- carousel -->
-				<div class="col-12">
-					<div class="section__carousel splide splide--content">
-						<div class="splide__arrows">
-							<button class="splide__arrow splide__arrow--prev" type="button">
-								<i class="ti ti-chevron-left"></i>
-							</button>
-							<button class="splide__arrow splide__arrow--next" type="button">
-								<i class="ti ti-chevron-right"></i>
-							</button>
-						</div>
+                <div class="col-12">
+                    <div class="section__carousel splide splide--content">
+                        <div class="splide__arrows">
+                            <button class="splide__arrow splide__arrow--prev" type="button">
+                                <i class="ti ti-chevron-left"></i>
+                            </button>
+                            <button class="splide__arrow splide__arrow--next" type="button">
+                                <i class="ti ti-chevron-right"></i>
+                            </button>
+                        </div>
 
-						<div class="splide__track">
-							<ul class="splide__list">
-								@foreach (var expectedmovie in Model.ExpectedMovies)
-								{
-									<li class="splide__slide">
-										<div class="item item--carousel">
-											<div class="item__cover">
-												<img src="~/assets/img/covers/@expectedmovie.PosterUrl" alt="">
-												<a asp-controller="details" asp-action="index" class="item__play">
-													<i class="ti ti-player-play-filled"></i>
-												</a>
-												<span class="item__rate item__rate--green">@expectedmovie.Rating</span>
-												<button class="item__favorite" type="button"><i class="ti ti-bookmark"></i></button>
-											</div>
-											<div class="item__content">
-												<h3 class="item__title"><a asp-controller="Movie" asp-action="index">@expectedmovie.Title</a></h3>
-												<span class="item__category">
-													@foreach (var genre in expectedmovie.Genres)
-													{
-														<a href="#">@genre.Name</a>
+                        <div class="splide__track">
+                            <ul class="splide__list">
+                                @foreach (var expected in Model.ExpectedMovies)
+                                {
+                                    <li class="splide__slide">
+                                        <div class="item item--carousel">
+                                            <div class="item__cover">
+                                                <img src="@Url.Content("~/assets/img/covers/" + expected.PosterUrl)" alt="@expected.Title">
+                                                <a asp-controller="Movie" asp-action="Details" asp-route-id="@expected.Id" class="item__play">
+                                                    <i class="ti ti-player-play-filled"></i>
+                                                </a>
+                                                <span class="item__rate item__rate--green">@expected.Rating</span>
+                                                <button class="item__favorite" type="button"><i class="ti ti-bookmark"></i></button>
+                                            </div>
+                                            <div class="item__content">
+                                                <h3 class="item__title">
+                                                    <a asp-controller="Movie" asp-action="Details" asp-route-id="@expected.Id">@expected.Title</a>
+                                                </h3>
+                                                <span class="item__category">
+                                                    @if (expected.Genre != null)
+                                                    {
+                                                        <a href="@Url.Action("Index", "Movie", new { genreId = expected.Genre.Id })">
+                                                            @expected.Genre.Name
+                                                        </a>
+                                                    }
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </li>
+                                }
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- end expected premiere -->
+    <div class="section section--notitle">
+        <div class="container">
+            <div class="row">
+                @foreach (var plan in Model.PricingPlans)
+                {
+                    <div class="col-12 col-md-6 col-lg-4 mb-4">
+                        <div class="plan @(plan.Name == "Premium" ? "plan--orange" : plan.Name == "Cinematic" ? "plan--red" : "")">
+                            <h3 class="plan__title">@plan.Name</h3>
+                            <span class="plan__price">@plan.Price$ <sub>@plan.Duration</sub></span>
+                            <ul class="plan__list">
+                                @foreach (var feature in plan.Features)
+                                {
+                                    <li class="plan__item @(feature.IsAvailable ? "" : "plan__item--none")">
+                                        <i class="@(feature.IsAvailable ? "ti ti-circle-check" : "ti ti-circle-minus")"></i>
+                                        @feature.Description
+                                    </li>
+                                }
+                            </ul>
+                            <button class="plan__btn" type="button" data-bs-toggle="modal" data-bs-target="#plan-modal" data-plan-id="@plan.Id">
+                                Choose Plan
+                            </button>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+<div class="row">
+    @foreach (var plan in Model.PricingPlans)
+    {
+        <div class="col-12 col-md-6 col-lg-4 mb-4">
+            <div class="plan @(plan.Name == "Premium" ? "plan--orange" : plan.Name == "Cinematic" ? "plan--red" : "")">
+                <h3 class="plan__title">@plan.Name</h3>
+                <span class="plan__price">@plan.Price$ <sub>@plan.Duration</sub></span>
+                <ul class="plan__list">
+                    @foreach (var feature in plan.Features)
+                    {
+                        <li class="plan__item @(feature.IsAvailable ? "" : "plan__item--none")">
+                            <i class="@(feature.IsAvailable ? "ti ti-circle-check" : "ti ti-circle-minus")"></i>
+                            @feature.Description
+                        </li>
+                    }
+                </ul>
+                <button class="plan__btn" type="button" data-bs-toggle="modal" data-bs-target="#plan-modal" data-plan-id="@plan.Id">
+                    Choose Plan
+                </button>
+            </div>
+        </div>
+    }
+</div>
 
-													}
-												</span>
-											</div>
-										</div>
-									</li>
-								}
+<!-- Plan Modal -->
+<div class="modal fade" id="plan-modal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal__content">
+                <button class="modal__close" type="button" data-bs-dismiss="modal">
+                    <i class="ti ti-x"></i>
+                </button>
 
-							</ul>
-						</div>
-					</div>
-				</div>
-				<!-- end carousel -->
-			</div>
-		</div>
-	</section>
-	<!-- end section -->
-	<!-- section -->
-	<section class="section section--border">
-		<div class="container">
-			<div class="row">
-				<div class="col-12">
-					<h2 class="section__title">Select your plan</h2>
-				</div>
-			</div>
+                <form id="checkout-form" method="post">
+                    @Html.AntiForgeryToken()
+                    <h4 class="modal__title">Select plan</h4>
 
-			<div class="section section--notitle">
-				<div class="container">
-					<div class="row">
-						@foreach (var plan in Model.PricingPlans)
-						{
-							<div class="col-12 col-md-6 col-lg-4 mb-4">
-								<div class="plan @(plan.Name == "Premium" ? "plan--orange" : plan.Name == "Cinematic" ? "plan--red" : "")">
-									<h3 class="plan__title">@plan.Name</h3>
-									<span class="plan__price">@plan.Price <sub>@plan.Duration</sub></span>
-									<ul class="plan__list">
-										@foreach (var feature in plan.Features)
-										{
-											<li class="plan__item @(feature.IsAvailable ? "" : "plan__item--none")">
-												<i class="@(feature.IsAvailable ? "ti ti-circle-check" : "ti ti-circle-minus")"></i>
-												@feature.Description
-											</li>
-										}
-									</ul>
-									<button class="plan__btn" type="button" data-bs-toggle="modal" data-bs-target="#plan-modal">
-										Choose Plan
-									</button>
-								</div>
-							</div>
-						}
-					</div>
-				</div>
-			</div>
+                    <div class="sign__group">
+                        <label>Name</label>
+                        <input type="text" name="FullName" class="sign__input" placeholder="Full name" required>
+                    </div>
 
-			<!-- Plan Modal -->
-			<div class="modal fade" id="plan-modal" tabindex="-1" aria-labelledby="plan-modal" aria-hidden="true">
-				<div class="modal-dialog modal-dialog-centered">
-					<div class="modal-content">
-						<div class="modal__content">
-							<button class="modal__close" type="button" data-bs-dismiss="modal" aria-label="Close">
-								<i class="ti ti-x"></i>
-							</button>
+                    <div class="sign__group">
+                        <label>Email</label>
+                        <input type="email" name="Email" class="sign__input" placeholder="example@domain.com" required>
+                    </div>
 
-							<form asp-action="Subscribe" method="post" class="modal__form">
-								<h4 class="modal__title">Select plan</h4>
+                    <div class="sign__group">
+                        <label>Choose plan:</label>
+                        <select class="sign__select" name="PlanId" id="plan-select" required>
+                            @foreach (var plan in Model.PricingPlans)
+                            {
+                                <option value="@plan.Id">@plan.Name - @plan.Price$</option>
+                            }
+                        </select>
+                    </div>
 
-								<div class="sign__group">
-									<label for="fullname" class="sign__label">Name</label>
-									<input id="fullname" type="text" name="FullName" class="sign__input" placeholder="Full name">
-								</div>
+                    <div class="sign__group">
+                        <label>Payment method:</label>
+                        <ul class="sign__radio">
+                            <li>
+                                <input id="type1" type="radio" name="PaymentMethod" value="card" checked>
+                                <label for="type1">Card</label>
+                            </li>
+                        </ul>
+                    </div>
 
-								<div class="sign__group">
-									<label for="email" class="sign__label">Email</label>
-									<input id="email" type="email" name="Email" class="sign__input" placeholder="example@domain.com">
-								</div>
+                    <button type="submit" class="sign__btn sign__btn--modal">
+                        <span>Proceed</span>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
 
-								<div class="sign__group">
-									<label class="sign__label" for="value">Choose plan:</label>
-									<select class="sign__select" name="PlanId" id="value">
-										@foreach (var plan in Model.PricingPlans)
-										{
-											<option value="@plan.Id">@plan.Name - @plan.Price</option>
-										}
-									</select>
-								</div>
+@section Scripts {
+<script>
+    // Modal-a seçilmiş planı göndərmək üçün JS
+    document.getElementById("checkout-form").addEventListener("submit", function(e){
+        e.preventDefault();
 
-								<div class="sign__group">
-									<label class="sign__label">Payment method:</label>
-									<ul class="sign__radio">
-										<li>
-											<input id="type1" type="radio" name="PaymentMethod" value="Visa" checked>
-											<label for="type1">Visa</label>
-										</li>
-										<li>
-											<input id="type2" type="radio" name="PaymentMethod" value="Mastercard">
-											<label for="type2">Mastercard</label>
-										</li>
-										<li>
-											<input id="type3" type="radio" name="PaymentMethod" value="Paypal">
-											<label for="type3">Paypal</label>
-										</li>
-									</ul>
-								</div>
+        var planId = document.getElementById("plan-select").value;
+        var fullName = this.querySelector("input[name='FullName']").value;
+        var email = this.querySelector("input[name='Email']").value;
+        var paymentMethod = this.querySelector("input[name='PaymentMethod']:checked").value;
+        var token = this.querySelector("input[name='__RequestVerificationToken']").value;
 
-								<button type="submit" class="sign__btn sign__btn--modal">
-									<span>Proceed</span>
-								</button>
-							</form>
-						</div>
-					</div>
-				</div>
-			</div>
-		</div>
-	</section>
-	<!-- end section -->
-	<!-- Plan Modal -->
-	<div class="modal fade" id="plan-modal" tabindex="-1" aria-labelledby="plan-modal" aria-hidden="true">
-		<div class="modal-dialog modal-dialog-centered">
-			<div class="modal-content">
-				<div class="modal__content">
-					<button class="modal__close" type="button" data-bs-dismiss="modal" aria-label="Close">
-						<i class="ti ti-x"></i>
-					</button>
-
-					<form asp-action="Subscribe" method="post" class="modal__form">
-						<h4 class="modal__title">Select plan</h4>
-
-						<div class="sign__group">
-							<label for="fullname" class="sign__label">Name</label>
-							<input id="fullname" type="text" name="FullName" class="sign__input" placeholder="Full name">
-						</div>
-
-						<div class="sign__group">
-							<label for="email" class="sign__label">Email</label>
-							<input id="email" type="email" name="Email" class="sign__input" placeholder="example@domain.com">
-						</div>
-
-						<div class="sign__group">
-							<label class="sign__label" for="value">Choose plan:</label>
-							<select class="sign__select" name="PlanId" id="value">
-								@foreach (var plan in Model.PricingPlans)
-								{
-									<option value="@plan.Id">@plan.Name - @plan.Price</option>
-								}
-							</select>
-						</div>
-
-						<div class="sign__group">
-							<label class="sign__label">Payment method:</label>
-							<ul class="sign__radio">
-								<li>
-									<input id="type1" type="radio" name="PaymentMethod" value="Visa" checked>
-									<label for="type1">Visa</label>
-								</li>
-								<li>
-									<input id="type2" type="radio" name="PaymentMethod" value="Mastercard">
-									<label for="type2">Mastercard</label>
-								</li>
-								<li>
-									<input id="type3" type="radio" name="PaymentMethod" value="Paypal">
-									<label for="type3">Paypal</label>
-								</li>
-							</ul>
-						</div>
-
-						<button type="submit" class="sign__btn sign__btn--modal">
-							<span>Proceed</span>
-						</button>
-					</form>
-				</div>
-			</div>
-		</div>
-	</div>
-	<!-- end plan modal -->
-</body>
+        fetch('/Checkout/CreateCheckoutSession', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'RequestVerificationToken': token
+            },
+            body: JSON.stringify({
+                PlanId: parseInt(planId),
+                FullName: fullName,
+                Email: email,
+                PaymentMethod: paymentMethod
+            })
+        })
+        .then(res => res.json())
+        .then(data => {
+            if(data.url){
+                window.location = data.url;
+            } else {
+                alert('Xəta baş verdi: ' + data.error);
+            }
+        })
+        .catch(() => alert('Server error'));
+    });
+    var planButtons = document.querySelectorAll(".plan__btn");
+    planButtons.forEach(btn => {
+        btn.addEventListener("click", function(){
+            var planId = this.dataset.planId;
+            document.getElementById("plan-select").value = planId;
+        });
+    });
+</script>
+}

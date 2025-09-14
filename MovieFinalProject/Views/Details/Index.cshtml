@@ -28,9 +28,9 @@
                                     <li><span>Director:</span> @Model.Movie.Director</li>
                                     <li>
                                         <span>Genre:</span>
-                                        @foreach (var genre in Model.Movie.Genres)
+                                        @if (Model.Movie.Genre != null)
                                         {
-                                            <a href="#">@genre.Name</a>
+                                            <a href="#">@Model.Movie.Genre.Name</a>
                                         }
                                     </li>
                                     <li><span>Premiere:</span> @Model.Movie.ReleaseDate.ToString("yyyy-MM-dd")</li>

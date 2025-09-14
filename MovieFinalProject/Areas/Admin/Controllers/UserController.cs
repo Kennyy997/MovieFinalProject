@@ -6,8 +6,7 @@ using Microsoft.EntityFrameworkCore;
 using MovieFinalProject.Areas.Admin.Controllers;
 using MovieFinalProject.Areas.Admin.Models;
 using MovieFinalProject.DataContext.Entities;
-using MovieFinalProject.Areas.Admin.Models;
-using MovieFinalProject.DataContext.Entities;
+
 
 namespace MovieFinalProject.Areas.Admin.Controllers
 {

@@ -22,36 +22,6 @@ namespace MovieFinalProject.DataAccessLayer.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
-            modelBuilder.Entity("ActorMovie", b =>
-                {
-                    b.Property<int>("ActorsId")
-                        .HasColumnType("int");
-
-                    b.Property<int>("MovieId")
-                        .HasColumnType("int");
-
-                    b.HasKey("ActorsId", "MovieId");
-
-                    b.HasIndex("MovieId");
-
-                    b.ToTable("ActorMovie");
-                });
-
-            modelBuilder.Entity("GenreMovie", b =>
-                {
-                    b.Property<int>("GenresId")
-                        .HasColumnType("int");
-
-                    b.Property<int>("MoviesId")
-                        .HasColumnType("int");
-
-                    b.HasKey("GenresId", "MoviesId");
-
-                    b.HasIndex("MoviesId");
-
-                    b.ToTable("GenreMovie");
-                });
-
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRole", b =>
                 {
                     b.Property<string>("Id")
@@ -208,14 +178,13 @@ namespace MovieFinalProject.DataAccessLayer.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<bool>("IsExpected")
-                        .HasColumnType("bit");
+                    b.Property<int>("GenreId")
+                        .HasColumnType("int");
 
                     b.Property<double>("MovieTime")
                         .HasColumnType("float");
 
                     b.Property<string>("PosterUrl")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<decimal>("Rating")
@@ -229,12 +198,13 @@ namespace MovieFinalProject.DataAccessLayer.Migrations
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("TrailerUrl")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.HasKey("Id");
 
                     b.HasIndex("CountryId");
+
+                    b.HasIndex("GenreId");
 
                     b.ToTable("Movies");
                 });
@@ -294,11 +264,10 @@ namespace MovieFinalProject.DataAccessLayer.Migrations
                     b.Property<int>("GenreId")
                         .HasColumnType("int");
 
-                    b.Property<int>("MovieTime")
-                        .HasColumnType("int");
+                    b.Property<double>("MovieTime")
+                        .HasColumnType("float");
 
                     b.Property<string>("PosterUrl")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<decimal>("Rating")
@@ -312,29 +281,15 @@ namespace MovieFinalProject.DataAccessLayer.Migrations
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("TrailerUrl")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("CountryId");
+
+                    b.HasIndex("GenreId");
 
                     b.ToTable("ExpectedMovies");
-                });
-
-            modelBuilder.Entity("MovieFinalProject.DataAccessLayer.Entities.Role", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
-
-                    b.Property<string>("Name")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.HasKey("Id");
-
-                    b.ToTable("Roles");
                 });
 
             modelBuilder.Entity("MovieFinalProject.DataAccessLayer.Entities.Slider", b =>
@@ -346,7 +301,14 @@ namespace MovieFinalProject.DataAccessLayer.Migrations
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
                     b.Property<string>("Description")
+                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
+
+                    b.Property<int?>("ExpectedMoviesId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("GenresId")
+                        .HasColumnType("int");
 
                     b.Property<string>("ImageUrl")
                         .HasColumnType("nvarchar(max)");
@@ -362,72 +324,13 @@ namespace MovieFinalProject.DataAccessLayer.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("ExpectedMoviesId");
+
+                    b.HasIndex("GenresId");
+
                     b.HasIndex("MovieId");
 
                     b.ToTable("Sliders");
-                });
-
-            modelBuilder.Entity("MovieFinalProject.DataContext.Entities.Actor", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
-
-                    b.Property<int>("Age")
-                        .HasColumnType("int");
-
-                    b.Property<string>("BestMovie")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("BornPlace")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("Career")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<DateTime>("DateOfBirth")
-                        .HasColumnType("datetime2");
-
-                    b.Property<int?>("ExpectedMoviesId")
-                        .HasColumnType("int");
-
-                    b.Property<string>("FirstMovie")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("Heigh")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("LastMovie")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("Name")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("ProfilePicture")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<int>("TotalMovies")
-                        .HasColumnType("int");
-
-                    b.Property<string>("Zodiac")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("ExpectedMoviesId");
-
-                    b.ToTable("Actors");
                 });
 
             modelBuilder.Entity("MovieFinalProject.DataContext.Entities.AppUser", b =>
@@ -522,8 +425,6 @@ namespace MovieFinalProject.DataAccessLayer.Migrations
                         .HasDatabaseName("UserNameIndex")
                         .HasFilter("[NormalizedUserName] IS NOT NULL");
 
-                    b.HasIndex("RoleId");
-
                     b.HasIndex("SubscriptionId");
 
                     b.ToTable("AspNetUsers", (string)null);
@@ -537,16 +438,11 @@ namespace MovieFinalProject.DataAccessLayer.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
-                    b.Property<int?>("ExpectedMoviesId")
-                        .HasColumnType("int");
-
                     b.Property<string>("Name")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.HasKey("Id");
-
-                    b.HasIndex("ExpectedMoviesId");
 
                     b.ToTable("Countries");
                 });
@@ -559,21 +455,11 @@ namespace MovieFinalProject.DataAccessLayer.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
-                    b.Property<int?>("ActorId")
-                        .HasColumnType("int");
-
-                    b.Property<int?>("ExpectedMoviesId")
-                        .HasColumnType("int");
-
                     b.Property<string>("Name")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.HasKey("Id");
-
-                    b.HasIndex("ActorId");
-
-                    b.HasIndex("ExpectedMoviesId");
 
                     b.ToTable("Genres");
                 });
@@ -762,36 +648,6 @@ namespace MovieFinalProject.DataAccessLayer.Migrations
                     b.ToTable("WishLists");
                 });
 
-            modelBuilder.Entity("ActorMovie", b =>
-                {
-                    b.HasOne("MovieFinalProject.DataContext.Entities.Actor", null)
-                        .WithMany()
-                        .HasForeignKey("ActorsId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.HasOne("Movie", null)
-                        .WithMany()
-                        .HasForeignKey("MovieId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-                });
-
-            modelBuilder.Entity("GenreMovie", b =>
-                {
-                    b.HasOne("MovieFinalProject.DataContext.Entities.Genre", null)
-                        .WithMany()
-                        .HasForeignKey("GenresId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.HasOne("Movie", null)
-                        .WithMany()
-                        .HasForeignKey("MoviesId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-                });
-
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>
                 {
                     b.HasOne("Microsoft.AspNetCore.Identity.IdentityRole", null)
@@ -851,54 +707,62 @@ namespace MovieFinalProject.DataAccessLayer.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
+                    b.HasOne("MovieFinalProject.DataContext.Entities.Genre", "Genre")
+                        .WithMany("Movies")
+                        .HasForeignKey("GenreId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
                     b.Navigation("Country");
+
+                    b.Navigation("Genre");
+                });
+
+            modelBuilder.Entity("MovieFinalProject.DataAccessLayer.Entities.ExpectedMovies", b =>
+                {
+                    b.HasOne("MovieFinalProject.DataContext.Entities.Country", "Country")
+                        .WithMany()
+                        .HasForeignKey("CountryId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("MovieFinalProject.DataContext.Entities.Genre", "Genre")
+                        .WithMany()
+                        .HasForeignKey("GenreId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Country");
+
+                    b.Navigation("Genre");
                 });
 
             modelBuilder.Entity("MovieFinalProject.DataAccessLayer.Entities.Slider", b =>
                 {
+                    b.HasOne("MovieFinalProject.DataAccessLayer.Entities.ExpectedMovies", null)
+                        .WithMany("sliders")
+                        .HasForeignKey("ExpectedMoviesId");
+
+                    b.HasOne("MovieFinalProject.DataContext.Entities.Genre", "Genres")
+                        .WithMany()
+                        .HasForeignKey("GenresId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
                     b.HasOne("Movie", null)
                         .WithMany("sliders")
                         .HasForeignKey("MovieId");
-                });
 
-            modelBuilder.Entity("MovieFinalProject.DataContext.Entities.Actor", b =>
-                {
-                    b.HasOne("MovieFinalProject.DataAccessLayer.Entities.ExpectedMovies", null)
-                        .WithMany("Actors")
-                        .HasForeignKey("ExpectedMoviesId");
+                    b.Navigation("Genres");
                 });
 
             modelBuilder.Entity("MovieFinalProject.DataContext.Entities.AppUser", b =>
                 {
-                    b.HasOne("MovieFinalProject.DataAccessLayer.Entities.Role", "Role")
-                        .WithMany("Users")
-                        .HasForeignKey("RoleId");
-
                     b.HasOne("MovieFinalProject.DataContext.Entities.PricingPlan", "Subscription")
                         .WithMany()
                         .HasForeignKey("SubscriptionId");
 
-                    b.Navigation("Role");
-
                     b.Navigation("Subscription");
-                });
-
-            modelBuilder.Entity("MovieFinalProject.DataContext.Entities.Country", b =>
-                {
-                    b.HasOne("MovieFinalProject.DataAccessLayer.Entities.ExpectedMovies", null)
-                        .WithMany("Country")
-                        .HasForeignKey("ExpectedMoviesId");
-                });
-
-            modelBuilder.Entity("MovieFinalProject.DataContext.Entities.Genre", b =>
-                {
-                    b.HasOne("MovieFinalProject.DataContext.Entities.Actor", null)
-                        .WithMany("Genres")
-                        .HasForeignKey("ActorId");
-
-                    b.HasOne("MovieFinalProject.DataAccessLayer.Entities.ExpectedMovies", null)
-                        .WithMany("Genres")
-                        .HasForeignKey("ExpectedMoviesId");
                 });
 
             modelBuilder.Entity("MovieFinalProject.DataContext.Entities.PricingFeature", b =>
@@ -978,23 +842,9 @@ namespace MovieFinalProject.DataAccessLayer.Migrations
 
             modelBuilder.Entity("MovieFinalProject.DataAccessLayer.Entities.ExpectedMovies", b =>
                 {
-                    b.Navigation("Actors");
-
-                    b.Navigation("Country");
-
-                    b.Navigation("Genres");
-
                     b.Navigation("Reviews");
-                });
 
-            modelBuilder.Entity("MovieFinalProject.DataAccessLayer.Entities.Role", b =>
-                {
-                    b.Navigation("Users");
-                });
-
-            modelBuilder.Entity("MovieFinalProject.DataContext.Entities.Actor", b =>
-                {
-                    b.Navigation("Genres");
+                    b.Navigation("sliders");
                 });
 
             modelBuilder.Entity("MovieFinalProject.DataContext.Entities.AppUser", b =>
@@ -1003,6 +853,11 @@ namespace MovieFinalProject.DataAccessLayer.Migrations
                 });
 
             modelBuilder.Entity("MovieFinalProject.DataContext.Entities.Country", b =>
+                {
+                    b.Navigation("Movies");
+                });
+
+            modelBuilder.Entity("MovieFinalProject.DataContext.Entities.Genre", b =>
                 {
                     b.Navigation("Movies");
                 });

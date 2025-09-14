@@ -1,72 +1,54 @@
-﻿@model List<ExpectedMovies>
+﻿@model IEnumerable<ExpectedMovies>
+@{
+    ViewBag.Title = "ExpectedMovies";
+}
 
-<div class="row">
-    <div class="col-lg-12 grid-margin stretch-card">
-        <div class="card">
-            <div class="card-body">
-                <h4 class="card-title">Expected Movies</h4>
-                <a asp-controller="ExpectedMovie" asp-action="Create" class="btn btn-primary">Add Expected Movie</a>
-                <div class="table-responsive mt-3">
-                    <table class="table table-bordered">
-                        <thead>
-                            <tr>
-                                <th>Poster</th>
-                                <th>Title</th>
-                                <th>Description</th>
-                                <th>Director</th>
-                                <th>Cast</th>
-                                <th>Release Date</th>
-                                <th>Duration (min)</th>
-                                <th>Rating</th>
-                                <th>Genres</th>
-                                <th>Country</th>
-                                <th>Trailer</th>
-                                <th>Actions</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            @foreach (var movie in Model)
-                            {
-                                <tr>
-                                    <td>
-                                        <img src="@Url.Content(movie.PosterUrl)" alt="@movie.Title" width="80" height="100" />
-                                    </td>
-                                    <td>@movie.Title</td>
-                                    <td>@movie.Description</td>
-                                    <td>@movie.Director</td>
-                                    <td>@movie.Cast</td>
-                                    <td>@movie.ReleaseDate.ToString("yyyy-MM-dd")</td>
-                                    <td>@movie.MovieTime</td>
-                                    <td>@movie.Rating</td>
-                                    <td>
-                                        @string.Join(", ", movie.Genres.Select(g => g.Name))
-                                    </td>
-                                    <td>
-										@movie.CountryId
-                                    </td>
-                                    <td>
-                                        @if (!string.IsNullOrEmpty(movie.TrailerUrl))
-                                        {
-                                            <a href="@movie.TrailerUrl" target="_blank">Watch Trailer</a>
-                                        }
-                                    </td>
-                                    <td>
-                                        <a asp-controller="ExpectedMovie" asp-action="Details" asp-route-id="@movie.Id" class="btn btn-primary btn-sm">Details</a>
-                                        <a asp-controller="ExpectedMovie" asp-action="Edit" asp-route-id="@movie.Id" class="btn btn-warning btn-sm">Edit</a>
+<h2>Movies</h2>
 
-                                        <form asp-controller="ExpectedMovie" asp-action="Delete" asp-route-id="@movie.Id" method="post" style="display:inline;">
-                                            <button type="submit" class="btn btn-danger btn-sm"
-                                                    onclick="return confirm('Silməyə əminsinizmi?')">
-                                                Delete
-                                            </button>
-                                        </form>
-                                    </td>
-                                </tr>
-                            }
-                        </tbody>
-                    </table>
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
+<p>
+    <a asp-action="Create" class="btn btn-success">Create New ExpectedMovies</a>
+</p>
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>Poster</th>
+            <th>Title</th>
+            <th>Genre</th>
+            <th>Country</th>
+            <th>Director</th>
+            <th>Release Date</th>
+            <th>Rating</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var movie in Model)
+        {
+            <tr>
+                <td>
+                    @if (!string.IsNullOrEmpty(movie.PosterUrl))
+                    {
+                        <img src="@movie.PosterUrl" alt="@movie.Title" width="80" />
+                    }
+                </td>
+                <td>@movie.Title</td>
+                <td>@movie.Genre?.Name</td>
+                <td>@movie.Country?.Name</td>
+                <td>@movie.Director</td>
+                <td>@movie.ReleaseDate.ToString("yyyy-MM-dd")</td>
+                <td>@movie.Rating</td>
+                <td>@movie.Genre.Name</td>
+
+
+                <td>
+                    <a asp-action="Details" asp-route-id="@movie.Id" class="btn btn-info btn-sm">Details</a>
+                    <a asp-action="Edit" asp-route-id="@movie.Id" class="btn btn-warning btn-sm">Edit</a>
+                    <form asp-action="Delete" asp-route-id="@movie.Id" method="post" style="display:inline-block;" onsubmit="return confirm('Are you sure you want to delete this movie?');">
+                        <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

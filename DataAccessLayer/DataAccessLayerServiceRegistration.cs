@@ -6,7 +6,6 @@ using Microsoft.Extensions.DependencyInjection;
 using MovieFinalProject.DataAccessLayer.Entities;
 using MovieFinalProject.DataAccessLayer.Repositorys;
 using MovieFinalProject.DataAccessLayer.Repositorys.Contracts;
-using MovieFinalProject.Repositorys;
 
 namespace MovieFinalProject.DataAccessLayer
 {
@@ -19,7 +18,6 @@ namespace MovieFinalProject.DataAccessLayer
 
             services.AddScoped(typeof(IRepositoryasync<>), typeof(EfCoreRepository<>));
             services.AddScoped<IMovieRepository, MovieRepository>();
-            services.AddScoped<IActorRepository, ActorRepository>();
             services.AddScoped<ICountryRepository, CountryRepository>();
             services.AddScoped<IGenreRepository, GenreRepository>();
             services.AddScoped<IQualityRepository, QualityRepository>();

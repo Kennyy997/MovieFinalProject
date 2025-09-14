@@ -22,11 +22,6 @@ namespace MovieFinalProject.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> SentMessage(Contact model)
         {
-            if (!User.Identity.IsAuthenticated)
-            {
-                return RedirectToAction("Login", "Account");
-            }
-
             if (!ModelState.IsValid)
                 return View("Index", model);
 
@@ -41,10 +36,13 @@ namespace MovieFinalProject.Controllers
                            $"\"{model.Subject}\" başlıqlı mesajınız uğurla göndərildi. Tezliklə sizinlə əlaqə saxlayacağıq.\n\n" +
                            $"Hörmətlə,\n HotFlix komandası"
             };
-            _mailService.SendMail(mail);
+
+             _mailService.SendMail(mail);
 
             TempData["SuccessMessage"] = "Your message has been sent successfully!";
             return RedirectToAction(nameof(Index));
         }
+
+
     }
 }

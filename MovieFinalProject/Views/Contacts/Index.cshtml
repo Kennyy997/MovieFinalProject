@@ -1,104 +1,85 @@
-﻿
-<body>
+﻿@model MovieFinalProject.DataAccessLayer.Entities.Contact
 
-	<!-- page title -->
-	<section class="section section--first">
-		<div class="container">
-			<div class="row">
-				<div class="col-12">
-					<div class="section__wrap">
-						<!-- section title -->
-						<h1 class="section__title section__title--head">Contacts</h1>
-						<!-- end section title -->
-						<!-- breadcrumbs -->
-						<ul class="breadcrumbs">
-							<li class="breadcrumbs__item"><a asp-controller="Home"asp-action="index">Home</a></li>
-							<li class="breadcrumbs__item breadcrumbs__item--active">Contacts</li>
-						</ul>
-						<!-- end breadcrumbs -->
-					</div>
-				</div>
-			</div>
-		</div>
-	</section>
-	<!-- end page title -->
-	<!-- contacts -->
-	<section class="section">
-		<div class="container">
-			<div class="row">
-				<div class="col-12 col-xl-8">
-					<div class="row">
-						<!-- section title -->
-						<div class="col-12">
-							<h2 class="section__title">Contact Form</h2>
-						</div>
-						<!-- end section title -->
+<section class="section">
+    <div class="container">
+        <div class="row">
+            <div class="col-12 col-xl-8">
+                <div class="row">
+                    <div class="col-12">
+                        <h2 class="section__title">Contact Form</h2>
+                    </div>
 
-						<div class="col-12">
-							<form action="#" class="sign__form sign__form--full">
-								<div class="row">
-									<div class="col-12 col-xl-6">
-										<div class="sign__group">
-											<label class="sign__label" for="firstname">Name</label>
-											<input id="firstname" type="text" name="firstname" class="sign__input" placeholder="Name">
-										</div>
-									</div>
+                    <div class="col-12">
+                        <form asp-controller="Contacts" asp-action="SentMessage" method="post" class="sign__form sign__form--full" enctype="multipart/form-data">
+                            @Html.AntiForgeryToken()
+                            <div class="row">
+                                <div class="col-12 col-xl-6">
+                                    <div class="sign__group">
+                                        <label class="sign__label" for="Name">Name</label>
+                                        <input asp-for="Name" class="sign__input" placeholder="Name" />
+                                        <span asp-validation-for="Name" class="text-danger"></span>
+                                    </div>
+                                </div>
 
-									<div class="col-12 col-xl-6">
-										<div class="sign__group">
-											<label class="sign__label" for="email">Email</label>
-											<input id="email" type="text" name="email" class="sign__input" placeholder="YourMail@gmail.com">
-										</div>
-									</div>
+                                <div class="col-12 col-xl-6">
+                                    <div class="sign__group">
+                                        <label class="sign__label" for="Email">Email</label>
+                                        <input asp-for="Email" class="sign__input" placeholder="YourMail@gmail.com" />
+                                        <span asp-validation-for="Email" class="text-danger"></span>
+                                    </div>
+                                </div>
 
-									<div class="col-12">
-										<div class="sign__group">
-											<label class="sign__label" for="subject">Subject</label>
-											<input id="subject" type="text" name="subject" class="sign__input" placeholder="Partnership">
-										</div>
-									</div>
+                                <div class="col-12">
+                                    <div class="sign__group">
+                                        <label class="sign__label" for="Subject">Subject</label>
+                                        <input asp-for="Subject" class="sign__input" placeholder="Partnership" />
+                                        <span asp-validation-for="Subject" class="text-danger"></span>
+                                    </div>
+                                </div>
 
-									<div class="col-12">
-										<div class="sign__group">
-											<label class="sign__label" for="message">Message</label>
-											<textarea id="message" name="message" class="sign__textarea" placeholder="Type your message..."></textarea>
-										</div>
-									</div>
+                                <div class="col-12">
+                                    <div class="sign__group">
+                                        <label class="sign__label" for="Message">Message</label>
+                                        <textarea asp-for="Message" class="sign__textarea" placeholder="Type your message..."></textarea>
+                                        <span asp-validation-for="Message" class="text-danger"></span>
+                                    </div>
+                                </div>
 
-									<div class="col-12">
-										<button type="button" asp-controller="Contact" asp-action="SentMessage" class="sign__btn sign__btn--small">Send</button>
-									</div>
-								</div>
-							</form>
-						</div>
-					</div>
-				</div>
+                                <div class="col-12">
+                                    <button type="submit" class="sign__btn sign__btn--small">Send</button>
+                                </div>
+                            </div>
+                        </form>
 
-				<div class="col-12 col-md-6 col-xl-4">
-					<div class="row">
-						<!-- contacts -->
-						<div class="col-12">
-							<h2 class="section__title section__title--mt">Get In Touch</h2>
+                        @if (TempData["SuccessMessage"] != null)
+                        {
+                            <div class="alert alert-success mt-3">
+                                @TempData["SuccessMessage"]
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
 
-							<p class="section__text">We are always happy to help and provide more information about our services. You can contact us through email, phone, or by filling out the form on our website. Thank you for considering us!</p>
+            <div class="col-12 col-md-6 col-xl-4">
+                <div class="row">
+                    <div class="col-12">
+                        <h2 class="section__title section__title--mt">Get In Touch</h2>
+                        <p class="section__text">We are always happy to help and provide more information about our services. You can contact us through email, phone, or by filling out the form on our website. Thank you for considering us!</p>
 
-							<ul class="contacts__list">
-								<li><a >+994 10 320 13 23</a></li>
-								<li><a>kenan260409@gmail.com</a></li>
-							</ul>
+                        <ul class="contacts__list">
+                            <li><a>+994 10 320 13 23</a></li>
+                            <li><a>kenan260409@gmail.com</a></li>
+                        </ul>
 
-							<div class="contacts__social">
-								<a href="https://www.instagram.com/keweenl?igsh=MTNldW81ZnE0ZXN3cw%3D%3D&utm_source=qr" target="_blank"><i class="ti ti-brand-instagram"></i></a>
-								<a href="https://www.tiktok.com/keweenl?_t=ZS-8zJhrGHILUm&_r=1"><i class="ti ti-brand-tiktok"></i></a>
-							</div>
-						</div>
-						<!-- end contacts -->
-					</div>
-				</div>
-			</div>
-		</div>
-	</section>
-	<!-- end contacts -->
-
-</body>
+                        <div class="contacts__social">
+                            <a href="https://www.instagram.com/keweenl" target="_blank"><i class="ti ti-brand-instagram"></i></a>
+                            <a href="https://www.tiktok.com/keweenl" target="_blank"><i class="ti ti-brand-tiktok"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
 

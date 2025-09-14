@@ -14,9 +14,9 @@ namespace MovieFinalProject.DataAccessLayer.Entities
         public decimal Rating { get; set; }
         public string? Title { get; set; }
         public string? ImageUrl { get; set; }
-        [NotMapped]
-        public List<Genre> Genres { get; set; }=new List<Genre>();
-        public string? Description { get; set; }
+        public Genre ?Genres { get; set; }
+        public int GenresId { get; set; } = 1;
+        public required string Description { get; set; }
         [NotMapped]
         public IFormFile? ImageFile { get; set; }
     }

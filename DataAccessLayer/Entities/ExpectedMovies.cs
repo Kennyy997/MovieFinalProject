@@ -15,19 +15,22 @@ namespace MovieFinalProject.DataAccessLayer.Entities
         public required string Director { get; set; }
         public required string Cast { get; set; }
         public required DateTime ReleaseDate { get; set; }
-        public required int MovieTime { get; set; }
+        public required double MovieTime { get; set; }
         public required decimal Rating { get; set; }
-        public required string PosterUrl { get; set; }
-        public string TrailerUrl { get; set; } = null!;
-        public  int GenreId { get; set; }
+        public int GenreId { get; set; }
+        public Genre? Genre { get; set; }
+
+        [NotMapped]
+        public IFormFile? PosterFile { get; set; }
+        public string? PosterUrl { get; set; }
+        public string? TrailerUrl { get; set; }
+        [NotMapped]
+
+        public IFormFile? TrailerPoster { get; set; }
         public int CountryId { get; set; }
-        [NotMapped]
-        public IFormFile? ImageFile { get; set; }
-        [NotMapped]
-        public IFormFile TrailerPoster { get; set; } = null!;
-        public List<Country> Country { get; set; } = new List<Country>();
-        public List<Genre> Genres { get; set; } = new List<Genre>();
-        public List<Actor>? Actors { get; set; } 
+        public Country? Country { get; set; }
+        public List<Slider> sliders { get; set; } = new List<Slider>();
         public List<Review>? Reviews { get; set; }
+
     }
 }

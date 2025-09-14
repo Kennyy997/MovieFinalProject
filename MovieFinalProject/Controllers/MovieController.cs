@@ -13,12 +13,11 @@ namespace MovieFinalProject.Controllers
         }
         public IActionResult Index()
         {
-            // This action could be used to display a list of movies
             return View();
         }
         public IActionResult Details(int id)
         {
-            var movie = _context.Movies.Include(m => m.Genres)
+            var movie = _context.Movies.Include(m => m.Genre)
                                        .Include(m => m.Country)
                                        .FirstOrDefault(m => m.Id == id);
             if (movie == null) return NotFound();

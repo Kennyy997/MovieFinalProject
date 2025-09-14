@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("MovieFinalProject.DataAccessLayer")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+7d181ac083277cd85e6cdd4bc70707296c75907d")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+8a4d4504fdb36eb0ab25872e06d432b2ab2f751a")]
 [assembly: System.Reflection.AssemblyProductAttribute("MovieFinalProject.DataAccessLayer")]
 [assembly: System.Reflection.AssemblyTitleAttribute("MovieFinalProject.DataAccessLayer")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

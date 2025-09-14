@@ -66,7 +66,6 @@
 								<ul class="dropdown-menu header__dropdown-menu">
 									<li><a asp-controller="Aboutus" asp-action="Index">About Us</a></li>
 									<li><a asp-controller="Profile" asp-action="Index">Profile</a></li>
-									<li><a asp-controller="Actor" asp-action="Details" asp-route-id="@Model.Actors.First().Id">Actor</a></li>
 									<li><a asp-controller="Contacts" asp-action="Index">Contacts</a></li>
 									<li><a asp-controller="Helpcenter" asp-action="Index">Help center</a></li>
 									<li><a asp-controller="Home" asp-action="Privacy">Privacy policy</a></li>
@@ -242,56 +241,74 @@
 	<script src="~/assets/js/photoswipe.min.js"></script>
 	<script src="~/assets/js/photoswipe-ui-default.min.js"></script>
 	<script src="~/assets/js/main.js"></script>
+	<div class="header__auth">
+		<form action="#" class="header__search" onsubmit="return false;">
+			<input id="movieSearch" class="header__search-input" type="text" placeholder="Search...">
+			<button class="header__search-button" type="button">
+				<i class="ti ti-search"></i>
+			</button>
+			<button class="header__search-close" type="button" onclick="closeSearch()">
+				<i class="ti ti-x"></i>
+			</button>
+		</form>
+
+		<button class="header__search-btn" type="button">
+			<i class="ti ti-search"></i>
+		</button>
+
+		<!-- Search results dropdown -->
+		<div id="searchResults" class="search-results"
+			 style="position:absolute; background:#fff; z-index:1000; width:300px; max-height:400px; overflow-y:auto; border:1px solid #ccc; padding:10px; display:none;">
+		</div>
+	</div>
+
 	<script>
-		document.addEventListener("DOMContentLoaded", function() {
-			const searchInput = document.getElementById('searchInput');
-			const resultsContainer = document.getElementById('searchResults');
+		const searchInput = document.getElementById("movieSearch");
+		const resultsDiv = document.getElementById("searchResults");
 
-			let timeout = null;
+		// Show results dropdown
+		searchInput.addEventListener("keyup", function() {
+			let term = this.value.trim();
 
-			searchInput.addEventListener('input', function() {
-				clearTimeout(timeout);
-				const query = this.value.trim();
+			if (term.length < 1) {
+				resultsDiv.innerHTML = "";
+				resultsDiv.style.display = "none";
+				return;
+			}
 
-				if(query.length === 0) {
-					resultsContainer.style.display = 'none';
-					resultsContainer.innerHTML = '';
-					return;
-				}
-				timeout = setTimeout(async () => {
-					try {
-						const response = await fetch(`/Catalog/Search?query=${encodeURIComponent(query)}`);
-						const movies = await response.json();
+			fetch(`/Movie/Search?term=${encodeURIComponent(term)}`)
+				.then(res => res.json())
+				.then(data => {
+					resultsDiv.innerHTML = "";
 
-						if(movies.length === 0) {
-							resultsContainer.innerHTML = '<p class="text-muted">No results found</p>';
-						} else {
-							resultsContainer.innerHTML = movies.map(m => `
-								<div class="search-item" style="display:flex; align-items:center; margin:5px 0;">
-									<a href="/Catalog/Details/${m.id}" style="display:flex; align-items:center; color:#fff; text-decoration:none;">
-										<img src="${m.posterUrl}" alt="${m.title}" style="width:50px; height:70px; object-fit:cover; margin-right:10px;">
-										<span>${m.title}</span>
-									</a>
-								</div>
-							`).join('');
-						}
-
-						resultsContainer.style.display = 'block';
-					} catch (err) {
-						console.error(err);
+					if (data.length === 0) {
+						resultsDiv.innerHTML = "<p>No movies found</p>";
+						resultsDiv.style.display = "block";
+						return;
 					}
-				}, 300); 
-			});
 
-			document.addEventListener('click', function(e) {
-				if(!resultsContainer.contains(e.target) && e.target !== searchInput) {
-					resultsContainer.style.display = 'none';
-				}
-			});
+					data.forEach(movie => {
+						const movieDiv = document.createElement("div");
+						movieDiv.classList.add("d-flex", "align-items-center", "mb-2");
+						movieDiv.innerHTML = `
+							<img src="/uploads/sliders/${movie.imageUrl}" alt="${movie.title}" width="50" height="70" class="me-2" />
+							<a href="/Movie/Details/${movie.id}">${movie.title}</a>
+						`;
+						resultsDiv.appendChild(movieDiv);
+					});
+
+					resultsDiv.style.display = "block";
+				});
 		});
+
+		function closeSearch() {
+			searchInput.value = "";
+			resultsDiv.innerHTML = "";
+			resultsDiv.style.display = "none";
+		}
 	</script>
+
 
 </body>
 
-<!-- Mirrored from hotflix.volkovdesign.com/main/index3.html by HTTrack Website Copier/3.x [XR&CO'2014], Sat, 09 Aug 2025 07:05:42 GMT -->
 </html>

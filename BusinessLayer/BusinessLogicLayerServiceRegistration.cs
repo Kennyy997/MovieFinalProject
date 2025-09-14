@@ -17,7 +17,6 @@ namespace MovieFinalProject.BusinessLogicLayer
         {
             services.AddScoped(typeof(ICrudService<,,,>), typeof(CrudManager<,,,>));
             services.AddScoped<IMovieService, MovieManager>();
-            services.AddScoped<IActorService, ActorManager>();
             services.AddScoped<IReviewService, ReviewManager>();
             services.AddScoped<IGenreService, GenreManager>();
             services.AddScoped<ICountryService, CountryManager>();

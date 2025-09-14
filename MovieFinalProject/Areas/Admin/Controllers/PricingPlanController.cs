@@ -13,7 +13,6 @@ public class PricingPlanController : AdminController
         _context = context;
     }
 
-    // Planların siyahısı (Features ilə birlikdə)
     public async Task<IActionResult> Index()
     {
         var plans = await _context.PricingPlans
@@ -66,12 +65,19 @@ public class PricingPlanController : AdminController
     }
 
     // Delete GET
-    public async Task<IActionResult> Delete(int id)
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> Delete([FromBody] DeleteDto data)
     {
-        var plan = await _context.PricingPlans.FindAsync(id);
-        if (plan == null) return NotFound();
-        return View(plan);
+        var feature = await _context.PricingFeatures.FindAsync(data.Id);
+        if (feature == null) return Json(new { success = false, error = "Feature tapılmadı" });
+
+        _context.PricingFeatures.Remove(feature);
+        await _context.SaveChangesAsync();
+        return Json(new { success = true });
     }
+
+    public class DeleteDto { public int Id { get; set; } }
 
     // Delete POST
     [HttpPost, ActionName("Delete")]

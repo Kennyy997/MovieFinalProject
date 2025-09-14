@@ -1,7 +1,8 @@
 ﻿namespace MovieFinalProject.Data
 {
-    public class RoleConstants
+    public static class RoleConstants
     {
+        public static int Id { get; set; }  
         public const string Admin = "Admin";
         public const string User = "User";
         public const string Moderator = "Moderator";
@@ -9,7 +10,7 @@
         public const string SuperAdmin = "SuperAdmin";
         public static readonly List<string> AllRoles = new()
         {
-            Admin,
+            Admin ,
             User,
             Moderator,
             Manager,

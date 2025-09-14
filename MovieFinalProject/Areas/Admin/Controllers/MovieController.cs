@@ -2,12 +2,9 @@
 using Microsoft.EntityFrameworkCore;
 using MovieFinalProject.Areas.Admin.Controllers;
 using MovieFinalProject.DataAccessLayer;
-using MovieFinalProjectBusinessLogicLayer.Dto_s;
-using MovieFinalProjectBusinessLogicLayer.Services.Contracts;
 
 public class MovieController : AdminController
 {
-
     private readonly AppDbContext _context;
     private readonly IWebHostEnvironment _env;
 
@@ -17,21 +14,22 @@ public class MovieController : AdminController
         _env = env;
     }
 
-    // GET: Movies
+    // GET: Index
     public async Task<IActionResult> Index()
     {
         var movies = await _context.Movies
             .Include(m => m.Country)
-            .Include(g => g.Genres)
+            .Include(m => m.Genre)
             .ToListAsync();
         return View(movies);
     }
 
-    // GET: Movie/Details/5
+    // GET: Details
     public async Task<IActionResult> Details(int id)
     {
         var movie = await _context.Movies
             .Include(m => m.Country)
+            .Include(m => m.Genre)
             .FirstOrDefaultAsync(m => m.Id == id);
 
         if (movie == null) return NotFound();
@@ -39,31 +37,30 @@ public class MovieController : AdminController
         return View(movie);
     }
 
-    // GET: Movie/Create
+    // GET: Create
     public IActionResult Create()
     {
         ViewBag.Countries = _context.Countries.ToList();
         ViewBag.Genres = _context.Genres.ToList();
         return View();
     }
-
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Create(Movie movie)
     {
-
-
-        if (movie.PosterFile != null)
+        if (!ModelState.IsValid)
         {
-            var uploadsFolder = Path.Combine(_env.WebRootPath, "uploads");
-
-            // Əgər qovluq yoxdursa, yarat
+            ViewBag.Countries = _context.Countries.ToList();
+            ViewBag.Genres = _context.Genres.ToList();
+            return View(movie);
+        }
+        if (movie.PosterFile != null && movie.PosterFile.Length > 0)
+        {
+            var uploadsFolder = Path.Combine(_env.WebRootPath, "assets/img/covers");
             if (!Directory.Exists(uploadsFolder))
-            {
                 Directory.CreateDirectory(uploadsFolder);
-            }
 
-            var fileName = Path.GetFileName(movie.PosterFile.FileName);
+            var fileName = Guid.NewGuid() + Path.GetExtension(movie.PosterFile.FileName);
             var filePath = Path.Combine(uploadsFolder, fileName);
 
             using (var stream = new FileStream(filePath, FileMode.Create))
@@ -71,14 +68,16 @@ public class MovieController : AdminController
                 await movie.PosterFile.CopyToAsync(stream);
             }
 
-            movie.PosterUrl = "/uploads/" + fileName;
+            movie.PosterUrl = "/assets/img/covers/" + fileName;
         }
+
 
         _context.Movies.Add(movie);
         await _context.SaveChangesAsync();
-        return RedirectToAction("Index");
+        return RedirectToAction(nameof(Index));
     }
-    // GET: Movie/Edit/5
+
+    // GET: Edit
     public async Task<IActionResult> Edit(int id)
     {
         var movie = await _context.Movies.FindAsync(id);
@@ -90,16 +89,17 @@ public class MovieController : AdminController
         return View(movie);
     }
 
-    // POST: Movie/Edit/5
+    // POST: Edit
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Edit(int id, Movie movie, IFormFile? PosterFile)
+    public async Task<IActionResult> Edit(int id, Movie movie)
     {
         if (id != movie.Id) return NotFound();
 
         if (!ModelState.IsValid)
         {
             ViewBag.Countries = _context.Countries.ToList();
+            ViewBag.Genres = _context.Genres.ToList();
             return View(movie);
         }
 
@@ -114,26 +114,33 @@ public class MovieController : AdminController
         existingMovie.MovieTime = movie.MovieTime;
         existingMovie.Rating = movie.Rating;
         existingMovie.TrailerUrl = movie.TrailerUrl;
+        existingMovie.GenreId = movie.GenreId;
+        existingMovie.CountryId = movie.CountryId;
 
-        if (PosterFile != null)
+        if (movie.PosterFile != null && movie.PosterFile.Length > 0)
         {
-            string fileName = Guid.NewGuid() + Path.GetExtension(PosterFile.FileName);
-            string path = Path.Combine(_env.WebRootPath, "admin/images/movies", fileName);
+            var uploadsFolder = Path.Combine(_env.WebRootPath, "uploads");
+            if (!Directory.Exists(uploadsFolder))
+                Directory.CreateDirectory(uploadsFolder);
 
-            using (var stream = new FileStream(path, FileMode.Create))
+            var fileName = Guid.NewGuid() + Path.GetExtension(movie.PosterFile.FileName);
+            var filePath = Path.Combine(uploadsFolder, fileName);
+
+            using (var stream = new FileStream(filePath, FileMode.Create))
             {
-                await PosterFile.CopyToAsync(stream);
+                await movie.PosterFile.CopyToAsync(stream);
             }
 
-            existingMovie.PosterUrl = fileName;
+            movie.PosterUrl = "/uploads/" + fileName;
         }
 
         _context.Update(existingMovie);
         await _context.SaveChangesAsync();
+
         return RedirectToAction(nameof(Index));
     }
 
-    // POST: Movie/Delete/5
+    // POST: Delete
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Delete(int id)

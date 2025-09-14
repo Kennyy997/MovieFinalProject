@@ -1,14 +1,8 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
-using MovieFinalProject.Admin.Data;
-using MovieFinalProject.Areas.Admin.Controllers;
 using MovieFinalProject.DataAccessLayer;
 using MovieFinalProject.DataAccessLayer.Entities;
-using MovieFinalProject.Areas.Admin.Extensions;
-using MovieFinalProject.Controllers;
-using MovieFinalProject.DataContext;
-using MovieFinalProject.DataContext.Entities;
-using static MovieFinalProject.Controllers.HomeController;
 
 namespace MovieFinalProject.Areas.Admin.Controllers
 {
@@ -22,89 +16,86 @@ namespace MovieFinalProject.Areas.Admin.Controllers
             _context = context;
             _env = env;
         }
-
-        // ✅ Index (list all sliders)
         public async Task<IActionResult> Index()
         {
-            var sliders = await _context.Sliders.ToListAsync();
+            var sliders = await _context.Sliders.Include(s => s.Genres).ToListAsync();
             return View(sliders);
         }
 
-        // ✅ Create (GET)
+        // CREATE GET
         public IActionResult Create()
         {
+            ViewBag.Genres = _context.Genres.ToList();
             return View();
         }
 
-        // ✅ Create (POST)
+        // CREATE POST
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create(Slider slider)
         {
             if (!ModelState.IsValid)
             {
+                ViewBag.Genres = _context.Genres.ToList();
                 return View(slider);
             }
 
-            // 📷 şəkil upload
             if (slider.ImageFile != null)
             {
                 string fileName = Guid.NewGuid() + Path.GetExtension(slider.ImageFile.FileName);
                 string filePath = Path.Combine(_env.WebRootPath, "uploads/sliders", fileName);
+                Directory.CreateDirectory(Path.GetDirectoryName(filePath)!);
 
                 using (var stream = new FileStream(filePath, FileMode.Create))
                 {
                     await slider.ImageFile.CopyToAsync(stream);
                 }
 
-                slider.ImageUrl = "~/uploads/sliders/" + fileName;
+                slider.ImageUrl = "/uploads/sliders/" + fileName;
             }
 
             _context.Sliders.Add(slider);
             await _context.SaveChangesAsync();
-
             return RedirectToAction(nameof(Index));
         }
 
-        // ✅ Edit (GET)
+        // EDIT GET
         public async Task<IActionResult> Edit(int id)
         {
             var slider = await _context.Sliders.FindAsync(id);
             if (slider == null) return NotFound();
+
+            ViewBag.Genres = _context.Genres.ToList();
             return View(slider);
         }
 
-        // ✅ Edit (POST)
+        // EDIT POST
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Edit(int id, Slider slider)
         {
             if (id != slider.Id) return NotFound();
-
-            if (!ModelState.IsValid) return View(slider);
+            if (!ModelState.IsValid)
+            {
+                ViewBag.Genres = _context.Genres.ToList();
+                return View(slider);
+            }
 
             var dbSlider = await _context.Sliders.FindAsync(id);
             if (dbSlider == null) return NotFound();
 
-            // əsas field-ləri update et
             dbSlider.Title = slider.Title;
             dbSlider.Description = slider.Description;
             dbSlider.Rating = slider.Rating;
+            dbSlider.GenresId = slider.GenresId;
 
-            // 📷 şəkil yenilənirsə
             if (slider.ImageFile != null)
             {
-                string uploadsFolder = Path.Combine(_env.WebRootPath, "uploads", "sliders");
-
-                // Qovluq yoxdursa yarat
-                if (!Directory.Exists(uploadsFolder))
-                {
-                    Directory.CreateDirectory(uploadsFolder);
-                }
+                string uploadsFolder = Path.Combine(_env.WebRootPath, "uploads/sliders");
+                Directory.CreateDirectory(uploadsFolder);
 
                 string fileName = Guid.NewGuid() + Path.GetExtension(slider.ImageFile.FileName);
                 string filePath = Path.Combine(uploadsFolder, fileName);
-
                 using (var stream = new FileStream(filePath, FileMode.Create))
                 {
                     await slider.ImageFile.CopyToAsync(stream);
@@ -113,28 +104,28 @@ namespace MovieFinalProject.Areas.Admin.Controllers
                 dbSlider.ImageUrl = "/uploads/sliders/" + fileName;
             }
 
-
             _context.Update(dbSlider);
             await _context.SaveChangesAsync();
-
             return RedirectToAction(nameof(Index));
         }
 
-        // ✅ Details
+        // DETAILS
         public async Task<IActionResult> Details(int id)
         {
-            var slider = await _context.Sliders.FirstOrDefaultAsync(s => s.Id == id);
+            var slider = await _context.Sliders.Include(s => s.Genres)
+                                               .FirstOrDefaultAsync(s => s.Id == id);
             if (slider == null) return NotFound();
             return View(slider);
         }
 
+        // DELETE
         [HttpPost]
-        public async Task<IActionResult> Delete([FromBody] DeleteDto data)
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Delete(int id)
         {
-            var slider = await _context.Sliders.FindAsync(data.Id);
+            var slider = await _context.Sliders.FindAsync(id);
             if (slider == null) return NotFound();
 
-            // Fayl silmək
             if (!string.IsNullOrEmpty(slider.ImageUrl))
             {
                 string filePath = Path.Combine(_env.WebRootPath, slider.ImageUrl.TrimStart('/'));
@@ -143,9 +134,7 @@ namespace MovieFinalProject.Areas.Admin.Controllers
 
             _context.Sliders.Remove(slider);
             await _context.SaveChangesAsync();
-            return Ok();
+            return RedirectToAction(nameof(Index));
         }
-
-        public class DeleteDto { public int Id { get; set; } }
     }
 }

@@ -19,56 +19,34 @@ namespace MovieFinalProject.Controllers
         {
             var viewModel = new HomeViewModel
             {
-                // Slider-l?r art?q Movie il? ba?l? deyil
                 sliders = await _context.Sliders.ToListAsync(),
-
-                // Movies
                 Movies = await _context.Movies
-                    .Include(m => m.Genres)
+                    .Include(m => m.Genre)
                     .Include(m => m.Country)
                     .ToListAsync(),
-
-                // Expected Movies
                 ExpectedMovies = await _context.ExpectedMovies
-                    .Include(em => em.Genres)
+                    .Include(em => em.Genre)
                     .ToListAsync(),
-
-                // Filters & other static data
                 Genres = await _context.Genres.ToListAsync(),
                 Qualities = await _context.Qualitys.ToListAsync(),
                 Countries = await _context.Countries.ToListAsync(),
-                Actors = await _context.Actors.ToListAsync(),
-
-                // Wishlist
                 wishList = await _context.WishLists.ToListAsync(),
-
-                // Pricing Plans
                 PricingPlans = await _context.PricingPlans
                     .Include(p => p.Features)
                     .ToListAsync()
             };
-
-            // Filters ???n ViewBag
             ViewBag.Genres = viewModel.Genres;
             ViewBag.Qualities = viewModel.Qualities;
 
             return View(viewModel);
         }
-
-        // Privacy page
         public IActionResult Privacy() => View();
-
-        // WishList page
         public IActionResult WishList() => View();
-
-        // User settings
         public IActionResult Settings() => View();
-
-        // Load movies for pagination / infinite scroll
         public async Task<IActionResult> LoadMovies(int page = 1, int pageSize = 6)
         {
             var movies = await _context.Movies
-                .Include(m => m.Genres)
+                .Include(m => m.Genre)
                 .OrderBy(m => m.Id)
                 .Skip((page - 1) * pageSize)
                 .Take(pageSize)
@@ -77,26 +55,29 @@ namespace MovieFinalProject.Controllers
             return PartialView("_MovieListPartial", movies);
         }
 
-        // Search for movies (autocomplete)
         [HttpGet]
-        public async Task<IActionResult> Search(string query)
+        public IActionResult Search(string term)
         {
-            if (string.IsNullOrWhiteSpace(query))
+            if (string.IsNullOrWhiteSpace(term))
+            {
                 return Json(new List<object>());
+            }
 
-            var movies = await _context.Movies
-                .Where(m => m.Title.Contains(query))
+            var movies = _context.Movies
+                .Where(m => m.Title.ToLower().Contains(term.ToLower()))
                 .Select(m => new
                 {
-                    id = m.Id,
-                    title = m.Title,
-                    posterUrl = Url.Content("~/assets/img/covers/" + m.PosterUrl)
+                    m.Id,
+                    m.Title,
+                    imageUrl = m.PosterUrl
                 })
                 .Take(10)
-                .ToListAsync();
+                .ToList();
 
             return Json(movies);
         }
+
+
     }
 }
 

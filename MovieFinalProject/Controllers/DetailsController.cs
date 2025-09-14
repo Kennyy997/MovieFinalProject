@@ -24,7 +24,7 @@ public class DetailsController : Controller
     public IActionResult Index(int id)
     {
         var movie = _context.Movies
-            .Include(m => m.Genres)
+            .Include(m => m.Genre)
             .Include(m => m.Country)
             .FirstOrDefault(m => m.Id == id);
 

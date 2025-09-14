@@ -48,7 +48,7 @@
                         <div class="card-body text-center">
                             <h5 class="card-title">@movie.Title</h5>
                             <p>
-                                @string.Join(", ", movie.Genres.Select(g => g.Name))
+                                @string.Join(", ", movie.Genre.Name)
                             </p>
                             <span class="badge bg-dark">⭐ @movie.Rating</span>
                         </div>

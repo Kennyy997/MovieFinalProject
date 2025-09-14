@@ -1,7 +1,22 @@
 ﻿@model Slider
 
-<img src="~/images/slider/@Model.ImageUrl" alt="test"/>
+@{
+    ViewData["Title"] = "Slider Details";
+}
 
-<br />
+<h2>Slider Details</h2>
 
-@Html.Raw(Model.Description)
+<div class="card" style="width: 30rem;">
+    @if (!string.IsNullOrEmpty(Model.ImageUrl))
+    {
+        <img src="@Model.ImageUrl" class="card-img-top" alt="@Model.Title" />
+    }
+    <div class="card-body">
+        <h5 class="card-title">@Model.Title</h5>
+        <p class="card-text">@Model.Description</p>
+        <p><strong>Rating:</strong> @Model.Rating</p>
+        <p><strong>Genre:</strong> @Model.Genres?.Name</p>
+        <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">Edit</a>
+        <a asp-action="Index" class="btn btn-secondary">Back to List</a>
+    </div>
+</div>

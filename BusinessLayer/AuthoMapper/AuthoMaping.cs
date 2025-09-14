@@ -13,8 +13,7 @@ namespace MovieFinalProject.BusinessLogicLayer.AutoMapping
         {
             CreateMap<Movie, MovieDto>()
                 .ForMember(dest => dest.Country, opt => opt.MapFrom(src => src.Country)) // single Country
-                .ForMember(dest => dest.Genres, opt => opt.MapFrom(src => src.Genres))
-                .ForMember(dest => dest.Actors, opt => opt.MapFrom(src => src.Actors))
+                .ForMember(dest => dest.Genres, opt => opt.MapFrom(src => src.Genre))
                 .ForMember(dest => dest.Reviews, opt => opt.MapFrom(src => src.Reviews))
                 .ReverseMap();
 
@@ -33,12 +32,6 @@ namespace MovieFinalProject.BusinessLogicLayer.AutoMapping
             CreateMap<GenreCreateDto, Genre>().ReverseMap();
             CreateMap<GenreUpdateDto, Genre>().ReverseMap();
 
-            // Actor -> ActorDto
-            CreateMap<Actor, ActorDto>()
-                .ForMember(dest => dest.Movies, opt => opt.MapFrom(src => src.Movie)) // nested mapping
-                .ReverseMap();
-            CreateMap<ActorCreateDto, Actor>().ReverseMap();
-            CreateMap<ActorUpdateDto, Actor>().ReverseMap();
 
             // Review -> ReviewDto
             CreateMap<Review, ReviewDto>()
@@ -54,8 +47,7 @@ namespace MovieFinalProject.BusinessLogicLayer.AutoMapping
 
             // ExpectedMovies -> ExpectedMovieDto
             CreateMap<ExpectedMovies, ExpectedMovieDto>()
-                .ForMember(dest => dest.Genres, opt => opt.MapFrom(src => src.Genres))
-                .ForMember(dest => dest.Actors, opt => opt.MapFrom(src => src.Actors))
+                .ForMember(dest => dest.Genres, opt => opt.MapFrom(src => src.Genre))
                 .ReverseMap();
             CreateMap<ExpectedMovieCreateDto, ExpectedMovies>().ReverseMap();
             CreateMap<ExpectedMovieUpdateDto, ExpectedMovies>().ReverseMap();

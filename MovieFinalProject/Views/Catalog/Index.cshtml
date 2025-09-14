@@ -58,7 +58,7 @@
                     <div class="col-6 col-sm-4 col-lg-3 col-xl-2">
                         <div class="item">
                             <div class="item__cover">
-                                <img src="~/img/covers/@movie.PosterUrl" alt="@movie.Title">
+                                <img src=@movie.PosterUrl alt="@movie.Title">
                                 <a asp-controller="Details" asp-action="Index" asp-route-id="@movie.Id" class="item__play">
                                     <i class="ti ti-player-play-filled"></i>
                                 </a>
@@ -83,21 +83,28 @@
             <div class="row">
                 <div class="col-12">
                     <ul class="paginator">
-                        <li class="paginator__item paginator__item--prev">
-                            <a href="#"><i class="ti ti-chevron-left"></i></a>
+                        <li class="paginator__item paginator__item--prev @(Model.CurrentPage == 1 ? "disabled" : "")">
+                            <a asp-action="Index" asp-route-page="@(Model.CurrentPage - 1)">
+                                <i class="ti ti-chevron-left"></i>
+                            </a>
                         </li>
-                        <li class="paginator__item"><a href="#">1</a></li>
-                        <li class="paginator__item paginator__item--active"><a href="#">2</a></li>
-                        <li class="paginator__item"><a href="#">3</a></li>
-                        <li class="paginator__item"><a href="#">4</a></li>
-                        <li class="paginator__item"><span>...</span></li>
-                        <li class="paginator__item"><a href="#">87</a></li>
-                        <li class="paginator__item paginator__item--next">
-                            <a href="#"><i class="ti ti-chevron-right"></i></a>
+
+                        @for (int i = 1; i <= Model.TotalPages; i++)
+                        {
+                            <li class="paginator__item @(i == Model.CurrentPage ? "paginator__item--active" : "")">
+                                <a asp-action="Index" asp-route-page="@i">@i</a>
+                            </li>
+                        }
+
+                        <li class="paginator__item paginator__item--next @(Model.CurrentPage == Model.TotalPages ? "disabled" : "")">
+                            <a asp-action="Index" asp-route-page="@(Model.CurrentPage + 1)">
+                                <i class="ti ti-chevron-right"></i>
+                            </a>
                         </li>
                     </ul>
                 </div>
             </div>
+
         </div>
     </div>
     <!-- end catalog -->
@@ -130,7 +137,7 @@
                                     <li class="splide__slide">
                                         <div class="item item--carousel">
                                             <div class="item__cover">
-                                                <img src="~/img/covers/@slider.ImageUrl" alt="@slider.Title">
+                                                <img src=@slider.ImageUrl alt="@slider.Title">
                                                 <a asp-controller="Details" asp-action="Index" asp-route-id="@slider.Id" class="item__play">
                                                     <i class="ti ti-player-play-filled"></i>
                                                 </a>
@@ -192,3 +199,69 @@
         <button class="mfilter__apply" type="button">Apply</button>
     </div>
 </body>
+<div class="col-12">
+    <ul id="paginator" class="paginator"></ul>
+</div>
+
+<div id="movies"></div>
+
+<script>
+    const pageSize = 10;
+    let currentPage = 1;
+
+    async function loadMovies(page = 1) {
+        const res = await fetch(`/Movie/GetMovies?page=${page}&pageSize=${pageSize}`);
+        const data = await res.json();
+
+        currentPage = data.CurrentPage;
+        renderMovies(data.Movies);
+        renderPaginator(data.TotalMovies, data.CurrentPage, data.PageSize);
+    }
+
+    function renderMovies(movies) {
+        const container = document.getElementById("movies");
+        container.innerHTML = "";
+        movies.forEach(m => {
+            let div = document.createElement("div");
+            div.className = "col-12 mb-2";
+            div.innerHTML = `<div class="card p-2">
+                               <h5>${m.title}</h5>
+                               <p>${m.genre} | ${m.country}</p>
+                             </div>`;
+            container.appendChild(div);
+        });
+    }
+
+    function renderPaginator(totalMovies, currentPage, pageSize) {
+        const paginator = document.getElementById("paginator");
+        paginator.innerHTML = "";
+
+        const totalPages = Math.ceil(totalMovies / pageSize);
+
+        // Prev
+        const prev = document.createElement("li");
+        prev.className = "paginator__item paginator__item--prev";
+        prev.innerHTML = `<a href="#"><i class="ti ti-chevron-left"></i></a>`;
+        prev.onclick = (e) => { e.preventDefault(); if (currentPage > 1) loadMovies(currentPage - 1); };
+        paginator.appendChild(prev);
+
+        // Pages
+        for (let i = 1; i <= totalPages; i++) {
+            const li = document.createElement("li");
+            li.className = "paginator__item" + (i === currentPage ? " paginator__item--active" : "");
+            li.innerHTML = `<a href="#">${i}</a>`;
+            li.onclick = (e) => { e.preventDefault(); loadMovies(i); };
+            paginator.appendChild(li);
+        }
+
+        // Next
+        const next = document.createElement("li");
+        next.className = "paginator__item paginator__item--next";
+        next.innerHTML = `<a href="#"><i class="ti ti-chevron-right"></i></a>`;
+        next.onclick = (e) => { e.preventDefault(); if (currentPage < totalPages) loadMovies(currentPage + 1); };
+        paginator.appendChild(next);
+    }
+
+    // ilk dəfə yüklə
+    loadMovies();
+</script>

@@ -134,14 +134,11 @@ namespace Restaurant.Controllers
                 return RedirectToAction("Login");
             }
 
-            // Əvvəllər Google ilə login olubsa, birbaşa daxil et
             var signInResult = await _signInManager.ExternalLoginSignInAsync(info.LoginProvider, info.ProviderKey, false);
             if (signInResult.Succeeded)
             {
                 return Redirect(returnUrl);
             }
-
-            // Əgər yeni userdirsə → DB-də yarat
             var email = info.Principal.FindFirstValue(System.Security.Claims.ClaimTypes.Email);
             var user = new AppUser
             {
@@ -152,7 +149,7 @@ namespace Restaurant.Controllers
             var result = await _userManager.CreateAsync(user);
             if (result.Succeeded)
             {
-                await _userManager.AddLoginAsync(user, info); // Google ilə əlaqələndir
+                await _userManager.AddLoginAsync(user, info); 
                 await _signInManager.SignInAsync(user, isPersistent: false);
                 return Redirect(returnUrl);
             }
@@ -210,27 +207,42 @@ namespace Restaurant.Controllers
         }
 
         [HttpPost]
-        public async Task<IActionResult> ForgotPassword(string email)
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> ForgotPassword(ForgotPasswordViewModel model)
         {
-            if (string.IsNullOrEmpty(email))
-                return BadRequest();
+            if (!ModelState.IsValid)
+                return View(model);
 
-            var user = await _userManager.FindByEmailAsync(email);
+            var user = await _userManager.FindByEmailAsync(model.Email);
 
             if (user == null)
             {
-                ModelState.AddModelError("", "Email doesnt found");
-                return View();
+                ModelState.AddModelError("", "If this email exists, you will receive a reset link.");
+                return View(model);
             }
 
-            var resetToken = await _userManager.GeneratePasswordResetTokenAsync(user);
+            var token = await _userManager.GeneratePasswordResetTokenAsync(user);
 
-            var resetLink = Url.Action("ResetPassword", "Account", new { resetToken, email }, Request.Scheme, Request.Host.ToString());
+            var resetLink = Url.Action(
+                "ResetPassword",
+                "Account",
+                new { token, email = model.Email },
+                protocol: Request.Scheme,
+                host: Request.Host.ToString()
+            );
 
-            _mailService.SendMail(new Mail { ToEmail = email, Subject = "Reset pas", TextBody = resetLink });
+            // email göndər
+            _mailService.SendMail(new Mail
+            {
+                ToEmail = model.Email,
+                Subject = "Reset your password",
+                TextBody = $"Please reset your password by clicking here: {resetLink}"
+            });
 
+            // sadə nəticə səhifəsi
             return View(nameof(EmailSimulyasiya), resetLink);
         }
+
 
         public IActionResult EmailSimulyasiya()
         {
@@ -242,33 +254,43 @@ namespace Restaurant.Controllers
             return View();
         }
 
-        [HttpPost]
-        public async Task<IActionResult> ResetPassword(ResetPasswordViewModel resetPasswordViewModel)
+        [HttpGet]
+        public IActionResult ResetPassword(string token, string email)
         {
-            if (!ModelState.IsValid)
-            {
-                return View(resetPasswordViewModel);
-            }
-
-            var user = await _userManager.FindByEmailAsync(resetPasswordViewModel.Email);
-
-            if (user == null)
+            if (token == null || email == null)
                 return BadRequest();
 
-            var result = await _userManager.ResetPasswordAsync(user, resetPasswordViewModel.ResetToken, resetPasswordViewModel.NewPassword);
+            var model = new ResetPasswordViewModel { Token = token, Email = email };
+            return View(model);
+        }
 
-            if (!result.Succeeded)
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> ResetPassword(ResetPasswordViewModel model)
+        {
+            if (!ModelState.IsValid)
+                return View(model);
+
+            var user = await _userManager.FindByEmailAsync(model.Email);
+            if (user == null)
             {
-                foreach (var item in result.Errors)
-                {
-                    ModelState.AddModelError("", item.Description);
-                }
-
-                return View(resetPasswordViewModel);
+                ModelState.AddModelError("", "Invalid request");
+                return View(model);
             }
 
-            return RedirectToAction(nameof(Login));
+            var result = await _userManager.ResetPasswordAsync(user, model.Token, model.NewPassword);
+
+            if (result.Succeeded)
+                return RedirectToAction("Login", "Account");
+
+            foreach (var error in result.Errors)
+            {
+                ModelState.AddModelError("", error.Description);
+            }
+
+            return View(model);
         }
+
 
 
         public async Task<IActionResult> ConfirmEmail(string emailConfirmToken, string username)

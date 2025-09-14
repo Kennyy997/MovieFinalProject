@@ -1,0 +1,573 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "D:\\Projects\\MovieFinalProject\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{9AECB410-D71F-4599-B9AF-12F69A6DFBDF}|MovieFinalProject\\MovieFinalProject.csproj|d:\\projects\\moviefinalproject\\moviefinalproject\\views\\profile\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{9AECB410-D71F-4599-B9AF-12F69A6DFBDF}|MovieFinalProject\\MovieFinalProject.csproj|solutionrelative:moviefinalproject\\views\\profile\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9AECB410-D71F-4599-B9AF-12F69A6DFBDF}|MovieFinalProject\\MovieFinalProject.csproj|d:\\projects\\moviefinalproject\\moviefinalproject\\controllers\\profilecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9AECB410-D71F-4599-B9AF-12F69A6DFBDF}|MovieFinalProject\\MovieFinalProject.csproj|solutionrelative:moviefinalproject\\controllers\\profilecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9AECB410-D71F-4599-B9AF-12F69A6DFBDF}|MovieFinalProject\\MovieFinalProject.csproj|d:\\projects\\moviefinalproject\\moviefinalproject\\views\\pricingplan\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{9AECB410-D71F-4599-B9AF-12F69A6DFBDF}|MovieFinalProject\\MovieFinalProject.csproj|solutionrelative:moviefinalproject\\views\\pricingplan\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\Projects\\MovieFinalProject\\DataAccessLayer\\Migrations\\20250914183847_ppo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:DataAccessLayer\\Migrations\\20250914183847_ppo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3AE5C292-679C-42E7-B503-58AFA7D52BA2}|DataAccessLayer\\MovieFinalProject.DataAccessLayer.csproj|d:\\projects\\moviefinalproject\\dataaccesslayer\\entities\\appuser.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3AE5C292-679C-42E7-B503-58AFA7D52BA2}|DataAccessLayer\\MovieFinalProject.DataAccessLayer.csproj|solutionrelative:dataaccesslayer\\entities\\appuser.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\Projects\\MovieFinalProject\\DataAccessLayer\\Migrations\\20250914183347_onfr.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:DataAccessLayer\\Migrations\\20250914183347_onfr.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9AECB410-D71F-4599-B9AF-12F69A6DFBDF}|MovieFinalProject\\MovieFinalProject.csproj|d:\\projects\\moviefinalproject\\moviefinalproject\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9AECB410-D71F-4599-B9AF-12F69A6DFBDF}|MovieFinalProject\\MovieFinalProject.csproj|solutionrelative:moviefinalproject\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9AECB410-D71F-4599-B9AF-12F69A6DFBDF}|MovieFinalProject\\MovieFinalProject.csproj|d:\\projects\\moviefinalproject\\moviefinalproject\\viewmodel\\homeviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9AECB410-D71F-4599-B9AF-12F69A6DFBDF}|MovieFinalProject\\MovieFinalProject.csproj|solutionrelative:moviefinalproject\\viewmodel\\homeviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9AECB410-D71F-4599-B9AF-12F69A6DFBDF}|MovieFinalProject\\MovieFinalProject.csproj|d:\\projects\\moviefinalproject\\moviefinalproject\\viewmodel\\profileviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9AECB410-D71F-4599-B9AF-12F69A6DFBDF}|MovieFinalProject\\MovieFinalProject.csproj|solutionrelative:moviefinalproject\\viewmodel\\profileviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9AECB410-D71F-4599-B9AF-12F69A6DFBDF}|MovieFinalProject\\MovieFinalProject.csproj|d:\\projects\\moviefinalproject\\moviefinalproject\\viewmodel\\userstatsviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9AECB410-D71F-4599-B9AF-12F69A6DFBDF}|MovieFinalProject\\MovieFinalProject.csproj|solutionrelative:moviefinalproject\\viewmodel\\userstatsviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9AECB410-D71F-4599-B9AF-12F69A6DFBDF}|MovieFinalProject\\MovieFinalProject.csproj|d:\\projects\\moviefinalproject\\moviefinalproject\\controllers\\pricingplancontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9AECB410-D71F-4599-B9AF-12F69A6DFBDF}|MovieFinalProject\\MovieFinalProject.csproj|solutionrelative:moviefinalproject\\controllers\\pricingplancontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\Projects\\MovieFinalProject\\DataAccessLayer\\Migrations\\20250914175406_wert.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:DataAccessLayer\\Migrations\\20250914175406_wert.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9AECB410-D71F-4599-B9AF-12F69A6DFBDF}|MovieFinalProject\\MovieFinalProject.csproj|d:\\projects\\moviefinalproject\\moviefinalproject\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{9AECB410-D71F-4599-B9AF-12F69A6DFBDF}|MovieFinalProject\\MovieFinalProject.csproj|solutionrelative:moviefinalproject\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9AECB410-D71F-4599-B9AF-12F69A6DFBDF}|MovieFinalProject\\MovieFinalProject.csproj|d:\\projects\\moviefinalproject\\moviefinalproject\\controllers\\detailscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9AECB410-D71F-4599-B9AF-12F69A6DFBDF}|MovieFinalProject\\MovieFinalProject.csproj|solutionrelative:moviefinalproject\\controllers\\detailscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9AECB410-D71F-4599-B9AF-12F69A6DFBDF}|MovieFinalProject\\MovieFinalProject.csproj|d:\\projects\\moviefinalproject\\moviefinalproject\\views\\details\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{9AECB410-D71F-4599-B9AF-12F69A6DFBDF}|MovieFinalProject\\MovieFinalProject.csproj|solutionrelative:moviefinalproject\\views\\details\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9AECB410-D71F-4599-B9AF-12F69A6DFBDF}|MovieFinalProject\\MovieFinalProject.csproj|d:\\projects\\moviefinalproject\\moviefinalproject\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{9AECB410-D71F-4599-B9AF-12F69A6DFBDF}|MovieFinalProject\\MovieFinalProject.csproj|solutionrelative:moviefinalproject\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9AECB410-D71F-4599-B9AF-12F69A6DFBDF}|MovieFinalProject\\MovieFinalProject.csproj|d:\\projects\\moviefinalproject\\moviefinalproject\\controllers\\catalogcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9AECB410-D71F-4599-B9AF-12F69A6DFBDF}|MovieFinalProject\\MovieFinalProject.csproj|solutionrelative:moviefinalproject\\controllers\\catalogcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9AECB410-D71F-4599-B9AF-12F69A6DFBDF}|MovieFinalProject\\MovieFinalProject.csproj|d:\\projects\\moviefinalproject\\moviefinalproject\\viewmodel\\moviedetailsviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9AECB410-D71F-4599-B9AF-12F69A6DFBDF}|MovieFinalProject\\MovieFinalProject.csproj|solutionrelative:moviefinalproject\\viewmodel\\moviedetailsviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9AECB410-D71F-4599-B9AF-12F69A6DFBDF}|MovieFinalProject\\MovieFinalProject.csproj|d:\\projects\\moviefinalproject\\moviefinalproject\\viewmodel\\profilesettingsviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9AECB410-D71F-4599-B9AF-12F69A6DFBDF}|MovieFinalProject\\MovieFinalProject.csproj|solutionrelative:moviefinalproject\\viewmodel\\profilesettingsviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9AECB410-D71F-4599-B9AF-12F69A6DFBDF}|MovieFinalProject\\MovieFinalProject.csproj|d:\\projects\\moviefinalproject\\moviefinalproject\\views\\account\\register.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{9AECB410-D71F-4599-B9AF-12F69A6DFBDF}|MovieFinalProject\\MovieFinalProject.csproj|solutionrelative:moviefinalproject\\views\\account\\register.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9AECB410-D71F-4599-B9AF-12F69A6DFBDF}|MovieFinalProject\\MovieFinalProject.csproj|d:\\projects\\moviefinalproject\\moviefinalproject\\controllers\\accountcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9AECB410-D71F-4599-B9AF-12F69A6DFBDF}|MovieFinalProject\\MovieFinalProject.csproj|solutionrelative:moviefinalproject\\controllers\\accountcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\Projects\\MovieFinalProject\\DataAccessLayer\\Migrations\\20250914162421_USer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:DataAccessLayer\\Migrations\\20250914162421_USer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9AECB410-D71F-4599-B9AF-12F69A6DFBDF}|MovieFinalProject\\MovieFinalProject.csproj|d:\\projects\\moviefinalproject\\moviefinalproject\\views\\account\\forgotpassword.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{9AECB410-D71F-4599-B9AF-12F69A6DFBDF}|MovieFinalProject\\MovieFinalProject.csproj|solutionrelative:moviefinalproject\\views\\account\\forgotpassword.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3AE5C292-679C-42E7-B503-58AFA7D52BA2}|DataAccessLayer\\MovieFinalProject.DataAccessLayer.csproj|d:\\projects\\moviefinalproject\\dataaccesslayer\\appdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3AE5C292-679C-42E7-B503-58AFA7D52BA2}|DataAccessLayer\\MovieFinalProject.DataAccessLayer.csproj|solutionrelative:dataaccesslayer\\appdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9AECB410-D71F-4599-B9AF-12F69A6DFBDF}|MovieFinalProject\\MovieFinalProject.csproj|d:\\projects\\moviefinalproject\\moviefinalproject\\views\\account\\login.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{9AECB410-D71F-4599-B9AF-12F69A6DFBDF}|MovieFinalProject\\MovieFinalProject.csproj|solutionrelative:moviefinalproject\\views\\account\\login.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9AECB410-D71F-4599-B9AF-12F69A6DFBDF}|MovieFinalProject\\MovieFinalProject.csproj|d:\\projects\\moviefinalproject\\moviefinalproject\\views\\account\\changepassword.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{9AECB410-D71F-4599-B9AF-12F69A6DFBDF}|MovieFinalProject\\MovieFinalProject.csproj|solutionrelative:moviefinalproject\\views\\account\\changepassword.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9AECB410-D71F-4599-B9AF-12F69A6DFBDF}|MovieFinalProject\\MovieFinalProject.csproj|d:\\projects\\moviefinalproject\\moviefinalproject\\views\\account\\resetpassword.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{9AECB410-D71F-4599-B9AF-12F69A6DFBDF}|MovieFinalProject\\MovieFinalProject.csproj|solutionrelative:moviefinalproject\\views\\account\\resetpassword.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9AECB410-D71F-4599-B9AF-12F69A6DFBDF}|MovieFinalProject\\MovieFinalProject.csproj|d:\\projects\\moviefinalproject\\moviefinalproject\\models\\resetpasswordviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9AECB410-D71F-4599-B9AF-12F69A6DFBDF}|MovieFinalProject\\MovieFinalProject.csproj|solutionrelative:moviefinalproject\\models\\resetpasswordviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9AECB410-D71F-4599-B9AF-12F69A6DFBDF}|MovieFinalProject\\MovieFinalProject.csproj|d:\\projects\\moviefinalproject\\moviefinalproject\\models\\forgotpasswordviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9AECB410-D71F-4599-B9AF-12F69A6DFBDF}|MovieFinalProject\\MovieFinalProject.csproj|solutionrelative:moviefinalproject\\models\\forgotpasswordviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9AECB410-D71F-4599-B9AF-12F69A6DFBDF}|MovieFinalProject\\MovieFinalProject.csproj|d:\\projects\\moviefinalproject\\moviefinalproject\\models\\changepasswordviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9AECB410-D71F-4599-B9AF-12F69A6DFBDF}|MovieFinalProject\\MovieFinalProject.csproj|solutionrelative:moviefinalproject\\models\\changepasswordviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9AECB410-D71F-4599-B9AF-12F69A6DFBDF}|MovieFinalProject\\MovieFinalProject.csproj|d:\\projects\\moviefinalproject\\moviefinalproject\\views\\catalog\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{9AECB410-D71F-4599-B9AF-12F69A6DFBDF}|MovieFinalProject\\MovieFinalProject.csproj|solutionrelative:moviefinalproject\\views\\catalog\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 7,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{e5c86464-96be-4d7c-9a8b-abcb3bbf5f92}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:128:0:{116d2292-e37d-41cd-a077-ebacac4c8cc4}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{d78612c7-9962-4b83-95d9-268046dad23a}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "D:\\Projects\\MovieFinalProject\\MovieFinalProject\\Views\\PricingPlan\\Index.cshtml",
+              "RelativeDocumentMoniker": "MovieFinalProject\\Views\\PricingPlan\\Index.cshtml",
+              "ToolTip": "D:\\Projects\\MovieFinalProject\\MovieFinalProject\\Views\\PricingPlan\\Index.cshtml",
+              "RelativeToolTip": "MovieFinalProject\\Views\\PricingPlan\\Index.cshtml",
+              "ViewState": "AgIAAD4AAAAAAAAAAAAcwGQAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-09-14T19:03:26.49Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "20250914183847_ppo.cs",
+              "DocumentMoniker": "D:\\Projects\\MovieFinalProject\\DataAccessLayer\\Migrations\\20250914183847_ppo.cs",
+              "RelativeDocumentMoniker": "DataAccessLayer\\Migrations\\20250914183847_ppo.cs",
+              "ToolTip": "D:\\Projects\\MovieFinalProject\\DataAccessLayer\\Migrations\\20250914183847_ppo.cs",
+              "RelativeToolTip": "DataAccessLayer\\Migrations\\20250914183847_ppo.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAAmAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-14T18:38:47.317Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "20250914183347_onfr.cs",
+              "DocumentMoniker": "D:\\Projects\\MovieFinalProject\\DataAccessLayer\\Migrations\\20250914183347_onfr.cs",
+              "RelativeDocumentMoniker": "DataAccessLayer\\Migrations\\20250914183347_onfr.cs",
+              "ToolTip": "D:\\Projects\\MovieFinalProject\\DataAccessLayer\\Migrations\\20250914183347_onfr.cs",
+              "RelativeToolTip": "DataAccessLayer\\Migrations\\20250914183347_onfr.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAAA2AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-14T18:33:47.528Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "ProfileController.cs",
+              "DocumentMoniker": "D:\\Projects\\MovieFinalProject\\MovieFinalProject\\Controllers\\ProfileController.cs",
+              "RelativeDocumentMoniker": "MovieFinalProject\\Controllers\\ProfileController.cs",
+              "ToolTip": "D:\\Projects\\MovieFinalProject\\MovieFinalProject\\Controllers\\ProfileController.cs",
+              "RelativeToolTip": "MovieFinalProject\\Controllers\\ProfileController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAEUAAAAvAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-14T16:45:44.029Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "D:\\Projects\\MovieFinalProject\\MovieFinalProject\\Views\\Profile\\Index.cshtml",
+              "RelativeDocumentMoniker": "MovieFinalProject\\Views\\Profile\\Index.cshtml",
+              "ToolTip": "D:\\Projects\\MovieFinalProject\\MovieFinalProject\\Views\\Profile\\Index.cshtml",
+              "RelativeToolTip": "MovieFinalProject\\Views\\Profile\\Index.cshtml",
+              "ViewState": "AgIAAHcBAAAAAAAAAAAcwJgBAAAdAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-09-14T16:29:46.008Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "ProfileViewModel.cs",
+              "DocumentMoniker": "D:\\Projects\\MovieFinalProject\\MovieFinalProject\\ViewModel\\ProfileViewModel.cs",
+              "RelativeDocumentMoniker": "MovieFinalProject\\ViewModel\\ProfileViewModel.cs",
+              "ToolTip": "D:\\Projects\\MovieFinalProject\\MovieFinalProject\\ViewModel\\ProfileViewModel.cs",
+              "RelativeToolTip": "MovieFinalProject\\ViewModel\\ProfileViewModel.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-14T16:36:04.985Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "HomeController.cs",
+              "DocumentMoniker": "D:\\Projects\\MovieFinalProject\\MovieFinalProject\\Controllers\\HomeController.cs",
+              "RelativeDocumentMoniker": "MovieFinalProject\\Controllers\\HomeController.cs",
+              "ToolTip": "D:\\Projects\\MovieFinalProject\\MovieFinalProject\\Controllers\\HomeController.cs",
+              "RelativeToolTip": "MovieFinalProject\\Controllers\\HomeController.cs",
+              "ViewState": "AgIAAA0AAAAAAAAAAAAQwHkAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-14T16:08:19.503Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "AppUser.cs",
+              "DocumentMoniker": "D:\\Projects\\MovieFinalProject\\DataAccessLayer\\Entities\\AppUser.cs",
+              "RelativeDocumentMoniker": "DataAccessLayer\\Entities\\AppUser.cs",
+              "ToolTip": "D:\\Projects\\MovieFinalProject\\DataAccessLayer\\Entities\\AppUser.cs",
+              "RelativeToolTip": "DataAccessLayer\\Entities\\AppUser.cs",
+              "ViewState": "AgIAAA8AAAAAAAAAAAAkwCQAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-14T17:39:46.341Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "HomeViewModel.cs",
+              "DocumentMoniker": "D:\\Projects\\MovieFinalProject\\MovieFinalProject\\ViewModel\\HomeViewModel.cs",
+              "RelativeDocumentMoniker": "MovieFinalProject\\ViewModel\\HomeViewModel.cs",
+              "ToolTip": "D:\\Projects\\MovieFinalProject\\MovieFinalProject\\ViewModel\\HomeViewModel.cs",
+              "RelativeToolTip": "MovieFinalProject\\ViewModel\\HomeViewModel.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACIAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-14T16:33:44.194Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "UserStatsViewModel.cs",
+              "DocumentMoniker": "D:\\Projects\\MovieFinalProject\\MovieFinalProject\\ViewModel\\UserStatsViewModel.cs",
+              "RelativeDocumentMoniker": "MovieFinalProject\\ViewModel\\UserStatsViewModel.cs",
+              "ToolTip": "D:\\Projects\\MovieFinalProject\\MovieFinalProject\\ViewModel\\UserStatsViewModel.cs",
+              "RelativeToolTip": "MovieFinalProject\\ViewModel\\UserStatsViewModel.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAuwAIAAAARAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-14T16:35:54.366Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "PricingPlanController.cs",
+              "DocumentMoniker": "D:\\Projects\\MovieFinalProject\\MovieFinalProject\\Controllers\\PricingPlanController.cs",
+              "RelativeDocumentMoniker": "MovieFinalProject\\Controllers\\PricingPlanController.cs",
+              "ToolTip": "D:\\Projects\\MovieFinalProject\\MovieFinalProject\\Controllers\\PricingPlanController.cs",
+              "RelativeToolTip": "MovieFinalProject\\Controllers\\PricingPlanController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-14T17:56:20.149Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "20250914175406_wert.cs",
+              "DocumentMoniker": "D:\\Projects\\MovieFinalProject\\DataAccessLayer\\Migrations\\20250914175406_wert.cs",
+              "RelativeDocumentMoniker": "DataAccessLayer\\Migrations\\20250914175406_wert.cs",
+              "ToolTip": "D:\\Projects\\MovieFinalProject\\DataAccessLayer\\Migrations\\20250914175406_wert.cs",
+              "RelativeToolTip": "DataAccessLayer\\Migrations\\20250914175406_wert.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABYAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-14T17:54:07.116Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "D:\\Projects\\MovieFinalProject\\MovieFinalProject\\Views\\Home\\Index.cshtml",
+              "RelativeDocumentMoniker": "MovieFinalProject\\Views\\Home\\Index.cshtml",
+              "ToolTip": "D:\\Projects\\MovieFinalProject\\MovieFinalProject\\Views\\Home\\Index.cshtml",
+              "RelativeToolTip": "MovieFinalProject\\Views\\Home\\Index.cshtml",
+              "ViewState": "AgIAAEwAAAAAAAAAAAAowGMAAAB4AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-09-14T15:55:14.04Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "DetailsController.cs",
+              "DocumentMoniker": "D:\\Projects\\MovieFinalProject\\MovieFinalProject\\Controllers\\DetailsController.cs",
+              "RelativeDocumentMoniker": "MovieFinalProject\\Controllers\\DetailsController.cs",
+              "ToolTip": "D:\\Projects\\MovieFinalProject\\MovieFinalProject\\Controllers\\DetailsController.cs",
+              "RelativeToolTip": "MovieFinalProject\\Controllers\\DetailsController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAA3AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-14T16:50:28.425Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "D:\\Projects\\MovieFinalProject\\MovieFinalProject\\Views\\Details\\Index.cshtml",
+              "RelativeDocumentMoniker": "MovieFinalProject\\Views\\Details\\Index.cshtml",
+              "ToolTip": "D:\\Projects\\MovieFinalProject\\MovieFinalProject\\Views\\Details\\Index.cshtml",
+              "RelativeToolTip": "MovieFinalProject\\Views\\Details\\Index.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABkAAAA3AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-09-14T17:01:30.413Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "_Layout.cshtml",
+              "DocumentMoniker": "D:\\Projects\\MovieFinalProject\\MovieFinalProject\\Views\\Shared\\_Layout.cshtml",
+              "RelativeDocumentMoniker": "MovieFinalProject\\Views\\Shared\\_Layout.cshtml",
+              "ToolTip": "D:\\Projects\\MovieFinalProject\\MovieFinalProject\\Views\\Shared\\_Layout.cshtml",
+              "RelativeToolTip": "MovieFinalProject\\Views\\Shared\\_Layout.cshtml",
+              "ViewState": "AgIAAOYAAAAAAAAAAAAowAMBAAAwAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-09-14T15:58:32.049Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "CatalogController.cs",
+              "DocumentMoniker": "D:\\Projects\\MovieFinalProject\\MovieFinalProject\\Controllers\\CatalogController.cs",
+              "RelativeDocumentMoniker": "MovieFinalProject\\Controllers\\CatalogController.cs",
+              "ToolTip": "D:\\Projects\\MovieFinalProject\\MovieFinalProject\\Controllers\\CatalogController.cs",
+              "RelativeToolTip": "MovieFinalProject\\Controllers\\CatalogController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-14T16:50:27.143Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "MovieDetailsViewModel.cs",
+              "DocumentMoniker": "D:\\Projects\\MovieFinalProject\\MovieFinalProject\\ViewModel\\MovieDetailsViewModel.cs",
+              "RelativeDocumentMoniker": "MovieFinalProject\\ViewModel\\MovieDetailsViewModel.cs",
+              "ToolTip": "D:\\Projects\\MovieFinalProject\\MovieFinalProject\\ViewModel\\MovieDetailsViewModel.cs",
+              "RelativeToolTip": "MovieFinalProject\\ViewModel\\MovieDetailsViewModel.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-14T16:36:45.438Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 18,
+              "Title": "ProfileSettingsViewModel.cs",
+              "DocumentMoniker": "D:\\Projects\\MovieFinalProject\\MovieFinalProject\\ViewModel\\ProfileSettingsViewModel.cs",
+              "RelativeDocumentMoniker": "MovieFinalProject\\ViewModel\\ProfileSettingsViewModel.cs",
+              "ToolTip": "D:\\Projects\\MovieFinalProject\\MovieFinalProject\\ViewModel\\ProfileSettingsViewModel.cs",
+              "RelativeToolTip": "MovieFinalProject\\ViewModel\\ProfileSettingsViewModel.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-14T16:36:11.74Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 21,
+              "Title": "20250914162421_USer.cs",
+              "DocumentMoniker": "D:\\Projects\\MovieFinalProject\\DataAccessLayer\\Migrations\\20250914162421_USer.cs",
+              "RelativeDocumentMoniker": "DataAccessLayer\\Migrations\\20250914162421_USer.cs",
+              "ToolTip": "D:\\Projects\\MovieFinalProject\\DataAccessLayer\\Migrations\\20250914162421_USer.cs",
+              "RelativeToolTip": "DataAccessLayer\\Migrations\\20250914162421_USer.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABYAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-14T16:24:22.175Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 23,
+              "Title": "AppDbContext.cs",
+              "DocumentMoniker": "D:\\Projects\\MovieFinalProject\\DataAccessLayer\\AppDbContext.cs",
+              "RelativeDocumentMoniker": "DataAccessLayer\\AppDbContext.cs",
+              "ToolTip": "D:\\Projects\\MovieFinalProject\\DataAccessLayer\\AppDbContext.cs",
+              "RelativeToolTip": "DataAccessLayer\\AppDbContext.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABUAAAAuAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-14T16:20:28.47Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 19,
+              "Title": "Register.cshtml",
+              "DocumentMoniker": "D:\\Projects\\MovieFinalProject\\MovieFinalProject\\Views\\Account\\Register.cshtml",
+              "RelativeDocumentMoniker": "MovieFinalProject\\Views\\Account\\Register.cshtml",
+              "ToolTip": "D:\\Projects\\MovieFinalProject\\MovieFinalProject\\Views\\Account\\Register.cshtml",
+              "RelativeToolTip": "MovieFinalProject\\Views\\Account\\Register.cshtml",
+              "ViewState": "AgIAABQAAAAAAAAAAAAuwCoAAABiAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-09-14T16:19:26.203Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 25,
+              "Title": "ChangePassword.cshtml",
+              "DocumentMoniker": "D:\\Projects\\MovieFinalProject\\MovieFinalProject\\Views\\Account\\ChangePassword.cshtml",
+              "RelativeDocumentMoniker": "MovieFinalProject\\Views\\Account\\ChangePassword.cshtml",
+              "ToolTip": "D:\\Projects\\MovieFinalProject\\MovieFinalProject\\Views\\Account\\ChangePassword.cshtml",
+              "RelativeToolTip": "MovieFinalProject\\Views\\Account\\ChangePassword.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-09-14T16:16:34.371Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 24,
+              "Title": "Login.cshtml",
+              "DocumentMoniker": "D:\\Projects\\MovieFinalProject\\MovieFinalProject\\Views\\Account\\Login.cshtml",
+              "RelativeDocumentMoniker": "MovieFinalProject\\Views\\Account\\Login.cshtml",
+              "ToolTip": "D:\\Projects\\MovieFinalProject\\MovieFinalProject\\Views\\Account\\Login.cshtml",
+              "RelativeToolTip": "MovieFinalProject\\Views\\Account\\Login.cshtml",
+              "ViewState": "AgIAAAwAAAAAAAAAAAAAADMAAABSAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-09-14T16:14:21.361Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 20,
+              "Title": "AccountController.cs",
+              "DocumentMoniker": "D:\\Projects\\MovieFinalProject\\MovieFinalProject\\Controllers\\AccountController.cs",
+              "RelativeDocumentMoniker": "MovieFinalProject\\Controllers\\AccountController.cs",
+              "ToolTip": "D:\\Projects\\MovieFinalProject\\MovieFinalProject\\Controllers\\AccountController.cs",
+              "RelativeToolTip": "MovieFinalProject\\Controllers\\AccountController.cs",
+              "ViewState": "AgIAADgAAAAAAAAAAAAowH0AAAAzAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-14T16:12:00.055Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 26,
+              "Title": "ResetPassword.cshtml",
+              "DocumentMoniker": "D:\\Projects\\MovieFinalProject\\MovieFinalProject\\Views\\Account\\ResetPassword.cshtml",
+              "RelativeDocumentMoniker": "MovieFinalProject\\Views\\Account\\ResetPassword.cshtml",
+              "ToolTip": "D:\\Projects\\MovieFinalProject\\MovieFinalProject\\Views\\Account\\ResetPassword.cshtml",
+              "RelativeToolTip": "MovieFinalProject\\Views\\Account\\ResetPassword.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAC0AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-09-14T16:15:19.107Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 22,
+              "Title": "ForgotPassword.cshtml",
+              "DocumentMoniker": "D:\\Projects\\MovieFinalProject\\MovieFinalProject\\Views\\Account\\ForgotPassword.cshtml",
+              "RelativeDocumentMoniker": "MovieFinalProject\\Views\\Account\\ForgotPassword.cshtml",
+              "ToolTip": "D:\\Projects\\MovieFinalProject\\MovieFinalProject\\Views\\Account\\ForgotPassword.cshtml",
+              "RelativeToolTip": "MovieFinalProject\\Views\\Account\\ForgotPassword.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABgAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-09-14T16:11:04.978Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 27,
+              "Title": "ResetPasswordViewModel.cs",
+              "DocumentMoniker": "D:\\Projects\\MovieFinalProject\\MovieFinalProject\\Models\\ResetPasswordViewModel.cs",
+              "RelativeDocumentMoniker": "MovieFinalProject\\Models\\ResetPasswordViewModel.cs",
+              "ToolTip": "D:\\Projects\\MovieFinalProject\\MovieFinalProject\\Models\\ResetPasswordViewModel.cs",
+              "RelativeToolTip": "MovieFinalProject\\Models\\ResetPasswordViewModel.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABcAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-14T16:13:55.998Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 28,
+              "Title": "ForgotPasswordViewModel.cs",
+              "DocumentMoniker": "D:\\Projects\\MovieFinalProject\\MovieFinalProject\\Models\\ForgotPasswordViewModel.cs",
+              "RelativeDocumentMoniker": "MovieFinalProject\\Models\\ForgotPasswordViewModel.cs",
+              "ToolTip": "D:\\Projects\\MovieFinalProject\\MovieFinalProject\\Models\\ForgotPasswordViewModel.cs",
+              "RelativeToolTip": "MovieFinalProject\\Models\\ForgotPasswordViewModel.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAAyAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-14T16:12:51.497Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 29,
+              "Title": "ChangePasswordViewModel.cs",
+              "DocumentMoniker": "D:\\Projects\\MovieFinalProject\\MovieFinalProject\\Models\\ChangePasswordViewModel.cs",
+              "RelativeDocumentMoniker": "MovieFinalProject\\Models\\ChangePasswordViewModel.cs",
+              "ToolTip": "D:\\Projects\\MovieFinalProject\\MovieFinalProject\\Models\\ChangePasswordViewModel.cs",
+              "RelativeToolTip": "MovieFinalProject\\Models\\ChangePasswordViewModel.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-14T16:13:48.687Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 30,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "D:\\Projects\\MovieFinalProject\\MovieFinalProject\\Views\\Catalog\\Index.cshtml",
+              "RelativeDocumentMoniker": "MovieFinalProject\\Views\\Catalog\\Index.cshtml",
+              "ToolTip": "D:\\Projects\\MovieFinalProject\\MovieFinalProject\\Views\\Catalog\\Index.cshtml",
+              "RelativeToolTip": "MovieFinalProject\\Views\\Catalog\\Index.cshtml",
+              "ViewState": "AgIAAMsAAAAAAAAAAAAuwOcAAAALAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-09-14T16:03:18.728Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{eefa5220-e298-11d0-8f78-00a0c9110057}"
+            }
+          ]
+        },
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": -1,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{ecb7191a-597b-41f5-9843-03a4cf275dde}"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

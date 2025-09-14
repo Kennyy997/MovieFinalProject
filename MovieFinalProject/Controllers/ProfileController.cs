@@ -1,122 +1,101 @@
-﻿using Microsoft.AspNetCore.Identity;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-using MovieFinalProject.Areas.Admin.Models;
 using MovieFinalProject.DataAccessLayer;
 using MovieFinalProject.DataContext.Entities;
 using MovieFinalProject.ViewModel;
 
 namespace MovieFinalProject.Controllers
 {
+    [Authorize]
     public class ProfileController : Controller
     {
+        private readonly UserManager<AppUser> _userManager;
         private readonly AppDbContext _context;
 
-        private readonly UserManager<AppUser> _userManager;
-        private readonly SignInManager<AppUser> _signInManager;
-
-        public ProfileController(UserManager<AppUser> userManager,
-                                 SignInManager<AppUser> signInManager,
-                                 AppDbContext context)
+        public ProfileController(UserManager<AppUser> userManager, AppDbContext context)
         {
             _userManager = userManager;
-            _signInManager = signInManager;
             _context = context;
         }
 
+        // GET: /Profile/
         public async Task<IActionResult> Index()
         {
             var user = await _userManager.GetUserAsync(User);
             if (user == null) return RedirectToAction("Login", "Account");
 
-            var subscription = await _context.Subscriptions
-                .Include(s => s.PricingPlan)
-                .FirstOrDefaultAsync(s => s.UserId == user.Id);
+            var filmsWatched = await _context.WishLists
+                .CountAsync(w => w.AppUserId == user.Id);
 
-            var plan = subscription?.PricingPlan;
+            var commentsCount = await _context.Reviews
+                .CountAsync(r => r.AppUserId == user.Id);
 
-            var stats = new List<UserStatsViewModel>
-    {
-        new UserStatsViewModel { Title = "Reviews", Value = _context.Reviews.Count(r => r.AppUserId == user.Id).ToString(), Icon = "ti ti-star" },
-        new UserStatsViewModel { Title = "Comments", Value = _context.Reviews.Count(r => r.AppUserId == user.Id).ToString(), Icon = "ti ti-message" },
-        new UserStatsViewModel { Title = "Plan", Value = plan?.Name ?? "Free", Icon = "ti ti-crown" }
-    };
+            var reviewsCount = await _context.Reviews
+                .CountAsync(r => r.AppUserId == user.Id);
 
-            var model = new ProfileViewModel
+            var model = new HomeViewModel
             {
                 User = user,
-                Stats = stats,
-                Favorites = _context.Movies.Take(6).ToList(), // test üçün
-                PricingPlans = _context.PricingPlans.Include(p => p.Features).ToList()
+                Favorites = await _context.WishLists
+                    .Where(w => w.AppUserId == user.Id)
+                    .Select(w => w.Movie)
+                    .ToListAsync()
             };
+
+            ViewBag.FilmsWatched = filmsWatched;
+            ViewBag.CommentsCount = commentsCount;
+            ViewBag.ReviewsCount = reviewsCount;
 
             return View(model);
         }
 
-
-        // Edit profile (GET)
-        public async Task<IActionResult> Edit()
-        {
-            var user = await _userManager.GetUserAsync(User);
-            if (user == null) return RedirectToAction("Login", "Account");
-
-            var roles = await _userManager.GetRolesAsync(user);
-
-            var model = new UserViewModel
-            {
-                Id = user.Id,
-                UserName = user.UserName!,
-                Email = user.Email!,
-                Roles = roles.ToList()
-            };
-
-            return View(model);
-        }
-
-        // Edit profile (POST)
+        // POST: /Profile/UpdateProfile
         [HttpPost]
-        public async Task<IActionResult> Edit(UserViewModel model)
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> UpdateProfile(HomeViewModel model)
         {
-            var user = await _userManager.FindByIdAsync(model.Id);
+            if (model.User == null) return BadRequest();
+
+            var user = await _userManager.GetUserAsync(User);
             if (user == null) return NotFound();
 
-            if (!ModelState.IsValid) return View(model);
+            // Profile info update
+            user.FullName = model.User.FullName;
+            user.Email = model.User.Email;
+            user.UserName = model.User.UserName;
 
-            user.UserName = model.UserName;
-            user.Email = model.Email;
-
-            var result = await _userManager.UpdateAsync(user);
-            if (result.Succeeded)
+            // Avatar update
+            if (model.User.ProfilPhoto != null)
             {
-                TempData["Success"] = "Profile updated successfully!";
-                return RedirectToAction("Index");
+                var fileName = $"{Guid.NewGuid()}_{model.User.ProfilPhoto.FileName}";
+                var path = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot/assets/img", fileName);
+
+                using var stream = new FileStream(path, FileMode.Create);
+                await model.User.ProfilPhoto.CopyToAsync(stream);
+
+                user.ProfilPhotoUrl = $"/assets/img/{fileName}";
             }
 
-            foreach (var error in result.Errors)
-                ModelState.AddModelError("", error.Description);
+            // Password change
+            if (!string.IsNullOrEmpty(model.User.OldPassword) && !string.IsNullOrEmpty(model.User.NewPassword))
+            {
+                var result = await _userManager.ChangePasswordAsync(user, model.User.OldPassword, model.User.NewPassword);
+                if (!result.Succeeded)
+                {
+                    foreach (var error in result.Errors)
+                        ModelState.AddModelError("", error.Description);
 
-            return View(model);
-        }
+                    return View("Index", model);
+                }
+            }
 
-        // Delete account
-        public async Task<IActionResult> Delete()
-        {
-            var user = await _userManager.GetUserAsync(User);
-            if (user == null) return RedirectToAction("Login", "Account");
+            await _userManager.UpdateAsync(user);
+            TempData["Success"] = "Profile updated successfully!";
+            model.User = user;
 
-            return View(user);
-        }
-
-        [HttpPost, ActionName("Delete")]
-        public async Task<IActionResult> DeleteConfirmed()
-        {
-            var user = await _userManager.GetUserAsync(User);
-            if (user == null) return RedirectToAction("Login", "Account");
-
-            await _signInManager.SignOutAsync();
-            await _userManager.DeleteAsync(user);
-
-            return RedirectToAction("Index", "Home");
+            return View("Index", model);
         }
     }
 }

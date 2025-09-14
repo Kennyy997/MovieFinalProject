@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("MovieFinalProject.BusinessLogicLayer")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+8a4d4504fdb36eb0ab25872e06d432b2ab2f751a")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+aa6c45354690c6c0c82aee66391ad715e208b5fd")]
 [assembly: System.Reflection.AssemblyProductAttribute("MovieFinalProject.BusinessLogicLayer")]
 [assembly: System.Reflection.AssemblyTitleAttribute("MovieFinalProject.BusinessLogicLayer")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

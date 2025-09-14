@@ -15,31 +15,44 @@ namespace MovieFinalProject.Controllers
             _context = context;
         }
 
-        public async Task<IActionResult> Index()
+        public async Task<IActionResult> Index(int page = 1, int pageSize = 10)
         {
+            var totalMovies = await _context.Movies.CountAsync();
+
             var viewModel = new HomeViewModel
             {
                 sliders = await _context.Sliders.ToListAsync(),
+
                 Movies = await _context.Movies
                     .Include(m => m.Genre)
                     .Include(m => m.Country)
+                    .OrderBy(m => m.Id)
+                    .Skip((page - 1) * pageSize)
+                    .Take(pageSize)
                     .ToListAsync(),
+
                 ExpectedMovies = await _context.ExpectedMovies
                     .Include(em => em.Genre)
                     .ToListAsync(),
+
                 Genres = await _context.Genres.ToListAsync(),
                 Qualities = await _context.Qualitys.ToListAsync(),
                 Countries = await _context.Countries.ToListAsync(),
                 wishList = await _context.WishLists.ToListAsync(),
                 PricingPlans = await _context.PricingPlans
                     .Include(p => p.Features)
-                    .ToListAsync()
+                    .ToListAsync(),
+
+                CurrentPage = page,
+                TotalPages = (int)Math.Ceiling(totalMovies / (double)pageSize)
             };
+
             ViewBag.Genres = viewModel.Genres;
             ViewBag.Qualities = viewModel.Qualities;
 
             return View(viewModel);
         }
+
         public IActionResult Privacy() => View();
         public IActionResult WishList() => View();
         public IActionResult Settings() => View();
@@ -77,6 +90,32 @@ namespace MovieFinalProject.Controllers
             return Json(movies);
         }
 
+        [HttpGet]
+        public async Task<IActionResult> GetMovies(int page = 1, int pageSize = 10)
+        {
+            var totalMovies = await _context.Movies.CountAsync();
+            var movies = await _context.Movies
+                .Include(m => m.Genre)
+                .Include(m => m.Country)
+                .OrderBy(m => m.Id)
+                .Skip((page - 1) * pageSize)
+                .Take(pageSize)
+                .Select(m => new {
+                    m.Id,
+                    m.Title,
+                    Genre = m.Genre.Name,
+                    Country = m.Country.Name
+                })
+                .ToListAsync();
+
+            return Json(new
+            {
+                Movies = movies,
+                TotalMovies = totalMovies,
+                CurrentPage = page,
+                PageSize = pageSize
+            });
+        }
 
     }
 }

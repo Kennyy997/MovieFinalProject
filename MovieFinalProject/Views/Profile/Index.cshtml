@@ -1,128 +1,424 @@
-﻿@model MovieFinalProject.ViewModel.ProfileViewModel
-@{
-    ViewData["Title"] = "My Account";
-}
-
+﻿@model HomeViewModel
 <body>
-    <!-- page title -->
-    <section class="section section--first">
-        <div class="container">
-            <h1 class="section__title section__title--head">My Account</h1>
-            <ul class="breadcrumbs">
-                <li class="breadcrumbs__item"><a asp-controller="Home" asp-action="Index">Home</a></li>
-                <li class="breadcrumbs__item breadcrumbs__item--active">Profile</li>
-            </ul>
-        </div>
-    </section>
+	<section class="section section--first">
+		<div class="container">
+			<div class="row">
+				<div class="col-12">
+					<div class="section__wrap">
+						<!-- section title -->
+						<h1 class="section__title section__title--head">My HotFlix</h1>
+						<!-- end section title -->
+						<!-- breadcrumbs -->
+						<ul class="breadcrumbs">
+							<li class="breadcrumbs__item"><a href="index.html">Home</a></li>
+							<li class="breadcrumbs__item breadcrumbs__item--active">Profile</li>
+						</ul>
+						<!-- end breadcrumbs -->
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+	<!-- end page title -->
+	<!-- content -->
+	<div class="content">
+		<!-- profile -->
+			<div class="profile">
+				<div class="container">
+					<div class="row">
+						<div class="col-12">
+							<div class="profile__content">
+								<div class="profile__user">
+									<div class="profile__avatar">
+									<img src=@Model.User?.ProfilPhotoUrl  alt="">
+									</div>
+									<div class="profile__meta">
+										<h3>@Model.User?.UserName</h3>
+										<span>HOTFLIX ID: @Model.User?.Id</span>
+									</div>
+								</div>
+		
+								<!-- content tabs nav -->
+								<ul class="nav nav-tabs content__tabs content__tabs--profile" id="content__tabs" role="tablist">
+									<li class="nav-item" role="presentation">
+										<button id="1-tab" class="active" data-bs-toggle="tab" data-bs-target="#tab-1" type="button" role="tab" aria-controls="tab-1" aria-selected="true">Profile</button>
+									</li>
 
-    <!-- content -->
-    <div class="content">
-        <div class="profile">
-            <div class="container">
-                <div class="profile__content">
-                    <div class="profile__user">
-                        <div class="profile__avatar">
-                            <img src="@(!string.IsNullOrEmpty(Model.User.ProfilPhotoUrl)
-                                                                      ? Url.Content(Model.User.ProfilPhotoUrl)
-                                                                      : Url.Content("~/assets/img/user.svg"))" alt="profile" />
-                        </div>
-                        <div class="profile__meta">
-                            <h3>@Model.User.FullName</h3>
-                            <span>ID: @Model.User.Id</span>
-                        </div>
-                    </div>
+									<li class="nav-item" role="presentation">
+										<button  id="2-tab" data-bs-toggle="tab" data-bs-target="#tab-2" type="button" role="tab" aria-controls="tab-2" aria-selected="false">Subs</button>
+									</li>
 
-                    <!-- tabs -->
-                    <ul class="nav nav-tabs content__tabs content__tabs--profile" role="tablist">
-                        <li class="nav-item"><button class="active" data-bs-toggle="tab" data-bs-target="#tab-1" type="button">Profile</button></li>
-                        <li class="nav-item"><button data-bs-toggle="tab" data-bs-target="#tab-2" type="button">Subs</button></li>
-                        <li class="nav-item"><button data-bs-toggle="tab" data-bs-target="#tab-3" type="button">Favorites</button></li>
-                        <li class="nav-item"><button data-bs-toggle="tab" data-bs-target="#tab-4" type="button">Settings</button></li>
-                    </ul>
+									<li class="nav-item" role="presentation">
+										<button id="3-tab" data-bs-toggle="tab" data-bs-target="#tab-3" type="button" role="tab" aria-controls="taB\-3" aria-selected="false">Favorites</button>
+									</li>
 
-                    <!-- logout -->
-                    <form asp-controller="Account" asp-action="Logout" method="post">
-                        <button class="profile__logout" type="submit"><i class="ti ti-logout"></i> Logout</button>
-                    </form>
-                </div>
-            </div>
-        </div>
+									<li class="nav-item" role="presentation">
+										<button id="4-tab" data-bs-toggle="tab" data-bs-target="#tab-4" type="button" role="tab" aria-controls="tab-4" aria-selected="false">Settings</button>
+									</li>
+								</ul>
+								<!-- end content tabs nav -->
+								<!-- logout -->
+								<button class="profile__logout" type="button">
+									<i class="ti ti-logout"></i>
+									<span>Logout</span>
+								</button>
+								<!-- end logout -->
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		<div class="container">
+			<!-- content tabs -->
+			<div class="tab-content">
+				<div class="tab-pane fade show active" id="tab-1" role="tabpanel" aria-labelledby="1-tab" tabindex="0">
+					<div class="row">
+						@foreach(var stats in Model.appUsers)
+						{
+							<div class="col-12 col-md-6 col-xl-3">
+								<div class="stats">
+									<span>@stats.CurrentPlanName</span>
+									<p>@stats.CurrentPlanPrice</p>
+									<i class="ti ti-credit-card"></i>
+								</div>
+							</div>
+							<!-- end stats -->
+							<!-- stats -->
+							<div class="col-12 col-md-6 col-xl-3">
+								<div class="stats">
+									<span>Films watched</span>
+									<p>@stats.FilmsWatched</p>
+									<i class="ti ti-movie"></i>
+								</div>
+							</div>
+							<!-- end stats -->
+							<!-- stats -->
+							<div class="col-12 col-md-6 col-xl-3">
+								<div class="stats">
+									<span>Your comments</span>
+									<p>@stats.CommentsCount</p>
+									<i class="ti ti-message-circle"></i>
+								</div>
+							</div>
+							<!-- end stats -->
+							<!-- stats -->
+							<div class="col-12 col-md-6 col-xl-3">
+								<div class="stats">
+									<span>Your reviews</span>
+									<p>@stats.ReviewsCount</p>
+									<i class="ti ti-star-half-filled"></i>
+								</div>
+							</div>
+							<!-- end stats -->
+						}
+					
+					</div>
 
-        <div class="container">
-            <div class="tab-content">
-                <!-- PROFILE TAB -->
-                <div class="tab-pane fade show active" id="tab-1">
-                    <div class="row mt-3">
-                        @foreach (var stat in Model.Stats)
-                        {
-                            <div class="col-12 col-md-6 col-xl-3">
-                                <div class="stats text-center">
-                                    <span>@stat.Title</span>
-                                    <p>@stat.Value</p>
-                                    <i class="@stat.Icon"></i>
-                                </div>
-                            </div>
-                        }
-                    </div>
-                </div>
+					<div class="row">
+						<!-- dashbox -->
+						<div class="col-12 col-xl-6">
+							<div class="dashbox">
+								<div class="dashbox__title">
+									<h3><i class="ti ti-movie"></i> Movies for you</h3>
 
-                <!-- SUBS TAB -->
-                <div class="tab-pane fade" id="tab-2">
-                    <div class="row mt-3">
-                        @foreach (var plan in Model.PricingPlans)
-                        {
-                            <div class="col-12 col-md-6 col-lg-4 mb-4">
-                                <div class="plan p-3 border rounded">
-                                    <h5>@plan.Name</h5>
-                                    <span>@plan.Price <sub>@plan.Duration</sub></span>
-                                    <ul>
-                                        @foreach (var feature in plan.Features)
-                                        {
-                                            <li>@feature.PricingPlan</li>
-                                        }
-                                    </ul>
-                                </div>
-                            </div>
-                        }
-                    </div>
-                </div>
+									<div class="dashbox__wrap">
+										<a class="dashbox__refresh" href="#"><i class="ti ti-refresh"></i></a>
+										<a class="dashbox__more" href="catalog.html">View All</a>
+									</div>
+								</div>
 
-                <!-- FAVORITES TAB -->
-                <div class="tab-pane fade" id="tab-3">
-                    <div class="row mt-3">
-                        @foreach (var movie in Model.Favorites)
-                        {
-                            <div class="col-6 col-sm-4 col-lg-3 mb-3">
-                                <div class="card">
-                                    <img src="@movie.PosterUrl" class="card-img-top" alt="@movie.Title" />
-                                    <div class="card-body">
-                                        <h6 class="card-title">@movie.Title</h6>
-                                    </div>
-                                </div>
-                            </div>
-                        }
-                    </div>
-                </div>
+								<div class="dashbox__table-wrap dashbox__table-wrap--1">
+									<table class="dashbox__table">
+										<thead>
+											<tr>
+												<th>ID</th>
+												<th>TITLE</th>
+												<th>RATING</th>
+											</tr>
+										</thead>
 
-                <!-- SETTINGS TAB -->
-                <div class="tab-pane fade" id="tab-4">
-                    <form asp-controller="Profile" asp-action="UpdateProfile" method="post" enctype="multipart/form-data" class="mt-3">
-                        <input type="hidden" name="Id" value="@Model.User.Id" />
+										<tbody>
+											<tr>
+												@foreach(var movie in Model.Movies)
+												{
+													<td>
+														<div class="dashbox__table-text dashbox__table-text--grey">@movie.Id</div>
+													</td>
+													<td>
+														<div class="dashbox__table-text"><a asp-controller="details"asp-action="index">@movie.Title</a></div>
+													</td>
+													
+													<td>
+														<div class="dashbox__table-text dashbox__table-text--rate"><i class="ti ti-star"></i> @movie.Rating</div>
+													</td>
+												}
+											</tr>
+										</tbody>
+									</table>
+								</div>
+							</div>
+						</div>
+						<!-- end dashbox -->
+						<!-- dashbox -->
+						<div class="col-12 col-xl-6">
+							<div class="dashbox">
+								<div class="dashbox__title">
+									<h3><i class="ti ti-star-half-filled"></i> Latest reviews</h3>
 
-                        <div class="mb-3">
-                            <label>Full Name</label>
-                            <input type="text" name="FullName" value="@Model.User.FullName" class="form-control" />
-                        </div>
+									<div class="dashbox__wrap">
+										<a class="dashbox__refresh" href="#"><i class="ti ti-refresh"></i></a>
+										<a class="dashbox__more" href="#">View All</a>
+									</div>
+								</div>
 
-                        <div class="mb-3">
-                            <label>Profile Photo</label>
-                            <input type="file" name="ProfilPhoto" class="form-control" />
-                        </div>
+								<div class="dashbox__table-wrap dashbox__table-wrap--2">
+									<table class="dashbox__table">
+										<thead>
+											<tr>
+												<th>ID</th>
+												<th>ITEM</th>
+												<th>AUTHOR</th>
+												<th>RATING</th>
+											</tr>
+										</thead>
 
-                        <button type="submit" class="btn btn-primary">Save</button>
-                    </form>
-                </div>
-            </div>
-        </div>
-    </div>
+										<tbody>
+											<tr>
+												@foreach(var review in Model.Reviews)
+												{
+													<td>
+														<div class="dashbox__table-text dashbox__table-text--grey">@review.Id</div>
+													</td>
+													<td>
+														<div class="dashbox__table-text"><a asp-controller="details" asp-action="index">@review.Movie.Title</a></div>
+													</td>
+													<td>
+														<div class="dashbox__table-text">@review.AppUser.UserName</div>
+													</td>
+													<td>
+														<div class="dashbox__table-text dashbox__table-text--rate"><i class="ti ti-star"></i> @review.Rating</div>
+													</td>
+												}
+											</tr>
+										</tbody>
+									</table>
+								</div>
+							</div>
+						</div>
+						<!-- end dashbox -->
+					</div>
+				</div>
+
+				<div class="tab-pane fade" id="tab-2" role="tabpanel" aria-labelledby="2-tab" tabindex="0">
+					<div class="row">
+						<!-- plan -->
+						<div class="section section--notitle">
+							<div class="container">
+								<div class="row">
+									@foreach (var plan in Model.PricingPlans)
+									{
+										<div class="col-12 col-md-6 col-lg-4 mb-4">
+											<div class="plan @(plan.Name == "Premium" ? "plan--orange" : plan.Name == "Cinematic" ? "plan--red" : "")">
+												<h3 class="plan__title">@plan.Name</h3>
+												<span class="plan__price">@plan.Price$ <sub>@plan.Duration</sub></span>
+												<ul class="plan__list">
+													@foreach (var feature in plan.Features)
+													{
+														<li class="plan__item @(feature.IsAvailable ? "" : "plan__item--none")">
+															<i class="@(feature.IsAvailable ? "ti ti-circle-check" : "ti ti-circle-minus")"></i>
+															@feature.Description
+														</li>
+													}
+												</ul>
+												<button class="plan__btn" type="button" data-bs-toggle="modal" data-bs-target="#plan-modal" data-plan-id="@plan.Id">
+													Choose Plan
+												</button>
+											</div>
+										</div>
+									}
+								</div>
+							</div>
+						</div>
+						<!-- Plan Modal -->
+						<div class="modal fade" id="plan-modal" tabindex="-1" aria-hidden="true">
+							<div class="modal-dialog modal-dialog-centered">
+								<div class="modal-content">
+									<div class="modal__content">
+										<button class="modal__close" type="button" data-bs-dismiss="modal">
+											<i class="ti ti-x"></i>
+										</button>
+
+										<form asp-action="SubscribePlan" asp-controller="Profile" method="post" class="modal__form">
+											@Html.AntiForgeryToken()
+											<h4 class="modal__title">Select Plan</h4>
+
+											<div class="sign__group">
+												<label>Full Name</label>
+												<input type="text" name="FullName" class="sign__input" placeholder="Full name" required value="@Model.User?.FullName">
+											</div>
+
+											<div class="sign__group">
+												<label>Email</label>
+												<input type="email" name="Email" class="sign__input" placeholder="example@domain.com" required value="@Model.User?.Email">
+											</div>
+
+											<div class="sign__group">
+												<label>Choose plan:</label>
+												<select class="sign__select" name="PlanId" id="plan-select" required>
+													@foreach (var plan in Model.PricingPlans)
+													{
+														<option value="@plan.Id">@plan.Name - @plan.Price$ (@plan.Duration)</option>
+													}
+												</select>
+											</div>
+
+											<div class="sign__group">
+												<label>Payment method:</label>
+												<ul class="sign__radio">
+													<li>
+														<input id="type1" type="radio" name="PaymentMethod" value="card" checked>
+														<label for="type1">Card</label>
+													</li>
+													<li>
+														<input id="type2" type="radio" name="PaymentMethod" value="paypal">
+														<label for="type2">PayPal</label>
+													</li>
+												</ul>
+											</div>
+
+											<button type="submit" class="sign__btn sign__btn--modal">
+												<span>Proceed</span>
+											</button>
+										</form>
+									</div>
+								</div>
+							</div>
+						</div>
+
+				<div class="tab-pane fade" id="tab-3" role="tabpanel" aria-labelledby="3-tab" tabindex="0">
+					<div class="row">
+						@foreach(var favorite in Model.Favorites)
+						{
+							<div class="col-6 col-sm-4 col-lg-3 col-xl-2">
+								<div class="item">
+									<div class="item__cover">
+										<img src=@favorite.PosterUrl alt="">
+										<a asp-controller ="details" asp-action="index" class="item__play">
+											<i class="ti ti-player-play-filled"></i>
+										</a>
+										<span class="item__rate item__rate--green">@favorite.Rating</span>
+										<button class="item__favorite item__favorite--active" type="button"><i class="ti ti-bookmark"></i></button>
+									</div>
+									<div class="item__content">
+										<h3 class="item__title"><a asp-controller="details" asp-action="index">@favorite.Title</a></h3>
+										<span class="item__category">
+											@foreach(var genre in favorite.Genre.Name)
+											{
+												<a href="#">@genre</a>
+
+											}
+										</span>
+									</div>
+								</div>
+							</div>
+							<!-- end item -->
+						}
+						
+					</div>
+				</div>
+
+				<div class="tab-pane fade" id="tab-4" role="tabpanel" aria-labelledby="4-tab" tabindex="0">
+					<div class="row">
+						<!-- details form -->
+						<div class="col-12 col-lg-6">
+							<form asp-action="UpdateDetails" asp-controller="Profile" method="post" enctype="multipart/form-data" class="sign__form sign__form--full">
+								@Html.AntiForgeryToken()
+								<div class="row">
+									<div class="col-12">
+										<h4 class="sign__title">Profile details</h4>
+									</div>
+
+									<div class="col-12 col-md-6 col-lg-12 col-xl-6">
+										<div class="sign__group">
+											<label class="sign__label" for="username">Username</label>
+											<input id="username" type="text" name="User.UserName" class="sign__input" value="@Model.User?.UserName">
+										</div>
+									</div>
+
+									<div class="col-12 col-md-6 col-lg-12 col-xl-6">
+										<div class="sign__group">
+											<label class="sign__label" for="email">Email</label>
+											<input id="email" type="text" name="User.Email" class="sign__input" value="@Model.User?.Email">
+										</div>
+									</div>
+
+									<div class="col-12 col-md-6 col-lg-12 col-xl-6">
+										<div class="sign__group">
+											<label class="sign__label" for="fname">Name</label>
+											<input id="fname" type="text" name="User.FullName" class="sign__input" value="@Model.User?.FullName">
+										</div>
+									</div>
+
+									<div class="col-12 col-md-6 col-lg-12 col-xl-6">
+										<div class="sign__group">
+											<label class="sign__label" for="sign__gallery-upload">Avatar</label>
+											<div class="sign__gallery">
+												<label id="gallery1" for="sign__gallery-upload">Upload (40x40)</label>
+												<input data-name="#gallery1" id="sign__gallery-upload" name="User.ProfilPhoto" class="sign__gallery-upload" type="file" accept=".png, .jpg, .jpeg">
+											</div>
+										</div>
+									</div>
+
+									<div class="col-12">
+										<button class="sign__btn sign__btn--small" type="submit">Save</button>
+									</div>
+								</div>
+							</form>
+						</div>
+						<!-- end details form -->
+						<!-- password form -->
+						<div class="col-12 col-lg-6">
+							<form asp-action="ChangePassword" asp-controller="Profile" method="post" class="sign__form sign__form--full">
+								@Html.AntiForgeryToken()
+								<div class="row">
+									<div class="col-12">
+										<h4 class="sign__title">Change password</h4>
+									</div>
+
+									<div class="col-12 col-md-6 col-lg-12 col-xl-6">
+										<div class="sign__group">
+											<label class="sign__label" for="oldpass">Old password</label>
+											<input id="oldpass" type="password" name="OldPassword" class="sign__input">
+										</div>
+									</div>
+
+									<div class="col-12 col-md-6 col-lg-12 col-xl-6">
+										<div class="sign__group">
+											<label class="sign__label" for="newpass">New password</label>
+											<input id="newpass" type="password" name="NewPassword" class="sign__input">
+										</div>
+									</div>
+
+									<div class="col-12 col-md-6 col-lg-12 col-xl-6">
+										<div class="sign__group">
+											<label class="sign__label" for="confirmpass">Confirm new password</label>
+											<input id="confirmpass" type="password" name="ConfirmPassword" class="sign__input">
+										</div>
+									</div>
+
+									<div class="col-12">
+										<button class="sign__btn sign__btn--small" type="submit">Change</button>
+									</div>
+								</div>
+							</form>
+						</div>
+						<!-- end password form -->
+					</div>
+				</div>
+
+			</div>
+			<!-- end content tabs -->
+		</div>
+	</div>
+	<!-- end content -->
 </body>

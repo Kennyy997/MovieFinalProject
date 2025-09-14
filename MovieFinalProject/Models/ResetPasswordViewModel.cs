@@ -4,11 +4,20 @@ namespace MovieFinalProject.Models
 {
     public class ResetPasswordViewModel
     {
-        public required string NewPassword { get; set; }
+        [Required]
+        public string Email { get; set; } = null!;
+
+        [Required]
+        public string Token { get; set; } = null!;
+
+        [Required(ErrorMessage = "New password is required")]
         [DataType(DataType.Password)]
-        [Compare("NewPassword", ErrorMessage = "Passwords do not match.")]
-        public required string ConfirmPassword { get; set; }
-        public required string ResetToken {  get; set; }
-        public required string Email { get; set; }
+        [MinLength(6, ErrorMessage = "Password must be at least 6 characters")]
+        public string NewPassword { get; set; } = null!;
+
+        [Required(ErrorMessage = "Please confirm your new password")]
+        [DataType(DataType.Password)]
+        [Compare("NewPassword", ErrorMessage = "Passwords do not match")]
+        public string ConfirmPassword { get; set; } = null!;
     }
 }

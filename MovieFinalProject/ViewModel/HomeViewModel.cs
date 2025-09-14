@@ -1,4 +1,6 @@
-﻿using System.ComponentModel.DataAnnotations.Schema;
+﻿using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
+using AutoMapper;
 using MovieFinalProject.Data;
 using MovieFinalProject.DataAccessLayer.Entities;
 using MovieFinalProject.DataContext.Entities;
@@ -6,8 +8,9 @@ namespace MovieFinalProject.ViewModel
 {
     public class HomeViewModel
     {
-    
-        public List<Movie> Movies { get; set; } = new List<Movie>();
+
+        public List<Movie> Movies { get; set; } = new List<Movie>(); 
+        public Movie? Movie { get; set; }
         public List<Genre> Genres { get; set; } = new List<Genre>();
         public List<Country> Countries { get; set; } = new List<Country>();
         public List<Review> Reviews { get; set; } = new List<Review>();
@@ -18,8 +21,14 @@ namespace MovieFinalProject.ViewModel
         public List<PricingFeature> PricingFeatures { get; set; } = new List<PricingFeature>();
         public List<Slider> sliders { get; set; }= new List<Slider>();
         public List<WishList> wishList { get; set; } = new List<WishList>();
+        public int CurrentPage { get; internal set; }
+        public int TotalPages { get; internal set; }
 
         public List<UserStatsViewModel> UserStatsViewModels = new List<UserStatsViewModel>();
+        public List<Movie> Favorites { get; set; } = new List<Movie>();
+        public List<UserStatsViewModel> Stats { get; set; } = new List<UserStatsViewModel>();
+        public AppUser? User { get; set; }
+
 
     }
 }

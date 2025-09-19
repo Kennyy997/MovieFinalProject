@@ -1,66 +1,63 @@
-﻿using Microsoft.AspNetCore.Identity;
+﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-using MovieFinalProject.Areas.Admin.Controllers;
 using MovieFinalProject.DataAccessLayer;
-using MovieFinalProject.DataContext.Entities;
+using System.Security.Claims;
 
-namespace MovieFinalProject.Controllers
+[Authorize]
+public class WishListController : Controller
 {
-    public class WishListController : AdminController
+    private readonly AppDbContext _context;
+
+    public WishListController(AppDbContext context)
     {
-        private readonly AppDbContext _context;
-        private readonly UserManager<AppUser> _userManager;
-
-        public WishListController(AppDbContext context, UserManager<AppUser> userManager)
-        {
-            _context = context;
-            _userManager = userManager;
-        }
-
-        public async Task<IActionResult> Index()
-        {
-            var user = await _userManager.GetUserAsync(User);
-            var wishList = await _context.WishLists
-                .Where(w => w.AppUserId == user.Id)
-                .Include(w => w.Movie)
-                .ToListAsync();
-
-            return View(wishList);
-        }
-
-        // Əlavə etmək
-        public async Task<IActionResult> Add(int movieId)
-        {
-            var user = await _userManager.GetUserAsync(User);
-
-            bool alreadyExists = _context.WishLists
-                .Any(w => w.AppUserId == user.Id && w.MovieId == movieId);
-
-            if (!alreadyExists)
-            {
-                var wish = new WishList
-                {
-                    AppUserId = user.Id,
-                    MovieId = movieId
-                };
-
-                _context.WishLists.Add(wish);
-                await _context.SaveChangesAsync();
-            }
-
-            return RedirectToAction("Index");
-        }
-        public async Task<IActionResult> Remove(int id)
-        {
-            var wish = await _context.WishLists.FindAsync(id);
-            if (wish != null)
-            {
-                _context.WishLists.Remove(wish);
-                await _context.SaveChangesAsync();
-            }
-
-            return RedirectToAction("Index");
-        }
+        _context = context;
     }
+
+    [HttpPost]
+    public IActionResult AddToFavorites([FromBody] AddFavoriteModel model)
+    {
+        var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+        if (userId == null)
+            return Unauthorized(new { success = false, error = "User not logged in." });
+
+        var movie = _context.Movies.FirstOrDefault(m => m.Id == model.MovieId);
+        if (movie == null)
+            return NotFound(new { success = false, error = "Movie not found." });
+
+        // eyni film 2 dəfə əlavə olunmasın
+        var alreadyExists = _context.WishLists
+            .Any(w => w.AppUserId == userId && w.MovieId == model.MovieId);
+
+        if (!alreadyExists)
+        {
+            var wish = new WishList
+            {
+                AppUserId = userId,
+                MovieId = model.MovieId
+            };
+            _context.WishLists.Add(wish);
+            _context.SaveChanges();
+        }
+
+        return Ok(new { success = true });
+    }
+
+    // Profil üçün Favoritləri göstərmək
+    public IActionResult UserFavorites()
+    {
+        var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+
+        var favorites = _context.WishLists
+            .Where(w => w.AppUserId == userId)
+            .Include(w => w.Movie)
+            .ToList();
+
+        return View(favorites); 
+    }
+}
+
+public class AddFavoriteModel
+{
+    public int MovieId { get; set; }
 }

@@ -18,6 +18,7 @@
         public int PlanId { get; set; }           
         public required string Description { get; set; }
         public bool IsAvailable { get; set; }
+
         public PricingPlan? PricingPlan { get; set; }   
     }
 }

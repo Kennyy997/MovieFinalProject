@@ -266,52 +266,73 @@
 	<script src="~/assets/js/photoswipe.min.js"></script>
 	<script src="~/assets/js/photoswipe-ui-default.min.js"></script>
 	<script src="~/assets/js/main.js"></script>
-	
 
 	<script>
-		const searchInput = document.getElementById("movieSearch");
-		const resultsDiv = document.getElementById("searchResults");
+		document.addEventListener("DOMContentLoaded", function() {
 
-		// Show results dropdown
-		searchInput.addEventListener("keyup", function() {
-			let term = this.value.trim();
+			const searchInput = document.getElementById("movieSearch");
+			const resultsDiv = document.getElementById("searchResults");
 
-			if (term.length < 1) {
-				resultsDiv.innerHTML = "";
-				resultsDiv.style.display = "none";
-				return;
+			if (!searchInput || !resultsDiv) return;
+
+			function searchMovies() {
+				const term = searchInput.value.trim();
+
+				if (term.length < 1) {
+					resultsDiv.innerHTML = "";
+					resultsDiv.style.display = "none";
+					return;
+				}
+
+				fetch(`/Home/Search?term=${encodeURIComponent(term)}`)
+					.then(res => res.json())
+					.then(data => {
+						resultsDiv.innerHTML = "";
+
+						if (!data || data.length === 0) {
+							resultsDiv.innerHTML = "<p>No movies found</p>";
+							resultsDiv.style.display = "block";
+							return;
+						}
+
+						data.forEach(movie => {
+							const movieDiv = document.createElement("div");
+							movieDiv.classList.add("d-flex", "align-items-center", "mb-2");
+
+							// Yaratdığımız linki id və type görə yönləndiririk
+							const detailsUrl = movie.isExpected
+								? `/Details/Index2/${movie.id}`
+								: `/Details/index/${movie.id}`;
+
+							movieDiv.innerHTML = `
+								<img src="${movie.imageUrl}" alt="${movie.title}" width="50" height="70" class="me-2" />
+								<a href="${detailsUrl}">${movie.title}</a>
+							`;
+
+							resultsDiv.appendChild(movieDiv);
+						});
+
+						resultsDiv.style.display = "block";
+					})
+					.catch(err => {
+						console.error("Search error:", err);
+						resultsDiv.innerHTML = "<p>Error occurred</p>";
+						resultsDiv.style.display = "block";
+					});
 			}
 
-			fetch(`/Movie/Search?term=${encodeURIComponent(term)}`)
-				.then(res => res.json())
-				.then(data => {
-					resultsDiv.innerHTML = "";
+			searchInput.addEventListener("input", searchMovies);
 
-					if (data.length === 0) {
-						resultsDiv.innerHTML = "<p>No movies found</p>";
-						resultsDiv.style.display = "block";
-						return;
-					}
+			const searchBtn = document.querySelector(".header__search-button");
+			if (searchBtn) searchBtn.addEventListener("click", searchMovies);
 
-					data.forEach(movie => {
-						const movieDiv = document.createElement("div");
-						movieDiv.classList.add("d-flex", "align-items-center", "mb-2");
-						movieDiv.innerHTML = `
-							<img src="/uploads/sliders/${movie.imageUrl}" alt="${movie.title}" width="50" height="70" class="me-2" />
-							<a href="/Movie/Details/${movie.id}">${movie.title}</a>
-						`;
-						resultsDiv.appendChild(movieDiv);
-					});
-
-					resultsDiv.style.display = "block";
-				});
+			window.closeSearch = function() {
+				searchInput.value = "";
+				resultsDiv.innerHTML = "";
+				resultsDiv.style.display = "none";
+			};
 		});
 
-		function closeSearch() {
-			searchInput.value = "";
-			resultsDiv.innerHTML = "";
-			resultsDiv.style.display = "none";
-		}
 	</script>
 
 

@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using MovieFinalProject.DataAccessLayer;
+using MovieFinalProject.DataAccessLayer.Migrations;
 using MovieFinalProject.DataContext.Entities;
 using MovieFinalProject.ViewModel;
 
@@ -33,14 +34,18 @@ namespace MovieFinalProject.Controllers
 
             var reviewsCount = await _context.Reviews
                 .CountAsync(r => r.AppUserId == user.Id);
-
+            var wishList = await _context.WishLists
+                          .Include(w => w.Movie)
+                          .ThenInclude(m => m.Genre)
+                          .Where(w => w.AppUserId == user.Id)
+                          .ToListAsync();
             var model = new HomeViewModel
             {
                 User = user,
-                Favorites = await _context.WishLists
-                    .Where(w => w.AppUserId == user.Id)
-                    .Select(w => w.Movie)
-                    .ToListAsync()
+                WishLists = await _context.WishLists
+                         .Include(w => w.Movie)
+                         .Where(w => w.AppUserId == user.Id)
+                         .ToListAsync()
             };
 
             ViewBag.FilmsWatched = filmsWatched;
@@ -96,5 +101,40 @@ namespace MovieFinalProject.Controllers
 
             return View("Index", model);
         }
+        [Authorize]
+        [HttpPost]
+        public IActionResult AddToFavorites([FromBody] int movieId)
+        {
+            var userId = _userManager.GetUserId(User);
+
+            var exists = _context.WishLists.Any(w => w.AppUserId == userId && w.MovieId == movieId);
+            if (exists)
+                return Json(new { success = false, error = "Already in favorites" });
+
+            var wish = new WishList
+            {
+                AppUserId = userId,
+                MovieId = movieId
+            };
+
+            _context.WishLists.Add(wish);
+            _context.SaveChanges();
+
+            return Json(new { success = true });
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> RemoveFromFavorites([FromBody] int movieId)
+        {
+            var userId = _userManager.GetUserId(User);
+            var wish = await _context.WishLists.FirstOrDefaultAsync(w => w.AppUserId == userId && w.MovieId == movieId);
+            if (wish == null) return Json(new { success = false, error = "Not found" });
+
+            _context.WishLists.Remove(wish);
+            await _context.SaveChangesAsync();
+
+            return Json(new { success = true });
+        }
+
     }
 }

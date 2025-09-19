@@ -178,6 +178,5 @@ wwwroot\uploads\8.jpg
 wwwroot\uploads\sliders\04ecd0e8-aea0-4f9f-b64a-35a6ec81a7bc.jpg
 wwwroot\uploads\sliders\0b565935-af99-43ff-ad65-7e41556c7b9e.png
 wwwroot\uploads\sliders\4f3cd936-9697-4e90-a8c0-01b435cd4b82.jpg
-wwwroot\uploads\sliders\62284aed-6b27-45f5-b683-77f949fcfcbc.jpeg
 wwwroot\uploads\sliders\9b9b0cf6-5612-4e66-b467-f84e3b563f87.jpg
 wwwroot\uploads\sliders\e995c53e-153c-440c-b6b7-e48f45d7f1c5.jpg

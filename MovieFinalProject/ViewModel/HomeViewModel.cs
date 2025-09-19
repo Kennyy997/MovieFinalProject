@@ -23,6 +23,7 @@ namespace MovieFinalProject.ViewModel
         public List<WishList> wishList { get; set; } = new List<WishList>();
         public int CurrentPage { get; internal set; }
         public int TotalPages { get; internal set; }
+        public List<WishList> WishLists { get; set; } = new List<WishList> ();
 
         public List<UserStatsViewModel> UserStatsViewModels = new List<UserStatsViewModel>();
         public List<Movie> Favorites { get; set; } = new List<Movie>();

@@ -256,4 +256,32 @@
 
     // ilk dəfə yüklə
     loadMovies();
+          document.addEventListener("DOMContentLoaded", function() {
+        const filterBtn = document.querySelector('.filter__btn');
+        const genreSelect = document.getElementById('filter__genre');
+
+        if (filterBtn && genreSelect) {
+            filterBtn.addEventListener('click', function() {
+                const genreId = genreSelect.value;
+
+                // URL qururuq
+                let url = '/Home/Index';
+                if (genreId && genreId !== '0') {
+                    url += '?genre=' + genreId;
+                }
+
+                // Səhifəni reload edirik
+                window.location.href = url;
+            });
+        }
+
+        // Apply edildikdən sonra seçilmiş janrı göstərmək
+        // ViewBag.SelectedGenre Controller-dan gəlir
+        const selectedGenre = '@ViewBag.SelectedGenre';
+        if (selectedGenre) {
+            genreSelect.value = selectedGenre;
+        } else {
+            genreSelect.value = '0'; // Default: All genres
+        }
+    });
 </script>

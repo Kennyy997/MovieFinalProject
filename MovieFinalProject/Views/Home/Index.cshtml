@@ -85,9 +85,12 @@
                                     <i class="ti ti-player-play-filled"></i>
                                 </a>
                                 <span class="item__rate item__rate--green">@movie.Rating</span>
-                                <button class="item__favorite add-to-favorites" data-movie-id="@movie.Id" type="button">
+                                <button class="item__favorite add-to-favorites"
+                                        data-movie-id="@movie.Id"
+                                        type="button">
                                     <i class="ti ti-bookmark"></i>
                                 </button>
+
                             </div>
                             <div class="item__content">
                                 <h3 class="item__title">
@@ -293,29 +296,45 @@
             document.getElementById("plan-select").value = planId;
         });
     });
-document.querySelectorAll(".add-to-favorites").forEach(btn => {
-    btn.addEventListener("click", function(){
-        const movieId = this.dataset.movieId;
-        const token = document.querySelector("input[name='__RequestVerificationToken']").value;
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            document.querySelectorAll(".add-to-favorites").forEach(btn => {
+                btn.addEventListener("click", function () {
+                    const button = this.closest("button"); // həmişə button-u götür
+                    const movieId = button.dataset.movieId;
+                    const token = document.querySelector("input[name='__RequestVerificationToken']").value;
 
-        fetch('/Profile/AddToFavorites', {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-                'RequestVerificationToken': token
-            },
-            body: JSON.stringify({ MovieId: parseInt(movieId) })
-        })
-        .then(res => res.json())
-        .then(data => {
-            if(data.success){
-                alert("Added to favorites!");
-            } else {
-                alert(data.error);
-            }
+                    fetch('/WishList/ToggleFavorite', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'RequestVerificationToken': token
+                        },
+                        body: JSON.stringify({ movieId: parseInt(movieId) })
+                    })
+                    .then(res => res.json())
+                    .then(data => {
+                        if (data.success) {
+                            if (data.isFavorite) {
+                                button.classList.add("item__favorite--active");  // aktivləşdir
+                            } else {
+                                button.classList.remove("item__favorite--active"); // çıxart
+                            }
+                        } else {
+                            alert("⚠️ " + data.error);
+                        }
+                    })
+                    .catch(() => alert("❌ Server error"));
+                });
+            });
         });
+</script>
+
+
+
+
     });
-});
+
 
         var planButtons = document.querySelectorAll(".plan__btn");
     planButtons.forEach(btn => {
@@ -344,15 +363,63 @@ document.querySelectorAll(".add-to-favorites").forEach(btn => {
             window.location.href = "/PricingPlan/Index";
         });
     });
-    document.querySelector('.filter__btn').addEventListener('click', function() {
-        var genre = document.getElementById('filter__genre').value;
-        var quality = document.getElementById('filter__quality').value;
+      document.addEventListener("DOMContentLoaded", function() {
+        const filterBtn = document.querySelector('.filter__btn');
+        const genreSelect = document.getElementById('filter__genre');
 
-        // Saytı reload edərək query param ilə göndəririk
-        var url = `/Home/Index?genre=${genre}&quality=${quality}`;
-        window.location.href = url;
+        if (filterBtn && genreSelect) {
+            filterBtn.addEventListener('click', function() {
+                const genreId = genreSelect.value;
+
+                // URL qururuq
+                let url = '/Home/Index';
+                if (genreId && genreId !== '0') {
+                    url += '?genre=' + genreId;
+                }
+
+                // Səhifəni reload edirik
+                window.location.href = url;
+            });
+        }
+
+        // Apply edildikdən sonra seçilmiş janrı göstərmək
+        // ViewBag.SelectedGenre Controller-dan gəlir
+        const selectedGenre = '@ViewBag.SelectedGenre';
+        if (selectedGenre) {
+            genreSelect.value = selectedGenre;
+        } else {
+            genreSelect.value = '0'; // Default: All genres
+        }
+    });
+           <script>
+    document.querySelectorAll(".add-to-favorites").forEach(btn => {
+        btn.addEventListener("click", function() {
+            const movieId = this.dataset.movieId;
+            const token = document.querySelector("input[name='__RequestVerificationToken']").value;
+
+            fetch('/WishList/AddToFavorites', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'RequestVerificationToken': token
+                },
+                body: JSON.stringify({ movieId: parseInt(movieId) })
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data.success) {
+                    this.classList.add("item__favorite--active"); // ikon dəyişir
+                } else {
+                    alert(data.error);
+                }
+            })
+            .catch(() => alert("Server error"));
+        });
     });
 </script>
+
+    });
+
 
 
 }

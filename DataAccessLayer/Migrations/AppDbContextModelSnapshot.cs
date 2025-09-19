@@ -354,6 +354,12 @@ namespace MovieFinalProject.DataAccessLayer.Migrations
                     b.Property<string>("ConfirmPassword")
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<int?>("CurrentPlanId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("CurrentPlanName")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<string>("Email")
                         .HasMaxLength(256)
                         .HasColumnType("nvarchar(256)");
@@ -405,6 +411,9 @@ namespace MovieFinalProject.DataAccessLayer.Migrations
                     b.Property<bool>("PhoneNumberConfirmed")
                         .HasColumnType("bit");
 
+                    b.Property<DateTime?>("PlanExpiryDate")
+                        .HasColumnType("datetime2");
+
                     b.Property<string>("ProfilPhotoUrl")
                         .HasColumnType("nvarchar(max)");
 
@@ -434,6 +443,8 @@ namespace MovieFinalProject.DataAccessLayer.Migrations
                         .HasColumnType("int");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("CurrentPlanId");
 
                     b.HasIndex("NormalizedEmail")
                         .HasDatabaseName("EmailIndex");
@@ -776,9 +787,15 @@ namespace MovieFinalProject.DataAccessLayer.Migrations
 
             modelBuilder.Entity("MovieFinalProject.DataContext.Entities.AppUser", b =>
                 {
+                    b.HasOne("MovieFinalProject.DataContext.Entities.PricingPlan", "CurrentPlan")
+                        .WithMany()
+                        .HasForeignKey("CurrentPlanId");
+
                     b.HasOne("MovieFinalProject.DataContext.Entities.PricingPlan", "Subscription")
                         .WithMany()
                         .HasForeignKey("SubscriptionId");
+
+                    b.Navigation("CurrentPlan");
 
                     b.Navigation("Subscription");
                 });

@@ -26,5 +26,6 @@ public class Movie : BaseEntity
     public Country? Country { get; set; }
     public List<Slider> sliders { get; set; } = new List<Slider>();
     public List<Review>? Reviews { get; set; }
+    public List<WishList>? WishList { get; set; }
     
 }

@@ -1,17 +1,22 @@
+﻿using System.Security.Claims;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using MovieFinalProject.DataAccessLayer;
 using MovieFinalProject.DataAccessLayer.Entities;
+using MovieFinalProject.DataContext.Entities;
 using MovieFinalProject.ViewModel;
 
 namespace MovieFinalProject.Controllers
 {
     public class HomeController : Controller
     {
+        private readonly UserManager<AppUser> _userManager;
         private readonly AppDbContext _context;
 
-        public HomeController(AppDbContext context)
+        public HomeController(UserManager<AppUser> userManager, AppDbContext context)
         {
+            _userManager = userManager;
             _context = context;
         }
 
@@ -87,28 +92,6 @@ namespace MovieFinalProject.Controllers
         }
 
         [HttpGet]
-        public IActionResult Search(string term)
-        {
-            if (string.IsNullOrWhiteSpace(term))
-            {
-                return Json(new List<object>());
-            }
-
-            var movies = _context.Movies
-                .Where(m => m.Title.ToLower().Contains(term.ToLower()))
-                .Select(m => new
-                {
-                    m.Id,
-                    m.Title,
-                    imageUrl = m.PosterUrl
-                })
-                .Take(10)
-                .ToList();
-
-            return Json(movies);
-        }
-
-        [HttpGet]
         public async Task<IActionResult> GetMovies(int page = 1, int pageSize = 10)
         {
             var totalMovies = await _context.Movies.CountAsync();
@@ -118,7 +101,8 @@ namespace MovieFinalProject.Controllers
                 .OrderBy(m => m.Id)
                 .Skip((page - 1) * pageSize)
                 .Take(pageSize)
-                .Select(m => new {
+                .Select(m => new
+                {
                     m.Id,
                     m.Title,
                     Genre = m.Genre.Name,
@@ -133,6 +117,76 @@ namespace MovieFinalProject.Controllers
                 CurrentPage = page,
                 PageSize = pageSize
             });
+        }
+        [HttpGet]
+        public IActionResult Search(string term)
+        {
+            if (string.IsNullOrWhiteSpace(term))
+                return Json(new List<object>());
+
+            var movies = _context.Movies
+                .Select(m => new
+                {
+                    m.Id,
+                    m.Title,
+                    imageUrl = m.PosterUrl,
+                    isExpected = false // normal movie
+                })
+                .Where(m => m.Title.ToLower().Contains(term.ToLower()));
+
+            var expected = _context.ExpectedMovies
+                .Select(em => new
+                {
+                    em.Id,
+                    em.Title,
+                    imageUrl = em.PosterUrl,
+                    isExpected = true // expected movie
+                })
+                .Where(em => em.Title.ToLower().Contains(term.ToLower()));
+
+            var combined = movies.Concat(expected).Take(10).ToList();
+
+            return Json(combined);
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public IActionResult ToggleFavorite([FromBody] ToggleFavoriteDto dto)
+        {
+            var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+            if (userId == null)
+                return Json(new { success = false, error = "Giriş etməlisiniz." });
+
+            var existing = _context.WishLists
+                .FirstOrDefault(x => x.MovieId == dto.MovieId && x.AppUserId == userId);
+
+            if (existing != null)
+            {
+                // artıq varsa → sil
+                _context.WishLists.Remove(existing);
+                _context.SaveChanges();
+
+                return Json(new { success = true, isFavorite = false });
+            }
+            else
+            {
+                // yoxdursa → əlavə et
+                var newWish = new WishList
+                {
+                    AppUserId = userId,
+                    MovieId = dto.MovieId
+                };
+
+                _context.WishLists.Add(newWish);
+                _context.SaveChanges();
+
+                return Json(new { success = true, isFavorite = true });
+            }
+        }
+
+        public class ToggleFavoriteDto
+        {
+            public int MovieId { get; set; }
         }
 
     }

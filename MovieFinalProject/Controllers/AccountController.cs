@@ -161,7 +161,7 @@ namespace Restaurant.Controllers
         {
             await _signInManager.SignOutAsync();
 
-            return RedirectToAction(nameof(Login));
+            return RedirectToAction(("Home/index"));
         }
 
         public IActionResult AccessDenied()

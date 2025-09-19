@@ -38,12 +38,14 @@ public class AppUser : IdentityUser
     public int CommentsCount { get; set; } = 0;
     public int ReviewsCount { get; set; } = 0;
 
+     public string? CurrentPlanName { get; set; }  
+     public DateTime? PlanExpiryDate { get; set; } 
+
+    public int? CurrentPlanId { get; set; }
+    public PricingPlan? CurrentPlan { get; set; }
     public List<WishList> Favorites { get; set; } = new List<WishList>();
     public bool IsSubscribed { get; set; }
     public DateTime SubscriptionEndDate { get; set; }
-    [NotMapped]
-    public string? CurrentPlanName => IsSubscribed && Subscription != null ? Subscription.Name : "No Plan";
-
     [NotMapped]
     public decimal CurrentPlanPrice => IsSubscribed && Subscription != null ? Subscription.Price : 0m;
 }

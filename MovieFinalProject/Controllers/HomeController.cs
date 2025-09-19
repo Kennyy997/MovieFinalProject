@@ -15,17 +15,32 @@ namespace MovieFinalProject.Controllers
             _context = context;
         }
 
-        public async Task<IActionResult> Index(int page = 1, int pageSize = 10)
+        public async Task<IActionResult> Index(int page = 1, int pageSize = 10, int genre = 0, string search = "")
         {
-            var totalMovies = await _context.Movies.CountAsync();
+            var moviesQuery = _context.Movies
+                .Include(m => m.Genre)
+                .Include(m => m.Country)
+                .AsQueryable();
+
+            // ?? Search
+            if (!string.IsNullOrWhiteSpace(search))
+            {
+                moviesQuery = moviesQuery.Where(m => m.Title.Contains(search));
+            }
+
+            // ?? Genre filter
+            if (genre != 0)
+            {
+                moviesQuery = moviesQuery.Where(m => m.GenreId == genre);
+            }
+
+            var totalMovies = await moviesQuery.CountAsync();
 
             var viewModel = new HomeViewModel
             {
                 sliders = await _context.Sliders.ToListAsync(),
 
-                Movies = await _context.Movies
-                    .Include(m => m.Genre)
-                    .Include(m => m.Country)
+                Movies = await moviesQuery
                     .OrderBy(m => m.Id)
                     .Skip((page - 1) * pageSize)
                     .Take(pageSize)
@@ -42,6 +57,7 @@ namespace MovieFinalProject.Controllers
                 PricingPlans = await _context.PricingPlans
                     .Include(p => p.Features)
                     .ToListAsync(),
+                IsAuthenticated = User.Identity.IsAuthenticated,
 
                 CurrentPage = page,
                 TotalPages = (int)Math.Ceiling(totalMovies / (double)pageSize)
@@ -49,6 +65,8 @@ namespace MovieFinalProject.Controllers
 
             ViewBag.Genres = viewModel.Genres;
             ViewBag.Qualities = viewModel.Qualities;
+            ViewBag.Search = search;
+            ViewBag.SelectedGenre = genre;
 
             return View(viewModel);
         }

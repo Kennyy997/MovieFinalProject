@@ -45,6 +45,31 @@ public class DetailsController : Controller
 
         return View(viewModel);
     }
+    public async Task<IActionResult> Index2(int id)
+    {
+        var movie = await _context.ExpectedMovies
+            .Include(m => m.Genre)
+            .Include(m => m.Country)
+            .FirstOrDefaultAsync(m => m.Id == id);
+
+        if (movie == null) return NotFound();
+
+        var reviews = await _context.Reviews
+            .Where(r => r.MovieId == id)
+            .OrderByDescending(r => r.CreatedAt)
+            .ToListAsync();
+
+        var currentUser = await _userManager.GetUserAsync(User);
+
+        var viewModel = new HomeViewModel
+        {
+            ExpectedMovie = movie,
+            Reviews = reviews,
+            User = currentUser
+        };
+
+        return View(viewModel);
+    }
 
     // POST: Add Comment
     [HttpPost]
@@ -84,8 +109,6 @@ public class DetailsController : Controller
 
         _context.Reviews.Add(model);
         await _context.SaveChangesAsync();
-
-        // Yorum əlavə edildikdən sonra Index metoduna redirect
         return RedirectToAction("Index", new { id = movieId });
     }
 }

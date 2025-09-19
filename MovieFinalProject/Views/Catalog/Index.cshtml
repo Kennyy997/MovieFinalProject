@@ -33,14 +33,6 @@
                                     <option value="@genre.Id">@genre.Name</option>
                                 }
                             </select>
-
-                            <select class="filter__select" name="quality" id="filter__quality">
-                                <option value="0">Any quality</option>
-                                @foreach (var quality in Model.Qualities)
-                                {
-                                    <option value="@quality.Id">@quality.Name</option>
-                                }
-                            </select>
                         </div>
                         <button class="filter__btn" type="button">Apply</button>
                     </div>
@@ -132,25 +124,25 @@
 
                         <div class="splide__track">
                             <ul class="splide__list">
-                                @foreach (var slider in Model.sliders)
+                                @foreach (var slider in Model.ExpectedMovies)
                                 {
                                     <li class="splide__slide">
                                         <div class="item item--carousel">
                                             <div class="item__cover">
-                                                <img src=@slider.ImageUrl alt="@slider.Title">
-                                                <a asp-controller="Details" asp-action="Index" asp-route-id="@slider.Id" class="item__play">
+                                                <img src=@slider.PosterUrl alt="@slider.Title">
+                                                <a asp-controller="Details" asp-action="Index2" asp-route-id="@slider.Id" class="item__play">
                                                     <i class="ti ti-player-play-filled"></i>
                                                 </a>
                                                 <span class="item__rate item__rate--green">@slider.Rating</span>
                                                 <button class="item__favorite" type="button"><i class="ti ti-bookmark"></i></button>
                                             </div>
                                             <div class="item__content">
-                                                <h3 class="item__title"><a asp-controller="Details" asp-action="Index" asp-route-id="@slider.Id">@slider.Title</a></h3>
+                                                <h3 class="item__title"><a asp-controller="Details" asp-action="Index2" asp-route-id="@slider.Id">@slider.Title</a></h3>
                                                 <span class="item__category">
-                                                    @if (slider.Genres != null)
+                                                    @if (slider.Genre != null)
                                                     {
-                                                        <a href="@Url.Action("Index", "Movie", new { genreId = slider.Genres.Id })">
-                                                            @slider.Genres.Name
+                                                        <a href="@Url.Action("Index", "Movie", new { genreId = slider.Genre.Id })">
+                                                            @slider.Genre.Name
                                                         </a>
                                                     }
                                                 </span>

@@ -72,19 +72,32 @@ namespace MovieFinalProject
             FilePathConstants.MoviePath = Path.Combine(builder.Environment.WebRootPath, "images", "Movie");
             FilePathConstants.ExpectedMoviePath = Path.Combine(builder.Environment.WebRootPath, "images", "ExpectedMovie");
             FilePathConstants.SliderPath = Path.Combine(builder.Environment.WebRootPath, "images", "Slider");
-            builder.Services.AddAuthentication(options =>
-            {
-                options.DefaultScheme = CookieAuthenticationDefaults.AuthenticationScheme;
-                options.DefaultChallengeScheme = GoogleDefaults.AuthenticationScheme;
-            })
-            .AddCookie()
-            .AddGoogle(options =>
-            {
-                var googleAuth = builder.Configuration.GetSection("Authentication:Google");
-                options.ClientId = googleAuth["ClientId"];
-                options.ClientSecret = googleAuth["ClientSecret"];
-                options.CallbackPath = "/signin-google";
-             });
+            //builder.Services.AddAuthentication(options =>
+            //{
+            //    options.DefaultAuthenticateScheme = CookieAuthenticationDefaults.AuthenticationScheme;
+            //    options.DefaultSignInScheme = CookieAuthenticationDefaults.AuthenticationScheme;
+            //    options.DefaultChallengeScheme = CookieAuthenticationDefaults.AuthenticationScheme;
+            //})
+            //.AddCookie(options =>
+            //{
+            //    options.LoginPath = "/Account/Login";
+            //    options.AccessDeniedPath = "/Account/AccessDenied";
+            //});
+
+
+            //builder.Services.AddAuthentication(options =>
+            //{
+            //    options.DefaultScheme = CookieAuthenticationDefaults.AuthenticationScheme;
+            //    options.DefaultChallengeScheme = GoogleDefaults.AuthenticationScheme;
+            //})
+            //.AddCookie()
+            //.AddGoogle(options =>
+            //{
+            //    var googleAuth = builder.Configuration.GetSection("Authentication:Google");
+            //    options.ClientId = googleAuth["ClientId"];
+            //    options.ClientSecret = googleAuth["ClientSecret"];
+            //    options.CallbackPath = "/signin-google";
+            // });
 
 
             var app = builder.Build();

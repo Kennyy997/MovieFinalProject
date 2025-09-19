@@ -1,0 +1,65 @@
+﻿@model MovieFinalProject.ViewModel.HomeViewModel
+
+<section class="section section--details">
+    <div class="container">
+        <div class="row">
+            <div class="col-12">
+                <h1 class="section__title section__title--head">@Model.ExpectedMovie?.Title</h1>
+            </div>
+
+            <!-- ExpectedMovie Cover -->
+            <div class="col-12 col-xl-6">
+                <div class="item item--details">
+                    <div class="row">
+                        <div class="col-12 col-sm-5 col-xl-6">
+                            <div class="item__cover">
+                                <img src="@Model.ExpectedMovie?.PosterUrl" alt="@Model.ExpectedMovie?.Title" />
+                                <span class="item__rate item__rate--green">@Model.ExpectedMovie?.Rating</span>
+                                <button class="item__favorite item__favorite--static" type="button">
+                                    <i class="ti ti-bookmark"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- ExpectedMovie Info -->
+                        <div class="col-12 col-md-7 col-xl-6">
+                            <div class="item__content">
+                                <ul class="item__meta">
+                                    <li><span>Director:</span> @Model.ExpectedMovie?.Director</li>
+                                    <li>
+                                        <span>Genre:</span>
+                                        @if (Model.ExpectedMovie?.Genre != null)
+                                        {
+                                            <a href="#">@Model.ExpectedMovie.Genre.Name</a>
+                                        }
+                                    </li>
+                                    <li><span>Premiere:</span> @Model.ExpectedMovie?.ReleaseDate.ToString("yyyy-MM-dd")</li>
+                                    <li><span>Running time:</span> @Model.ExpectedMovie?.MovieTime min</li>
+                                    <li><span>Country:</span> @Model.ExpectedMovie?.Country?.Name</li>
+                                </ul>
+                                <div class="item__description">
+                                    <p>@Model.ExpectedMovie?.Description</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Video Player -->
+            <div class="col-12 col-xl-6">
+                @if (!string.IsNullOrEmpty(Model.ExpectedMovie?.TrailerUrl))
+                {
+                    <video controls crossorigin playsinline poster="@Model.ExpectedMovie?.PosterUrl" id="player">
+                        <source src="@Model.ExpectedMovie.TrailerUrl" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                }
+                else
+                {
+                    <p>No trailer available.</p>
+                }
+            </div>
+        </div>
+    </div>
+</section>

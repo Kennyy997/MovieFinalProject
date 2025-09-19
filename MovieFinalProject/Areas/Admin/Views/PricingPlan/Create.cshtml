@@ -25,15 +25,54 @@
         <span asp-validation-for="Duration" class="text-danger"></span>
     </div>
 
+    <div class="form-group mb-3">
+        <label asp-for="StripePriceId" class="form-label"></label>
+        <input asp-for="StripePriceId" class="form-control" />
+        <span asp-validation-for="StripePriceId" class="text-danger"></span>
+    </div>
+
     <h4>Features</h4>
-    <p class="text-muted">Optional: Add features later with Feature CRUD</p>
+    <table class="table" id="featuresTable">
+        <thead>
+            <tr>
+                <th>Description</th>
+                <th>Available?</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+        </tbody>
+    </table>
+
+    <button type="button" class="btn btn-sm btn-primary mb-3" onclick="addFeatureRow()">+ Add Feature</button>
 
     <button type="submit" class="btn btn-success">Create</button>
     <a asp-action="Index" class="btn btn-secondary">Back to List</a>
 </form>
 
 @section Scripts {
-    @{
-        await Html.RenderPartialAsync("_ValidationScriptsPartial");
-    }
+    <script>
+        let featureIndex = 0;
+
+        function addFeatureRow() {
+            const tbody = document.querySelector("#featuresTable tbody");
+            const row = document.createElement("tr");
+
+            row.innerHTML = `
+                <td>
+                    <input type="text" name="Features[${featureIndex}].Description" class="form-control" />
+                </td>
+                <td>
+                    <input type="checkbox" name="Features[${featureIndex}].IsAvailable" value="true" />
+                </td>
+                <td>
+                    <button type="button" class="btn btn-danger btn-sm" onclick="this.closest('tr').remove()">X</button>
+                </td>
+            `;
+            tbody.appendChild(row);
+            featureIndex++;
+        }
+    </script>
+
+    @await Html.PartialAsync("_ValidationScriptsPartial")
 }

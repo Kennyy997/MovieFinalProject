@@ -34,11 +34,6 @@
                                                     </a>
                                                 }
                                             </p>
-                                            <div class="hero__actions">
-                                                <a href="@Url.Action("Details", "Movie", new { id = movie.Id })" class="hero__btn">
-                                                    <span>Watch now</span>
-                                                </a>
-                                            </div>
                                         </div>
                                     </div>
                                 </li>
@@ -67,13 +62,6 @@
                                 }
                             </select>
 
-                            <select class="filter__select" name="quality" id="filter__quality">
-                                <option value="0">Any quality</option>
-                                @foreach (var quality in Model.Qualities)
-                                {
-                                    <option value="@quality.Id">@quality.Name</option>
-                                }
-                            </select>
                         </div>
 
                         <button class="filter__btn" type="button">Apply</button>
@@ -157,7 +145,7 @@
                                         <div class="item item--carousel">
                                             <div class="item__cover">
                                                 <img src="@expected.PosterUrl" alt="@expected.Title">
-                                                <a asp-controller="Details" asp-action="index" asp-route-id="@expected.Id" class="item__play">
+                                                <a asp-controller="Details" asp-action="index2" asp-route-id="@expected.Id" class="item__play">
                                                     <i class="ti ti-player-play-filled"></i>
                                                 </a>
                                                 <span class="item__rate item__rate--green">@expected.Rating</span>
@@ -165,7 +153,7 @@
                                             </div>
                                             <div class="item__content">
                                                 <h3 class="item__title">
-                                                    <a asp-controller="Details" asp-action="Index" asp-route-id="@expected.Id">@expected.Title</a>
+                                                    <a asp-controller="Details" asp-action="Index2" asp-route-id="@expected.Id">@expected.Title</a>
                                                 </h3>
                                                 <span class="item__category">
                                                     @if (expected.Genre != null)
@@ -236,8 +224,7 @@
                         <label>Email</label>
                         <input type="email" name="Email" class="sign__input" placeholder="example@domain.com" required>
                     </div>
-
-                    <div class="sign__group">
+                     <div class="sign__group">
                         <label>Choose plan:</label>
                         <select class="sign__select" name="PlanId" id="plan-select" required>
                             @foreach (var plan in Model.PricingPlans)
@@ -306,7 +293,6 @@
             document.getElementById("plan-select").value = planId;
         });
     });
-</script>
 document.querySelectorAll(".add-to-favorites").forEach(btn => {
     btn.addEventListener("click", function(){
         const movieId = this.dataset.movieId;
@@ -331,6 +317,42 @@ document.querySelectorAll(".add-to-favorites").forEach(btn => {
     });
 });
 
+        var planButtons = document.querySelectorAll(".plan__btn");
+    planButtons.forEach(btn => {
+        btn.addEventListener("click", function(){
+            var isLoggedIn = @((Model.User != null).ToString().ToLower()); 
+            if(!isLoggedIn){
+                window.location.href = "/Account/Login";
+                return;
+            }
+
+            var planId = this.dataset.planId;
+            document.getElementById("plan-select").value = planId;
+        });
+    });
+    var planButtons = document.querySelectorAll(".plan__btn");
+    planButtons.forEach(btn => {
+        btn.addEventListener("click", function(e){
+            e.preventDefault(); 
+
+            var isLoggedIn = @User.Identity.IsAuthenticated.ToString().ToLower();
+
+            if(!isLoggedIn){
+                window.location.href = "/Account/Login";
+                return;
+            }
+            window.location.href = "/PricingPlan/Index";
+        });
+    });
+    document.querySelector('.filter__btn').addEventListener('click', function() {
+        var genre = document.getElementById('filter__genre').value;
+        var quality = document.getElementById('filter__quality').value;
+
+        // Saytı reload edərək query param ilə göndəririk
+        var url = `/Home/Index?genre=${genre}&quality=${quality}`;
+        window.location.href = url;
+    });
+</script>
 
 
 }

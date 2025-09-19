@@ -898,7 +898,6 @@ D:\Projects\MovieFinalProject\MovieFinalProject\bin\Debug\net8.0\MovieFinalProje
 D:\Projects\MovieFinalProject\MovieFinalProject\obj\Debug\net8.0\rjimswa.dswa.cache.json
 D:\Projects\MovieFinalProject\MovieFinalProject\obj\Debug\net8.0\rjsmrazor.dswa.cache.json
 D:\Projects\MovieFinalProject\MovieFinalProject\obj\Debug\net8.0\rjsmcshtml.dswa.cache.json
-D:\Projects\MovieFinalProject\MovieFinalProject\obj\Debug\net8.0\scopedcss\Views\Shared\_Layout.cshtml.rz.scp.css
 D:\Projects\MovieFinalProject\MovieFinalProject\obj\Debug\net8.0\scopedcss\bundle\MovieFinalProject.styles.css
 D:\Projects\MovieFinalProject\MovieFinalProject\obj\Debug\net8.0\scopedcss\projectbundle\MovieFinalProject.bundle.scp.css
 D:\Projects\MovieFinalProject\MovieFinalProject\obj\Debug\net8.0\staticwebassets.build.json
@@ -912,3 +911,4 @@ D:\Projects\MovieFinalProject\MovieFinalProject\obj\Debug\net8.0\refint\MovieFin
 D:\Projects\MovieFinalProject\MovieFinalProject\obj\Debug\net8.0\MovieFinalProject.pdb
 D:\Projects\MovieFinalProject\MovieFinalProject\obj\Debug\net8.0\MovieFinalProject.genruntimeconfig.cache
 D:\Projects\MovieFinalProject\MovieFinalProject\obj\Debug\net8.0\ref\MovieFinalProject.dll
+D:\Projects\MovieFinalProject\MovieFinalProject\obj\Debug\net8.0\scopedcss\Views\Shared\_Layout.cshtml.rz.scp.css

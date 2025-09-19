@@ -21,7 +21,6 @@
 	</section>
 	<!-- end page title -->
 	<!-- content -->
-	<div class="content">
 		<!-- profile -->
 			<div class="profile">
 				<div class="container">
@@ -34,7 +33,7 @@
 									</div>
 									<div class="profile__meta">
 										<h3>@Model.User?.UserName</h3>
-										<span>HOTFLIX ID: @Model.User?.Id</span>
+										<span>HOTFLIX Is Welcome you </span>
 									</div>
 								</div>
 		
@@ -58,7 +57,7 @@
 								</ul>
 								<!-- end content tabs nav -->
 								<!-- logout -->
-								<button class="profile__logout" type="button">
+						<button asp-controller="Account" asp-action="Logout" class="profile__logout" type="button">
 									<i class="ti ti-logout"></i>
 									<span>Logout</span>
 								</button>
@@ -122,8 +121,8 @@
 									<h3><i class="ti ti-movie"></i> Movies for you</h3>
 
 									<div class="dashbox__wrap">
-										<a class="dashbox__refresh" href="#"><i class="ti ti-refresh"></i></a>
-										<a class="dashbox__more" href="catalog.html">View All</a>
+										<a class="dashbox__refresh"><i class="ti ti-refresh"></i></a>
+									<a class="dashbox__more" asp-controller="catalog" asp-action="index">>View All</a>
 									</div>
 								</div>
 
@@ -166,8 +165,8 @@
 									<h3><i class="ti ti-star-half-filled"></i> Latest reviews</h3>
 
 									<div class="dashbox__wrap">
-										<a class="dashbox__refresh" href="#"><i class="ti ti-refresh"></i></a>
-										<a class="dashbox__more" href="#">View All</a>
+										<a class="dashbox__refresh"><i class="ti ti-refresh"></i></a>
+										<a class="dashbox__more" >View All</a>
 									</div>
 								</div>
 

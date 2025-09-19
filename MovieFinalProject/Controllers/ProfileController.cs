@@ -8,7 +8,6 @@ using MovieFinalProject.ViewModel;
 
 namespace MovieFinalProject.Controllers
 {
-    [Authorize]
     public class ProfileController : Controller
     {
         private readonly UserManager<AppUser> _userManager;

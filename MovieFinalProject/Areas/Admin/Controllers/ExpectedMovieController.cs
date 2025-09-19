@@ -1,156 +1,191 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-using MovieFinalProject.Areas.Admin.Controllers;
 using MovieFinalProject.DataAccessLayer;
 using MovieFinalProject.DataAccessLayer.Entities;
+using MovieFinalProject.DataContext.Entities;
 
-public class ExpectedMovieController : AdminController
+namespace MovieFinalProject.Areas.Admin.Controllers
 {
-    private readonly AppDbContext _context;
-    private readonly IWebHostEnvironment _env;
-
-    public ExpectedMovieController(AppDbContext context, IWebHostEnvironment env)
+    public class ExpectedMovieController : AdminController
     {
-        _context = context;
-        _env = env;
-    }
+        private readonly AppDbContext _context;
+        private readonly IWebHostEnvironment _env;
 
-    // GET: Index
-    public async Task<IActionResult> Index()
-    {
-        var movies = await _context.ExpectedMovies
-            .Include(m => m.Country)
-            .Include(m => m.Genre)
-            .ToListAsync();
-        return View(movies);
-    }
+        public ExpectedMovieController(AppDbContext context, IWebHostEnvironment env)
+        {
+            _context = context;
+            _env = env;
+        }
 
-    // GET: Details
-    public async Task<IActionResult> Details(int id)
-    {
-        var movie = await _context.ExpectedMovies
-            .Include(m => m.Country)
-            .Include(m => m.Genre)
-            .FirstOrDefaultAsync(m => m.Id == id);
+        // GET: Index
+        public async Task<IActionResult> Index()
+        {
+            var movies = await _context.ExpectedMovies
+                .Include(m => m.Country)
+                .Include(m => m.Genre)
+                .ToListAsync();
+            return View(movies);
+        }
 
-        if (movie == null) return NotFound();
-
-        return View(movie);
-    }
-
-    // GET: Create
-    public IActionResult Create()
-    {
-        ViewBag.Countries = _context.Countries.ToList();
-        ViewBag.Genres = _context.Genres.ToList();
-        return View();
-    }
-    [HttpPost]
-    [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Create(ExpectedMovies movie)
-    {
-        if (!ModelState.IsValid)
+        // GET: Create
+        public IActionResult Create()
         {
             ViewBag.Countries = _context.Countries.ToList();
             ViewBag.Genres = _context.Genres.ToList();
-            return View(movie);
+            return View();
         }
-        if (movie.PosterFile != null && movie.PosterFile.Length > 0)
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Create(ExpectedMovies movie)
         {
-            var uploadsFolder = Path.Combine(_env.WebRootPath, "assets/img/covers");
-            if (!Directory.Exists(uploadsFolder))
-                Directory.CreateDirectory(uploadsFolder);
-
-            var fileName = Guid.NewGuid() + Path.GetExtension(movie.PosterFile.FileName);
-            var filePath = Path.Combine(uploadsFolder, fileName);
-
-            using (var stream = new FileStream(filePath, FileMode.Create))
+            if (!ModelState.IsValid)
             {
-                await movie.PosterFile.CopyToAsync(stream);
+                ViewBag.Countries = _context.Countries.ToList();
+                ViewBag.Genres = _context.Genres.ToList();
+                return View(movie);
             }
 
-            movie.PosterUrl = "/assets/img/covers/" + fileName;
+            // Poster upload
+            if (movie.PosterFile != null && movie.PosterFile.Length > 0)
+            {
+                var posterFolder = Path.Combine(_env.WebRootPath, "assets/img/covers");
+                if (!Directory.Exists(posterFolder)) Directory.CreateDirectory(posterFolder);
+
+                var posterFileName = Guid.NewGuid() + Path.GetExtension(movie.PosterFile.FileName);
+                var posterFilePath = Path.Combine(posterFolder, posterFileName);
+
+                using var stream = new FileStream(posterFilePath, FileMode.Create);
+                await movie.PosterFile.CopyToAsync(stream);
+
+                movie.PosterUrl = "/assets/img/covers/" + posterFileName;
+            }
+
+            // Trailer upload (video file)
+            if (movie.TrailerPoster != null && movie.TrailerPoster.Length > 0)
+            {
+                var trailerFolder = Path.Combine(_env.WebRootPath, "assets/img/covers");
+                if (!Directory.Exists(trailerFolder)) Directory.CreateDirectory(trailerFolder);
+
+                var trailerFileName = Guid.NewGuid() + Path.GetExtension(movie.TrailerPoster.FileName);
+                var trailerFilePath = Path.Combine(trailerFolder, trailerFileName);
+
+                using var stream = new FileStream(trailerFilePath, FileMode.Create);
+                await movie.TrailerPoster.CopyToAsync(stream);
+
+                movie.TrailerUrl = "/assets/img/covers/" + trailerFileName;
+            }
+
+            // TrailerUrl sahəsi varsa və video yüklənməyibsə, URL saxlanacaq
+            // TrailerFile varsa, URL override ediləcək
+
+            _context.ExpectedMovies.Add(movie);
+            await _context.SaveChangesAsync();
+            return RedirectToAction(nameof(Index));
         }
 
-
-        _context.ExpectedMovies.Add(movie);
-        await _context.SaveChangesAsync();
-        return RedirectToAction(nameof(Index));
-    }
-
-    // GET: Edit
-    public async Task<IActionResult> Edit(int id)
-    {
-        var movie = await _context.ExpectedMovies.FindAsync(id);
-        if (movie == null) return NotFound();
-
-        ViewBag.Countries = _context.Countries.ToList();
-        ViewBag.Genres = _context.Genres.ToList();
-
-        return View(movie);
-    }
-
-    // POST: Edit
-    [HttpPost]
-    [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Edit(int id, Movie movie)
-    {
-        if (id != movie.Id) return NotFound();
-
-        if (!ModelState.IsValid)
+        // GET: Edit
+        public async Task<IActionResult> Edit(int id)
         {
+            var movie = await _context.ExpectedMovies.FindAsync(id);
+            if (movie == null) return NotFound();
+
             ViewBag.Countries = _context.Countries.ToList();
             ViewBag.Genres = _context.Genres.ToList();
             return View(movie);
         }
 
-        var existingMovie = await _context.ExpectedMovies.FindAsync(id);
-        if (existingMovie == null) return NotFound();
-
-        existingMovie.Title = movie.Title;
-        existingMovie.Description = movie.Description;
-        existingMovie.Director = movie.Director;
-        existingMovie.Cast = movie.Cast;
-        existingMovie.ReleaseDate = movie.ReleaseDate;
-        existingMovie.MovieTime = movie.MovieTime;
-        existingMovie.Rating = movie.Rating;
-        existingMovie.TrailerUrl = movie.TrailerUrl;
-        existingMovie.GenreId = movie.GenreId;
-        existingMovie.CountryId = movie.CountryId;
-
-        if (movie.PosterFile != null && movie.PosterFile.Length > 0)
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Edit(int id, ExpectedMovies movie)
         {
-            var uploadsFolder = Path.Combine(_env.WebRootPath, "assets/img/covers");
-            if (!Directory.Exists(uploadsFolder))
-                Directory.CreateDirectory(uploadsFolder);
+            if (id != movie.Id) return NotFound();
 
-            var fileName = Guid.NewGuid() + Path.GetExtension(movie.PosterFile.FileName);
-            var filePath = Path.Combine(uploadsFolder, fileName);
-
-            using (var stream = new FileStream(filePath, FileMode.Create))
+            if (!ModelState.IsValid)
             {
-                await movie.PosterFile.CopyToAsync(stream);
+                ViewBag.Countries = _context.Countries.ToList();
+                ViewBag.Genres = _context.Genres.ToList();
+                return View(movie);
             }
 
-            movie.PosterUrl = "/assets/img/assets/" + fileName;
+            var existingMovie = await _context.ExpectedMovies.FindAsync(id);
+            if (existingMovie == null) return NotFound();
+
+            existingMovie.Title = movie.Title;
+            existingMovie.Description = movie.Description;
+            existingMovie.Director = movie.Director;
+            existingMovie.Cast = movie.Cast;
+            existingMovie.ReleaseDate = movie.ReleaseDate;
+            existingMovie.MovieTime = movie.MovieTime;
+            existingMovie.Rating = movie.Rating;
+            existingMovie.GenreId = movie.GenreId;
+            existingMovie.CountryId = movie.CountryId;
+
+            // Poster update
+            if (movie.PosterFile != null && movie.PosterFile.Length > 0)
+            {
+                var posterFolder = Path.Combine(_env.WebRootPath, "assets/img/covers");
+                if (!Directory.Exists(posterFolder)) Directory.CreateDirectory(posterFolder);
+
+                var posterFileName = Guid.NewGuid() + Path.GetExtension(movie.PosterFile.FileName);
+                var posterFilePath = Path.Combine(posterFolder, posterFileName);
+
+                using var stream = new FileStream(posterFilePath, FileMode.Create);
+                await movie.PosterFile.CopyToAsync(stream);
+
+                existingMovie.PosterUrl = "/assets/img/covers/" + posterFileName;
+            }
+
+            // Trailer update
+            if (movie.TrailerPoster != null && movie.TrailerPoster.Length > 0)
+            {
+                var trailerFolder = Path.Combine(_env.WebRootPath, "assets/videos");
+                if (!Directory.Exists(trailerFolder)) Directory.CreateDirectory(trailerFolder);
+
+                var trailerFileName = Guid.NewGuid() + Path.GetExtension(movie.TrailerPoster.FileName);
+                var trailerFilePath = Path.Combine(trailerFolder, trailerFileName);
+
+                using var stream = new FileStream(trailerFilePath, FileMode.Create);
+                await movie.TrailerPoster.CopyToAsync(stream);
+
+                existingMovie.TrailerUrl = "/assets/videos/" + trailerFileName;
+            }
+            else if (!string.IsNullOrEmpty(movie.TrailerUrl))
+            {
+                // Əgər URL daxil edilibsə və video yüklənməyibsə, URL saxlanacaq
+                existingMovie.TrailerUrl = movie.TrailerUrl;
+            }
+
+            _context.Update(existingMovie);
+            await _context.SaveChangesAsync();
+
+            return RedirectToAction(nameof(Index));
         }
 
-        _context.Update(existingMovie);
-        await _context.SaveChangesAsync();
+        // POST: Delete
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Delete(int id)
+        {
+            var movie = await _context.ExpectedMovies.FindAsync(id);
+            if (movie == null) return NotFound();
 
-        return RedirectToAction(nameof(Index));
-    }
+            _context.ExpectedMovies.Remove(movie);
+            await _context.SaveChangesAsync();
+            return RedirectToAction(nameof(Index));
+        }
 
-    // POST: Delete
-    [HttpPost]
-    [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Delete(int id)
-    {
-        var movie = await _context.ExpectedMovies.FindAsync(id);
-        if (movie == null) return NotFound();
+        // GET: Details
+        public async Task<IActionResult> Details(int id)
+        {
+            var movie = await _context.ExpectedMovies
+                .Include(m => m.Country)
+                .Include(m => m.Genre)
+                .FirstOrDefaultAsync(m => m.Id == id);
 
-        _context.ExpectedMovies.Remove(movie);
-        await _context.SaveChangesAsync();
-        return RedirectToAction(nameof(Index));
+            if (movie == null) return NotFound();
+
+            return View(movie);
+        }
     }
 }

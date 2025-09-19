@@ -13,6 +13,7 @@ public class PricingPlanController : AdminController
         _context = context;
     }
 
+    // -------------------- INDEX --------------------
     public async Task<IActionResult> Index()
     {
         var plans = await _context.PricingPlans
@@ -21,105 +22,126 @@ public class PricingPlanController : AdminController
         return View(plans);
     }
 
-    // Create GET
+    // -------------------- CREATE --------------------
+    // GET
     public IActionResult Create()
     {
         return View();
     }
 
-    // Create POST
+    // POST
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Create(PricingPlan plan)
     {
-        if (ModelState.IsValid)
-        {
-            _context.PricingPlans.Add(plan);
-            await _context.SaveChangesAsync();
-            return RedirectToAction(nameof(Index));
-        }
-        return View(plan);
+        if (!ModelState.IsValid) return View(plan);
+
+        _context.PricingPlans.Add(plan);
+        await _context.SaveChangesAsync();
+        return RedirectToAction(nameof(Index));
     }
 
-    // Edit GET
+    // -------------------- EDIT --------------------
+    // GET
     public async Task<IActionResult> Edit(int id)
     {
-        var plan = await _context.PricingPlans.FindAsync(id);
+        var plan = await _context.PricingPlans
+            .Include(p => p.Features)
+            .FirstOrDefaultAsync(p => p.Id == id);
+
         if (plan == null) return NotFound();
         return View(plan);
     }
 
-    // Edit POST
+    // POST
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Edit(int id, PricingPlan plan)
     {
         if (id != plan.Id) return NotFound();
-        if (ModelState.IsValid)
+        if (!ModelState.IsValid) return View(plan);
+
+        try
         {
-            _context.Update(plan);
+            _context.PricingPlans.Update(plan);
             await _context.SaveChangesAsync();
             return RedirectToAction(nameof(Index));
         }
-        return View(plan);
+        catch (DbUpdateConcurrencyException)
+        {
+            if (!await _context.PricingPlans.AnyAsync(p => p.Id == id))
+                return NotFound();
+            throw;
+        }
     }
 
-    // Delete GET
+    // -------------------- DELETE PLAN --------------------
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Delete([FromBody] DeleteDto data)
+    public async Task<IActionResult> DeletePlan(int id)
+    {
+        var plan = await _context.PricingPlans
+            .Include(p => p.Features)
+            .FirstOrDefaultAsync(p => p.Id == id);
+
+        if (plan == null) return NotFound();
+
+        _context.PricingPlans.Remove(plan);
+        await _context.SaveChangesAsync();
+        return RedirectToAction(nameof(Index));
+    }
+
+    // -------------------- FEATURES --------------------
+    // Add Feature via AJAX
+    [HttpPost]
+    public async Task<JsonResult> AddFeature([FromBody] PricingFeature feature)
+    {
+        if (feature == null || string.IsNullOrWhiteSpace(feature.Description))
+            return Json(new { success = false, error = "Feature boşdur" });
+
+        var plan = await _context.PricingPlans
+            .Include(p => p.Features)
+            .FirstOrDefaultAsync(p => p.Id == feature.PlanId);
+
+        if (plan == null)
+            return Json(new { success = false, error = "Plan tapılmadı" });
+
+        plan.Features.Add(feature);
+        await _context.SaveChangesAsync();
+
+        return Json(new { success = true, featureId = feature.Id });
+    }
+
+    // Edit Feature
+    [HttpPost]
+    public async Task<JsonResult> EditFeature([FromBody] PricingFeature feature)
+    {
+        var existing = await _context.PricingFeatures.FindAsync(feature.Id);
+        if (existing == null)
+            return Json(new { success = false, error = "Feature tapılmadı" });
+
+        existing.Description = feature.Description;
+        existing.IsAvailable = feature.IsAvailable;
+        await _context.SaveChangesAsync();
+
+        return Json(new { success = true });
+    }
+
+    // Delete Feature
+    [HttpPost]
+    public async Task<JsonResult> DeleteFeature([FromBody] DeleteDto data)
     {
         var feature = await _context.PricingFeatures.FindAsync(data.Id);
-        if (feature == null) return Json(new { success = false, error = "Feature tapılmadı" });
+        if (feature == null)
+            return Json(new { success = false, error = "Feature tapılmadı" });
 
         _context.PricingFeatures.Remove(feature);
         await _context.SaveChangesAsync();
         return Json(new { success = true });
     }
 
-    public class DeleteDto { public int Id { get; set; } }
-
-    // Delete POST
-    [HttpPost, ActionName("Delete")]
-    [ValidateAntiForgeryToken]
-    public async Task<IActionResult> DeleteConfirmed(int id)
+    public class DeleteDto
     {
-        var plan = await _context.PricingPlans
-            .Include(p => p.Features)
-            .FirstOrDefaultAsync(p => p.Id == id);
-        if (plan != null)
-        {
-            _context.PricingPlans.Remove(plan);
-            await _context.SaveChangesAsync();
-        }
-        return RedirectToAction(nameof(Index));
+        public int Id { get; set; }
     }
-
-    // Add feature via AJAX
-    [HttpPost]
-    public async Task<JsonResult> AddFeature([FromBody] PricingFeature feature)
-    {
-        try
-        {
-            if (feature == null || string.IsNullOrWhiteSpace(feature.Description))
-                return Json(new { success = false, error = "Feature boşdur" });
-
-            var plan = await _context.PricingPlans
-                .Include(p => p.Features)
-                .FirstOrDefaultAsync(p => p.Id == feature.PlanId);
-
-            if (plan == null)
-                return Json(new { success = false, error = "Plan tapılmadı" });
-
-            plan.Features.Add(feature);
-            await _context.SaveChangesAsync();
-
-            return Json(new { success = true });
-        }
-        catch (Exception ex)
-        {
-            return Json(new { success = false, error = ex.Message });
-        }
-    }
-
 }

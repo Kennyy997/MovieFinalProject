@@ -89,15 +89,26 @@
 						<!-- end header nav -->
 						<!-- header auth -->
 						<div class="header__auth">
-							<form action="#" class="header__search">
-								<input class="header__search-input" type="text" placeholder="Search...">
-								<button class="header__search-button" type="button">
+							<div class="header__auth">
+								<form action="#" class="header__search" onsubmit="return false;">
+									<input id="movieSearch" class="header__search-input" type="text" placeholder="Search...">
+									<button class="header__search-button" type="button">
+										<i class="ti ti-search"></i>
+									</button>
+									<button class="header__search-close" type="button" onclick="closeSearch()">
+										<i class="ti ti-x"></i>
+									</button>
+								</form>
+
+								<button class="header__search-btn" type="button">
 									<i class="ti ti-search"></i>
 								</button>
-								<button class="header__search-close" type="button">
-									<i class="ti ti-x"></i>
-								</button>
-							</form>
+
+								<!-- Search results dropdown -->
+								<div id="searchResults" class="search-results"
+									 style="position:absolute; background:#fff; z-index:1000; width:300px; max-height:400px; overflow-y:auto; border:1px solid #ccc; padding:10px; display:none;">
+								</div>
+							</div>
 
 							<button class="header__search-btn" type="button">
 								<i class="ti ti-search"></i>
@@ -116,19 +127,33 @@
 							<!-- end dropdown -->
 							<!-- dropdown -->
 							<div class="header__profile">
-								<a class="header__sign-in header__sign-in--user" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-									<i class="ti ti-user"></i>
-									<span>Nickname</span>
-								</a>
+								@if (User.Identity != null && User.Identity.IsAuthenticated)
+								{
+									<!-- İstifadəçi login olubsa: Logout göstər -->
+									<a class="header__sign-in header__sign-in--user" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+										<i class="ti ti-user"></i>
+										<span>@User.Identity.Name</span>
+									</a>
 
-								<ul class="dropdown-menu dropdown-menu-end header__dropdown-menu header__dropdown-menu--user">
-									<li><a asp-controller="Profile" asp-action="index"><i class="ti ti-ghost"></i>Profile</a></li>
-									<li><a asp-controller="Profile" asp-action="Subscribe"><i class="ti ti-stereo-glasses"></i>Subscription</a></li>
-									<li><a asp-controller="Profile" asp-action="Favorites"><i class="ti ti-bookmark"></i>Favorites</a></li>
-									<li><a asp-controller="Profile" asp-action="Settings"><i class="ti ti-settings"></i>Settings</a></li>
-									<li><a href="#"><i class="ti ti-logout"></i>Logout</a></li>
-								</ul>
+									<ul class="dropdown-menu dropdown-menu-end header__dropdown-menu header__dropdown-menu--user">
+										<li>
+											<form asp-controller="Account" asp-action="Logout" method="post" class="d-inline">
+												<button type="submit" class="dropdown-item">
+													<i class="ti ti-logout"></i> Logout
+												</button>
+											</form>
+										</li>
+									</ul>
+								}
+								else
+								{
+									<a asp-controller="Account" asp-action="Login" class="header__sign-in">
+										<i class="ti ti-login"></i>
+										<span>Login</span>
+									</a>
+								}
 							</div>
+
 							<!-- end dropdown -->
 						</div>
 						<!-- end header auth -->
@@ -241,26 +266,7 @@
 	<script src="~/assets/js/photoswipe.min.js"></script>
 	<script src="~/assets/js/photoswipe-ui-default.min.js"></script>
 	<script src="~/assets/js/main.js"></script>
-	<div class="header__auth">
-		<form action="#" class="header__search" onsubmit="return false;">
-			<input id="movieSearch" class="header__search-input" type="text" placeholder="Search...">
-			<button class="header__search-button" type="button">
-				<i class="ti ti-search"></i>
-			</button>
-			<button class="header__search-close" type="button" onclick="closeSearch()">
-				<i class="ti ti-x"></i>
-			</button>
-		</form>
-
-		<button class="header__search-btn" type="button">
-			<i class="ti ti-search"></i>
-		</button>
-
-		<!-- Search results dropdown -->
-		<div id="searchResults" class="search-results"
-			 style="position:absolute; background:#fff; z-index:1000; width:300px; max-height:400px; overflow-y:auto; border:1px solid #ccc; padding:10px; display:none;">
-		</div>
-	</div>
+	
 
 	<script>
 		const searchInput = document.getElementById("movieSearch");

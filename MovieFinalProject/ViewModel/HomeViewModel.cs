@@ -8,7 +8,7 @@ namespace MovieFinalProject.ViewModel
 {
     public class HomeViewModel
     {
-
+        public ExpectedMovies? ExpectedMovie { get; set; }
         public List<Movie> Movies { get; set; } = new List<Movie>(); 
         public Movie? Movie { get; set; }
         public List<Genre> Genres { get; set; } = new List<Genre>();
@@ -28,7 +28,6 @@ namespace MovieFinalProject.ViewModel
         public List<Movie> Favorites { get; set; } = new List<Movie>();
         public List<UserStatsViewModel> Stats { get; set; } = new List<UserStatsViewModel>();
         public AppUser? User { get; set; }
-
-
+        public bool IsAuthenticated { get; internal set; }
     }
 }

@@ -54,42 +54,52 @@ namespace MovieFinalProject.Controllers
 
             return View(model);
         }
-
-        // POST: /Profile/UpdateProfile
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> UpdateProfile(HomeViewModel model)
         {
-            if (model.User == null) return BadRequest();
-
             var user = await _userManager.GetUserAsync(User);
             if (user == null) return NotFound();
 
             // Profile info update
-            user.FullName = model.User.FullName;
-            user.Email = model.User.Email;
-            user.UserName = model.User.UserName;
+            user.FullName = model.UpdateUser.FullName;
+            user.Email = model.UpdateUser.Email;
+            user.UserName = model.UpdateUser.UserName;
 
             // Avatar update
-            if (model.User.ProfilPhoto != null)
+            if (model.UpdateUser.ProfilPhoto != null)
             {
-                var fileName = $"{Guid.NewGuid()}_{model.User.ProfilPhoto.FileName}";
+                var fileName = $"{Guid.NewGuid()}_{model.UpdateUser.ProfilPhoto.FileName}";
                 var path = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot/assets/img", fileName);
 
                 using var stream = new FileStream(path, FileMode.Create);
-                await model.User.ProfilPhoto.CopyToAsync(stream);
+                await model.UpdateUser.ProfilPhoto.CopyToAsync(stream);
 
                 user.ProfilPhotoUrl = $"/assets/img/{fileName}";
             }
 
             // Password change
-            if (!string.IsNullOrEmpty(model.User.OldPassword) && !string.IsNullOrEmpty(model.User.NewPassword))
+            if (!string.IsNullOrEmpty(model.UpdateUser.OldPassword) &&
+                !string.IsNullOrEmpty(model.UpdateUser.NewPassword))
             {
-                var result = await _userManager.ChangePasswordAsync(user, model.User.OldPassword, model.User.NewPassword);
-                if (!result.Succeeded)
+                var passwordResult = await _userManager.ChangePasswordAsync(user, model.UpdateUser.OldPassword, model.UpdateUser.NewPassword);
+
+                if (!passwordResult.Succeeded)
                 {
-                    foreach (var error in result.Errors)
-                        ModelState.AddModelError("", error.Description);
+                    foreach (var error in passwordResult.Errors)
+                        ModelState.AddModelError(string.Empty, error.Description);
+
+                    // 🔄 view data yenidən doldur
+                    model.User = user;
+                    model.WishLists = await _context.WishLists
+                        .Include(w => w.Movie)
+                        .ThenInclude(m => m.Genre)
+                        .Where(w => w.AppUserId == user.Id)
+                        .ToListAsync();
+
+                    ViewBag.FilmsWatched = await _context.WishLists.CountAsync(w => w.AppUserId == user.Id);
+                    ViewBag.CommentsCount = await _context.Reviews.CountAsync(r => r.AppUserId == user.Id);
+                    ViewBag.ReviewsCount = await _context.Reviews.CountAsync(r => r.AppUserId == user.Id);
 
                     return View("Index", model);
                 }
@@ -97,10 +107,23 @@ namespace MovieFinalProject.Controllers
 
             await _userManager.UpdateAsync(user);
             TempData["Success"] = "Profile updated successfully!";
+
+            // 🔄 view data yenidən doldur
             model.User = user;
+            model.WishLists = await _context.WishLists
+                .Include(w => w.Movie)
+                .ThenInclude(m => m.Genre)
+                .Where(w => w.AppUserId == user.Id)
+                .ToListAsync();
+
+            ViewBag.FilmsWatched = await _context.WishLists.CountAsync(w => w.AppUserId == user.Id);
+            ViewBag.CommentsCount = await _context.Reviews.CountAsync(r => r.AppUserId == user.Id);
+            ViewBag.ReviewsCount = await _context.Reviews.CountAsync(r => r.AppUserId == user.Id);
 
             return View("Index", model);
         }
+
+
         [Authorize]
         [HttpPost]
         public IActionResult AddToFavorites([FromBody] int movieId)

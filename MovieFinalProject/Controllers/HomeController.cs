@@ -150,7 +150,7 @@ namespace MovieFinalProject.Controllers
         }
 
         [HttpPost]
-        [ValidateAntiForgeryToken]
+        [IgnoreAntiforgeryToken] 
         public IActionResult ToggleFavorite([FromBody] ToggleFavoriteDto dto)
         {
             var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
@@ -182,6 +182,41 @@ namespace MovieFinalProject.Controllers
 
                 return Json(new { success = true, isFavorite = true });
             }
+        }
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public IActionResult RemoveFavorite([FromBody] ToggleFavoriteDto dto)
+        {
+            var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+            if (userId == null)
+                return Json(new { success = false, error = "Giriş etməlisiniz." });
+
+            var existing = _context.WishLists
+                .FirstOrDefault(x => x.MovieId == dto.MovieId && x.AppUserId == userId);
+
+            if (existing == null)
+                return Json(new { success = false, error = "Tapılmadı." });
+
+            _context.WishLists.Remove(existing);
+            _context.SaveChanges();
+
+            return Json(new { success = true });
+        }
+
+        [HttpGet]
+        public IActionResult LoadMoreMovies(int skip, int take = 6, int? genre = null)
+        {
+            var query = _context.Movies
+                .Include(m => m.Genre)
+                .OrderBy(m => m.Id)
+                .AsQueryable();
+
+            if (genre != null && genre != 0)
+                query = query.Where(m => m.GenreId == genre);
+
+            var movies = query.Skip(skip).Take(take).ToList();
+
+            return PartialView("_MovieCardsPartial", movies);
         }
 
         public class ToggleFavoriteDto

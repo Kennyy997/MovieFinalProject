@@ -335,6 +335,14 @@
 
 	</script>
 
+	<script>
+		function changeLanguage(lang) {
+			const url = new URL(window.location.href);
+			url.searchParams.set('culture', lang);
+			url.searchParams.set('ui-culture', lang);
+			window.location.href = url.toString();
+		}
+	</script>
 
 </body>
 

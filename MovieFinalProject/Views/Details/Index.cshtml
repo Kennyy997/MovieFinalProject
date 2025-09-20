@@ -63,3 +63,70 @@
         </div>
     </div>
 </section>
+<script>
+     // ================== Add to favorites (toggle) ==================
+    document.querySelectorAll(".add-to-favorites").forEach(btn => {
+        btn.addEventListener("click", function () {
+            const button = this.closest("button");
+            const movieId = button.dataset.movieId;
+
+            // CSRF token-i <meta> içindən götürürük
+            const token = document.querySelector("meta[name='csrf-token']").content;
+
+            fetch('/WishList/ToggleFavorite', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRF-TOKEN': token   // 👈 ASP.NET Core qəbul edəcək
+                },
+                body: JSON.stringify({ movieId: parseInt(movieId) })
+            })
+            .then(res => {
+                if (!res.ok) throw new Error("Server error");
+                return res.json();
+            })
+            .then(data => {
+                if (data.success) {
+                    if (data.isFavorite) {
+                        button.classList.add("item__favorite--active");
+                    } else {
+                        button.classList.remove("item__favorite--active");
+                    }
+                } else {
+                    alert("⚠️ " + data.error);
+                }
+            })
+            .catch(err => {
+                console.error(err);
+                alert("❌ Server error");
+            });
+        });
+    });
+    // SIlmek favorite//
+        document.querySelectorAll(".remove-from-favorites").forEach(btn => {
+        btn.addEventListener("click", function () {
+            const button = this.closest("button");
+            const movieId = button.dataset.movieId;
+            const token = document.querySelector("meta[name='csrf-token']").content;
+
+            fetch('/WishList/RemoveFavorite', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRF-TOKEN': token
+                },
+                body: JSON.stringify({ movieId: parseInt(movieId) })
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data.success) {
+                    button.closest(".movie-card").remove(); // ✅ kartı ekrandan sil
+                } else {
+                    alert("⚠️ " + data.error);
+                }
+            })
+            .catch(() => alert("❌ Server error"));
+        });
+    });
+
+</script>

@@ -257,169 +257,165 @@
 </div>
 </body>
 <script>
-    document.getElementById("checkout-form").addEventListener("submit", function(e){
-        e.preventDefault();
+    document.addEventListener("DOMContentLoaded", function () {
+        // ================== Checkout form ==================
+        const checkoutForm = document.getElementById("checkout-form");
+        if (checkoutForm) {
+            checkoutForm.addEventListener("submit", function (e) {
+                e.preventDefault();
 
-        var planId = document.getElementById("plan-select").value;
-        var fullName = this.querySelector("input[name='FullName']").value;
-        var email = this.querySelector("input[name='Email']").value;
-        var paymentMethod = this.querySelector("input[name='PaymentMethod']:checked").value;
-        var token = this.querySelector("input[name='__RequestVerificationToken']").value;
+                var planId = document.getElementById("plan-select").value;
+                var fullName = this.querySelector("input[name='FullName']").value;
+                var email = this.querySelector("input[name='Email']").value;
+                var paymentMethod = this.querySelector("input[name='PaymentMethod']:checked").value;
+                var token = this.querySelector("input[name='__RequestVerificationToken']").value;
 
-        fetch('/Checkout/CreateCheckoutSession', {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-                'RequestVerificationToken': token
-            },
-            body: JSON.stringify({
-                PlanId: parseInt(planId),
-                FullName: fullName,
-                Email: email,
-                PaymentMethod: paymentMethod
-            })
-        })
-        .then(res => res.json())
-        .then(data => {
-            if(data.url){
-                window.location = data.url;
-            } else {
-                alert('Xəta baş verdi: ' + data.error);
-            }
-        })
-        .catch(() => alert('Server error'));
-    });
-    var planButtons = document.querySelectorAll(".plan__btn");
-    planButtons.forEach(btn => {
-        btn.addEventListener("click", function(){
-            var planId = this.dataset.planId;
-            document.getElementById("plan-select").value = planId;
-        });
-    });
-    <script>
-        document.addEventListener("DOMContentLoaded", function () {
-            document.querySelectorAll(".add-to-favorites").forEach(btn => {
-                btn.addEventListener("click", function () {
-                    const button = this.closest("button"); // həmişə button-u götür
-                    const movieId = button.dataset.movieId;
-                    const token = document.querySelector("input[name='__RequestVerificationToken']").value;
-
-                    fetch('/WishList/ToggleFavorite', {
-                        method: 'POST',
-                        headers: {
-                            'Content-Type': 'application/json',
-                            'RequestVerificationToken': token
-                        },
-                        body: JSON.stringify({ movieId: parseInt(movieId) })
+                fetch('/Checkout/CreateCheckoutSession', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'RequestVerificationToken': token
+                    },
+                    body: JSON.stringify({
+                        PlanId: parseInt(planId),
+                        FullName: fullName,
+                        Email: email,
+                        PaymentMethod: paymentMethod
                     })
-                    .then(res => res.json())
-                    .then(data => {
-                        if (data.success) {
-                            if (data.isFavorite) {
-                                button.classList.add("item__favorite--active");  // aktivləşdir
-                            } else {
-                                button.classList.remove("item__favorite--active"); // çıxart
-                            }
-                        } else {
-                            alert("⚠️ " + data.error);
-                        }
-                    })
-                    .catch(() => alert("❌ Server error"));
-                });
-            });
-        });
-</script>
-
-
-
-
-    });
-
-
-        var planButtons = document.querySelectorAll(".plan__btn");
-    planButtons.forEach(btn => {
-        btn.addEventListener("click", function(){
-            var isLoggedIn = @((Model.User != null).ToString().ToLower()); 
-            if(!isLoggedIn){
-                window.location.href = "/Account/Login";
-                return;
-            }
-
-            var planId = this.dataset.planId;
-            document.getElementById("plan-select").value = planId;
-        });
-    });
-    var planButtons = document.querySelectorAll(".plan__btn");
-    planButtons.forEach(btn => {
-        btn.addEventListener("click", function(e){
-            e.preventDefault(); 
-
-            var isLoggedIn = @User.Identity.IsAuthenticated.ToString().ToLower();
-
-            if(!isLoggedIn){
-                window.location.href = "/Account/Login";
-                return;
-            }
-            window.location.href = "/PricingPlan/Index";
-        });
-    });
-      document.addEventListener("DOMContentLoaded", function() {
-        const filterBtn = document.querySelector('.filter__btn');
-        const genreSelect = document.getElementById('filter__genre');
-
-        if (filterBtn && genreSelect) {
-            filterBtn.addEventListener('click', function() {
-                const genreId = genreSelect.value;
-
-                // URL qururuq
-                let url = '/Home/Index';
-                if (genreId && genreId !== '0') {
-                    url += '?genre=' + genreId;
-                }
-
-                // Səhifəni reload edirik
-                window.location.href = url;
+                })
+                .then(res => res.json())
+                .then(data => {
+                    if (data.url) {
+                        window.location = data.url;
+                    } else {
+                        alert('Xəta baş verdi: ' + data.error);
+                    }
+                })
+                .catch(() => alert('Server error'));
             });
         }
 
-        // Apply edildikdən sonra seçilmiş janrı göstərmək
-        // ViewBag.SelectedGenre Controller-dan gəlir
-        const selectedGenre = '@ViewBag.SelectedGenre';
-        if (selectedGenre) {
-            genreSelect.value = selectedGenre;
-        } else {
-            genreSelect.value = '0'; // Default: All genres
-        }
-    });
-           <script>
+        // ================== Plan seçimi ==================
+        document.querySelectorAll(".plan__btn").forEach(btn => {
+            btn.addEventListener("click", function () {
+                var planId = this.dataset.planId;
+                document.getElementById("plan-select").value = planId;
+            });
+        });
+    // ================== Add to favorites (toggle) ==================
     document.querySelectorAll(".add-to-favorites").forEach(btn => {
-        btn.addEventListener("click", function() {
-            const movieId = this.dataset.movieId;
-            const token = document.querySelector("input[name='__RequestVerificationToken']").value;
+        btn.addEventListener("click", function () {
+            const button = this.closest("button");
+            const movieId = button.dataset.movieId;
 
-            fetch('/WishList/AddToFavorites', {
+            // CSRF token-i <meta> içindən götürürük
+            const token = document.querySelector("meta[name='csrf-token']").content;
+
+            fetch('/WishList/ToggleFavorite', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
-                    'RequestVerificationToken': token
+                    'X-CSRF-TOKEN': token   // 👈 ASP.NET Core qəbul edəcək
+                },
+                body: JSON.stringify({ movieId: parseInt(movieId) })
+            })
+            .then(res => {
+                if (!res.ok) throw new Error("Server error");
+                return res.json();
+            })
+            .then(data => {
+                if (data.success) {
+                    if (data.isFavorite) {
+                        button.classList.add("item__favorite--active");
+                    } else {
+                        button.classList.remove("item__favorite--active");
+                    }
+                } else {
+                    alert("⚠️ " + data.error);
+                }
+            })
+            .catch(err => {
+                console.error(err);
+                alert("❌ Server error");
+            });
+        });
+    });
+    // SIlmek favorite//
+        document.querySelectorAll(".remove-from-favorites").forEach(btn => {
+        btn.addEventListener("click", function () {
+            const button = this.closest("button");
+            const movieId = button.dataset.movieId;
+            const token = document.querySelector("meta[name='csrf-token']").content;
+
+            fetch('/WishList/RemoveFavorite', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRF-TOKEN': token
                 },
                 body: JSON.stringify({ movieId: parseInt(movieId) })
             })
             .then(res => res.json())
             .then(data => {
                 if (data.success) {
-                    this.classList.add("item__favorite--active"); // ikon dəyişir
+                    button.closest(".movie-card").remove(); // ✅ kartı ekrandan sil
                 } else {
-                    alert(data.error);
+                    alert("⚠️ " + data.error);
                 }
             })
-            .catch(() => alert("Server error"));
+            .catch(() => alert("❌ Server error"));
         });
     });
-</script>
 
+
+        // ================== Filter ==================
+        const filterBtn = document.querySelector('.filter__btn');
+        const genreSelect = document.getElementById('filter__genre');
+
+        if (filterBtn && genreSelect) {
+            filterBtn.addEventListener('click', function () {
+                const genreId = genreSelect.value;
+
+                let url = '/Home/Index';
+                if (genreId && genreId !== '0') {
+                    url += '?genre=' + genreId;
+                }
+
+                window.location.href = url;
+            });
+
+            // Controller ViewBag.SelectedGenre gəlir
+            const selectedGenre = '@ViewBag.SelectedGenre';
+            if (selectedGenre) {
+                genreSelect.value = selectedGenre;
+            } else {
+                genreSelect.value = '0';
+            }
+        }
+
+        // ================== Load more ==================
+        let skip = @Model.Movies.Count;
+        const take = 12;
+        const loadMoreBtn = document.querySelector(".section__more");
+    const movieRow = document.querySelector(".section--catalog .row");
+
+        if (loadMoreBtn) {
+            loadMoreBtn.addEventListener("click", function () {
+                const urlParams = new URLSearchParams(window.location.search);
+                const genre = urlParams.get("genre") || 0;
+
+                fetch(`/Home/LoadMoreMovies?skip=${skip}&take=${take}&genre=${genre}`)
+                    .then(res => res.text())
+                    .then(html => {
+                        if (html.trim() === "") {
+                            loadMoreBtn.style.display = "none";
+                        } else {
+                            movieRow.insertAdjacentHTML("beforeend", html);
+                            skip += take;
+                        }
+                    })
+                    .catch(() => alert("Server error"));
+            });
+        }
     });
-
-
-
-}
+</script>

@@ -55,12 +55,13 @@
 							</li>
 						</ul>
 						<!-- end content tabs nav -->
-						<!-- logout -->
-						<button asp-controller="Account" asp-action="Logout" class="profile__logout" type="button">
-							<i class="ti ti-logout"></i>
-							<span>Logout</span>
-						</button>
-						<!-- end logout -->
+						<form asp-controller="Account" asp-action="Logout" method="post" class="profile__logout">
+							<button type="submit" class="profile__logout">
+								<i class="ti ti-logout"></i>
+								<span>Logout</span>
+							</button>
+						</form>
+
 					</div>
 				</div>
 			</div>
@@ -276,15 +277,7 @@
 											</div>
 										</div>
 
-										<div class="col-12 col-md-6 col-lg-12 col-xl-6">
-											<div class="sign__group">
-												<label class="sign__label" for="sign__gallery-upload">Avatar</label>
-												<div class="sign__gallery">
-													<label id="gallery1" for="sign__gallery-upload">Upload (40x40)</label>
-													<input data-name="#gallery1" id="sign__gallery-upload" name="User.ProfilPhoto" class="sign__gallery-upload" type="file" accept=".png, .jpg, .jpeg">
-												</div>
-											</div>
-										</div>
+							
 
 										<div class="col-12">
 											<button class="sign__btn sign__btn--small" type="submit">Save</button>
@@ -295,7 +288,7 @@
 							<!-- end details form -->
 							<!-- password form -->
 							<div class="col-12 col-lg-6">
-								<form asp-action="ChangePassword" asp-controller="Profile" method="post" class="sign__form sign__form--full">
+				<form asp-action="UpdateProfile" asp-controller="Profile" method="post" class="sign__form sign__form--full">
 									@Html.AntiForgeryToken()
 									<div class="row">
 										<div class="col-12">
